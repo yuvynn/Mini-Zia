@@ -21494,12 +21494,10 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     },
   };
 }
-  // ---------- Zia Settings: Zia's settings in a panel of their own, over a dimmed window as
-  // the welcome tour is (29-settings-page.css), from the ⋯ menu. Built from
-  // preferences.json, the list Sine shows too, and drawn in the window itself: as a page in
-  // a frame, nothing passed between it and Zia got through inside Zen (every switch showed
-  // off, and it couldn't be closed). Only settings in that list are written, each with a
-  // value of the kind it takes.
+  // ---------- Zia Settings: Zia's settings in a tabbed multi-page panel over a dimmed
+  // window (05-settings-page.css), from the ⋯ menu. Built dynamically from preferences.json,
+  // organized into focused category pages with grouped inset cards, segmented controls,
+  // action buttons, live search across all sections, and per-setting / per-section reset.
   let settingsList = null;
   const loadSettingsList = async () =>
     (settingsList ??= await (await fetch(modUri("preferences.json"))).json());
@@ -21559,9 +21557,9 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     }
   }
 
-  // Short names for the panel, each with its detail in grey under it (Sine's list keeps the
+  // Short names for the panel, each with its detail under it (Sine's list keeps the
   // full labels). A setting not named here splits its own label: what's in brackets goes
-  // grey.
+  // into the detail line.
   const SETTING_NAMES = {
     "zia.toolbar.site-color": ["Site-coloured toolbar", "Off: the theme's colour."],
     "zia.loading-bar.accent-color": ["Accent-coloured loading bar", "Uses Zen's accent colour. Off: Zia blue."],
@@ -21658,9 +21656,164 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "extensions.downloads.openai_compat_model": ["Endpoint model", ""],
     "extensions.downloads.enable_debug": ["Renaming log", ""],
     "zia.welcome.show": ["Tour after updates", "Shows the welcome tour when an update brings something new."],
-    "zia.welcome.again": ["Show the welcome tour", "Turns itself back off."],
-    "zia.welcome.whats-new-again": ["Show what's new", "For this version. Turns itself back off."],
+    "zia.welcome.again": ["Welcome tour", "Walk through Mini Zia's features and setup again."],
+    "zia.welcome.whats-new-again": ["What's new", "Preview the highlights introduced in this release."],
   };
+
+  // Category metadata: short nav label, subtitle shown in the page header, and 24x24 stroke icon
+  const SECTION_META = {
+    Look: {
+      nav: "Look",
+      desc: "Corners, site-coloured toolbar, glass finishes and motion.",
+      icon: "M12 3a9 9 0 1 0 9 9c0-.5-.4-.9-.9-.9h-2.1a2 2 0 0 1-1.9-2.6A6 6 0 0 0 12 3zM7.5 10.5h.01M10.5 7.5h.01M14.5 7.5h.01",
+    },
+    "Tabs and essentials": {
+      nav: "Tabs & Essentials",
+      desc: "Hover cards, audio indicators, shortcuts, Glance and essential tiles.",
+      icon: "M4 7a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z",
+    },
+    "Sidebar and folders": {
+      nav: "Sidebar",
+      desc: "Typography, space switcher, folders, panels and compact mode.",
+      icon: "M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zM9 3v18",
+    },
+    "Address bar and new tabs": {
+      nav: "Address & New Tab",
+      desc: "URL bar placement, command pop-up, find bar and Dia new tab page.",
+      icon: "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zM7 16h10M7 19h6",
+    },
+    Page: {
+      nav: "Page & Split",
+      desc: "Swipe gestures, split panes, PDF viewer and window buttons.",
+      icon: "M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zM12 3v18",
+    },
+    Media: {
+      nav: "Media & PiP",
+      desc: "Sidebar music player card and picture-in-picture controls.",
+      icon: "M9 18V6l11-2v12M9 18a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0zM20 16a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0z",
+    },
+    "Rename downloads with AI": {
+      nav: "AI Downloads",
+      desc: "Automatically rename finished downloads using local or cloud AI.",
+      icon: "M12 3v11m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2",
+    },
+    "Welcome tour": {
+      nav: "Welcome",
+      desc: "Onboarding tour and release highlights.",
+      icon: "M12 3l2.2 5.3L20 10.5l-5.3 2.2L12 18l-2.2-5.3L4 10.5l5.8-2.2L12 3z",
+    },
+  };
+
+  // Logical sub-groups so each page reads as clean inset cards rather than a long switch wall
+  const SETTING_GROUPS = {
+    // Look
+    "zia.squircle": "Corners & Page",
+    "zia.page.rounding": "Corners & Page",
+    "zia.page.edge-to-edge": "Corners & Page",
+    "zia.toolbar.site-color": "Toolbar & Tabs",
+    "zia.loading-bar.accent-color": "Toolbar & Tabs",
+    "zia.tabs.no-glow": "Toolbar & Tabs",
+    "zia.tabs.favicon-glow": "Toolbar & Tabs",
+    "zia.tabs.dim-asleep": "Toolbar & Tabs",
+    "zia.tabs.no-pin-slash": "Toolbar & Tabs",
+    "zia.glass": "Glass & Effects",
+    "zia.glass.blur-over-video": "Glass & Effects",
+    "zia.ultra": "Glass & Effects",
+    // Tabs and essentials
+    "zia.features.tab-hover-cards": "Hover Cards",
+    "zia.cards.blur": "Hover Cards",
+    "zia.cards.page-picture": "Hover Cards",
+    "zia.folders.tint-card": "Hover Cards",
+    "zia.tabs.sound-bars": "Audio & Shortcuts",
+    "zia.sound-bars.always-move": "Audio & Shortcuts",
+    "zia.sound-bars.color": "Audio & Shortcuts",
+    "zia.features.tab-numbers": "Audio & Shortcuts",
+    "zia.tab-numbers.key": "Audio & Shortcuts",
+    "zia.tab-numbers.always": "Audio & Shortcuts",
+    "zia.tab-numbers.color": "Audio & Shortcuts",
+    "zia.features.undo-close": "Audio & Shortcuts",
+    "zia.glance.thumbnail": "Glance",
+    "zia.glance.links": "Glance",
+    "zia.glance.genie": "Glance",
+    "zia.essentials.zia-width": "Essentials",
+    "zia.essentials.two-per-row": "Essentials",
+    "zia.essentials.fill-row": "Essentials",
+    "zia.essentials.split": "Essentials",
+    // Sidebar and folders
+    "zia.sidebar.text-size": "Typography & Spaces",
+    "zia.sidebar.space-label": "Typography & Spaces",
+    "zia.spaces.collapse-icons": "Typography & Spaces",
+    "zia.folders.zia-look": "Folders",
+    "zia.folders.bounce": "Folders",
+    "zia.folders.tint-when-open": "Folders",
+    "zia.features.folder-icon-suggest": "Folders",
+    "zia.sidebar-panels.style": "Panels & Library",
+    "zia.sidebar-panels.beside": "Panels & Library",
+    "zia.library.zen-look": "Panels & Library",
+    "zia.compact.sidebar-blur": "Compact Mode",
+    "zia.compact.hide-toolbar": "Compact Mode",
+    "zia.compact.toolbar-over-page": "Compact Mode",
+    // Address bar and new tabs
+    "zia.urlbar.position": "Address Bar",
+    "zia.urlbar.center-bar": "Address Bar",
+    "zia.urlbar.zia-look": "Address Bar",
+    "zia.urlbar.dia-style": "Address Bar",
+    "zia.urlbar.pop-up-blur": "Address Bar",
+    "zia.urlbar.site-color": "Address Bar",
+    "zia.urlbar.title-only": "Address Bar",
+    "zia.urlbar.full-url": "Address Bar",
+    "zia.urlbar.center-text": "Address Bar",
+    "zia.urlbar.center-text.pop-up-left": "Address Bar",
+    "zia.features.find-bar": "Address Bar",
+    "zia.newtab.real-tab": "New Tab Page",
+    "zia.newtab.dia-style": "New Tab Page",
+    "zia.newtab.search-engine": "New Tab Page",
+    "zia.newtab.focus-address-bar": "New Tab Page",
+    // Page
+    "zia.swipe.dia-arrow": "Navigation & Split View",
+    "zia.split.pane-bars": "Navigation & Split View",
+    "zia.split.drop-cards": "Navigation & Split View",
+    "zia.pdf.dia-style": "Content & Window",
+    "zia.status-bar": "Content & Window",
+    "zia.window-buttons.hide": "Content & Window",
+    "zia.window-buttons.dim": "Content & Window",
+    "zia.toolbar.menu-button": "Content & Window",
+    // Media
+    "zia.features.media-player": "Music Player",
+    "zia.media.keep-with-pip": "Music Player",
+    "zia.media.youtube-channel-art": "Music Player",
+    "zia.media.hide-emoji": "Music Player",
+    "zia.pip.dia-style": "Picture-in-Picture",
+    "zia.pip.tuck": "Picture-in-Picture",
+    "zia.pip.tuck-spot": "Picture-in-Picture",
+    "zia.pip.tuck-peek": "Picture-in-Picture",
+    "zia.pip.auto-on-tab-switch": "Picture-in-Picture",
+    // AI Downloads
+    "zia.features.tidy-downloads": "AI Renaming",
+    "extensions.downloads.ai_provider": "AI Renaming",
+    "extensions.downloads.enable_debug": "Diagnostics",
+    // Welcome tour
+    "zia.welcome.show": "Onboarding & Updates",
+    "zia.welcome.again": "Onboarding & Updates",
+    "zia.welcome.whats-new-again": "Onboarding & Updates",
+  };
+
+  // Compact segmented pill labels for short multi-choice dropdowns (replaces native selects)
+  const SEGMENTED_CONTROLS = {
+    "zia.urlbar.position": { top: "Top", bottom: "Bottom" },
+    "zia.sidebar.text-size": { smaller: "Smaller", small: "Small", default: "Default", large: "Large" },
+    "zia.glance.links": { off: "Off", external: "Other sites", all: "Every link" },
+    "zia.tab-numbers.key": { cmd: "Cmd / Ctrl", alt: "Option / Alt" },
+    "zia.tab-numbers.color": { blue: "Zia blue", space: "Space" },
+    "zia.sound-bars.color": { glow: "Tab glow", artwork: "Artwork", plain: "Plain" },
+  };
+
+  // One-shot trigger prefs rendered as clean action buttons instead of self-resetting switches
+  const ACTION_BUTTONS = {
+    "zia.welcome.again": "Open tour",
+    "zia.welcome.whats-new-again": "View highlights",
+  };
+
   function settingName(entry) {
     const [name, detail] = SETTING_NAMES[entry.property] || [];
     if (name) {
@@ -21673,8 +21826,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
 
   // A setting added lately carries "since" in preferences.json, the release that brought it:
   // those from the newest three feature releases show "New" till they've been on screen here
-  // once. ponytail: "newest" is the newest stamp, not the running version; stamps on old
-  // settings can be dropped at release time.
+  // once.
   const NEW_SEEN_PREF = "zia.settings.seen-new";
   function newSettings(list) {
     const minor = (version) => Number(version.split(".")[1]);
@@ -21695,7 +21847,6 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     if (open && !open.hasAttribute("closing")) {
       return;
     }
-    // (one still fading out goes at once: opened again then, nothing opened)
     open?.remove();
     const list = await loadSettingsList();
     const platform = { macosx: "macos", win: "windows" }[AppConstants.platform] || "linux";
@@ -21727,35 +21878,60 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       path.setAttribute("d", d);
       svg.append(path);
       parent.append(svg);
+      return svg;
     };
 
-    // ---------- the frame of it: card, head (title, search, close), sections beside the list
+    // ---------- frame: two-column dialog (left navigation rail, right active page + search)
     const overlay = make("div");
     overlay.id = "zia-settings";
     overlay.setAttribute("popover", "manual");
     const scrim = make("div", "zia-set-scrim", overlay);
     const card = make("div", "zia-set-card", scrim);
     card.setAttribute("role", "dialog");
-    card.setAttribute("aria-label", "Zia settings");
-    const head = make("div", "zia-set-head", card);
-    make("div", "zia-set-title", head, "Zia");
-    const searchBox = make("label", "zia-set-search", head);
-    icon(searchBox, "M10 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM20 20l-5.5-5.5");
+    card.setAttribute("aria-label", "Mini Zia settings");
+
+    // Left rail: brand mark + category tabs
+    const rail = make("aside", "zia-set-rail", card);
+    const brand = make("div", "zia-set-brand", rail);
+    make("span", "zia-set-brand-name", brand, "Mini Zia");
+    make("span", "zia-set-version", brand, "3.0");
+    const nav = make("nav", "zia-set-nav", rail);
+    nav.setAttribute("aria-label", "Settings categories");
+
+    // Right column: top bar (page title / search / close) + scrollable page pane
+    const main = make("div", "zia-set-main", card);
+    const head = make("div", "zia-set-head", main);
+    const headInfo = make("div", "zia-set-head-info", head);
+    const headTitle = make("h2", "zia-set-page-title", headInfo, "Look");
+    const headMeta = make("div", "zia-set-page-desc", headInfo, "");
+    const headActions = make("div", "zia-set-head-actions", head);
+
+    const resetSectionBtn = make("button", "zia-set-reset-section", headActions, "Reset");
+    resetSectionBtn.type = "button";
+    resetSectionBtn.title = "Restore defaults for this category";
+    resetSectionBtn.hidden = true;
+
+    const searchBox = make("label", "zia-set-search", headActions);
+    icon(searchBox, "M10.5 4.5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM19.5 19.5l-4.5-4.5");
     const search = make("input", null, searchBox);
     search.type = "search";
-    search.placeholder = "Search settings";
+    search.placeholder = "Search settings…";
     search.setAttribute("autocomplete", "off");
     search.spellcheck = false;
-    const closeButton = make("button", "zia-set-close", head);
+    const clearSearch = make("button", "zia-set-search-clear", searchBox);
+    clearSearch.type = "button";
+    clearSearch.setAttribute("aria-label", "Clear search");
+    clearSearch.hidden = true;
+    icon(clearSearch, "M7 7l10 10M17 7L7 17");
+
+    const closeButton = make("button", "zia-set-close", headActions);
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", "Close");
     icon(closeButton, "M6 6l12 12M18 6L6 18");
-    const body = make("div", "zia-set-body", card);
-    const nav = make("div", "zia-set-nav", body);
-    const listEl = make("div", "zia-set-list", body);
 
-    // Sine's rules for a row's conditions: "if" or "not", nested lists with their own
-    // "operator", and a row's own list "OR" unless it says otherwise
+    const listEl = make("div", "zia-set-list", main);
+
+    // Sine's condition evaluator
     const holds = (conditions, operator) => {
       const results = [conditions].flat().map((cond) => {
         if (cond.if || cond.not) {
@@ -21767,48 +21943,157 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       return operator === "OR" ? results.some(Boolean) : results.every(Boolean);
     };
 
-    // ---------- sections and rows
+    const isDefaultValue = (entry, value) => {
+      if (entry.defaultValue === undefined) {
+        return true;
+      }
+      if (entry.type === "checkbox") {
+        return Boolean(value) === Boolean(entry.defaultValue);
+      }
+      return (value ?? "") === (entry.defaultValue ?? "");
+    };
+
+    // ---------- build sections, sub-groups & controls
     const sections = [];
     const rows = [];
-    let section = null;
-    const newSection = (label) => {
-      const el = make("div", "zia-set-section", listEl);
-      make("div", "zia-set-section-title", el, label);
-      const group = make("div", "zia-set-group", el);
-      const link = make("button", "zia-set-nav-item", nav, label);
-      link.type = "button";
-      link.addEventListener("click", () => el.scrollIntoView({ behavior: "smooth", block: "start" }));
-      section = { el, group, link, rows: [] };
-      sections.push(section);
+    const seenNow = new Set();
+    let activeSection = null;
+    let currentSection = null;
+
+    const getOrCreateGroup = (sec, groupName) => {
+      if (sec.groups.has(groupName)) {
+        return sec.groups.get(groupName);
+      }
+      const wrap = make("div", "zia-set-subgroup", sec.el);
+      if (groupName) {
+        make("div", "zia-set-subgroup-title", wrap, groupName);
+      }
+      const box = make("div", "zia-set-group", wrap);
+      const grp = { name: groupName, wrap, box, rows: [] };
+      sec.groups.set(groupName, grp);
+      return grp;
     };
+
+    const newSection = (label) => {
+      const meta = SECTION_META[label] || {
+        nav: label,
+        desc: "",
+        icon: "M12 5v14M5 12h14",
+      };
+      const el = make("section", "zia-set-section", listEl);
+      // Shown only in cross-section search mode so results clearly identify their category
+      make("div", "zia-set-search-section-label", el, label);
+
+      const link = make("button", "zia-set-nav-item", nav);
+      link.type = "button";
+      const navIcon = make("span", "zia-set-nav-icon", link);
+      icon(navIcon, meta.icon);
+      make("span", "zia-set-nav-label", link, meta.nav);
+      const badge = make("span", "zia-set-nav-badge", link);
+      badge.hidden = true;
+
+      const sec = { label, meta, el, link, badge, groups: new Map(), rows: [] };
+      link.addEventListener("click", () => {
+        if (search.value) {
+          search.value = "";
+          clearSearch.hidden = true;
+        }
+        selectSection(sec);
+      });
+      sections.push(sec);
+      currentSection = sec;
+      if (!activeSection) {
+        activeSection = sec;
+      }
+    };
+
+    const selectSection = (sec) => {
+      activeSection = sec;
+      for (const part of sections) {
+        const isCur = part === sec;
+        part.link.classList.toggle("cur", isCur);
+        part.link.setAttribute("aria-current", isCur ? "page" : "false");
+      }
+      show();
+      listEl.scrollTop = 0;
+    };
+
     for (const entry of list) {
       if (entry.type === "separator") {
         newSection(entry.label);
         continue;
       }
-      if (!section) {
+      if (!currentSection) {
         newSection("General");
       }
       if (entry.disabledOn?.includes(platform)) {
         continue;
       }
-      const row = make("div", "zia-set-row", section.group);
+
+      const defaultGroup =
+        currentSection.label === "Rename downloads with AI" && entry.property !== "zia.features.tidy-downloads" && entry.property !== "extensions.downloads.ai_provider" && entry.property !== "extensions.downloads.enable_debug"
+          ? "Provider & Model"
+          : "";
+      const groupName = SETTING_GROUPS[entry.property] ?? defaultGroup;
+      const grp = getOrCreateGroup(currentSection, groupName);
+
+      const row = make("div", "zia-set-row", grp.box);
       row.classList.toggle("sub", !!entry.conditions);
       const text = make("div", "zia-set-text", row);
       const [name, detail] = settingName(entry);
-      const label = make("div", "zia-set-label", text, name);
+      const label = make("div", "zia-set-label", text);
+      make("span", "zia-set-label-text", label, name);
+
+      const modDot = make("span", "zia-set-mod-dot", label);
+      modDot.title = "Modified from default";
+      modDot.hidden = true;
+
       const isNew = news.fresh.has(entry.property);
       if (isNew) {
         make("span", "zia-set-new", label, "New");
         row.dataset.property = entry.property;
-        section.link.classList.add("new");
+        currentSection.link.classList.add("new");
       }
       if (detail) {
         make("div", "zia-set-desc", text, detail);
       }
+
+      const trailing = make("div", "zia-set-trailing", row);
+      const resetBtn = make("button", "zia-set-row-reset", trailing);
+      resetBtn.type = "button";
+      resetBtn.title = "Reset to default";
+      resetBtn.setAttribute("aria-label", `Reset ${name} to default`);
+      resetBtn.hidden = true;
+      icon(resetBtn, "M4 12a8 8 0 1 0 2.3-5.6L4 8.7M4 4v4.7h4.7");
+      resetBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (entry.defaultValue !== undefined) {
+          writeSetting(list, entry.property, entry.defaultValue);
+        }
+      });
+
       let control;
-      if (entry.type === "checkbox") {
-        control = make("button", "zia-set-switch", row);
+      let kind = entry.type;
+
+      if (entry.type === "checkbox" && ACTION_BUTTONS[entry.property]) {
+        kind = "action";
+        control = make("button", "zia-set-action", trailing, ACTION_BUTTONS[entry.property]);
+        control.type = "button";
+        control.addEventListener("click", (event) => {
+          event.stopPropagation();
+          writeSetting(list, entry.property, true);
+          const original = ACTION_BUTTONS[entry.property];
+          control.textContent = "Opened";
+          control.classList.add("done");
+          setTimeout(() => {
+            if (control.isConnected) {
+              control.textContent = original;
+              control.classList.remove("done");
+            }
+          }, 1200);
+        });
+      } else if (entry.type === "checkbox") {
+        control = make("button", "zia-set-switch", trailing);
         control.type = "button";
         control.setAttribute("role", "switch");
         control.addEventListener("click", (event) => {
@@ -21816,56 +22101,168 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
           writeSetting(list, entry.property, control.getAttribute("aria-checked") !== "true");
         });
         row.addEventListener("click", () => control.click());
+      } else if (entry.type === "dropdown" && SEGMENTED_CONTROLS[entry.property]) {
+        kind = "segmented";
+        const labels = SEGMENTED_CONTROLS[entry.property];
+        control = make("div", "zia-set-seg", trailing);
+        control.setAttribute("role", "radiogroup");
+        for (const option of entry.options || []) {
+          const btn = make("button", "zia-set-seg-btn", control, labels[option.value] || option.label);
+          btn.type = "button";
+          btn.setAttribute("role", "radio");
+          btn.dataset.value = option.value;
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            writeSetting(list, entry.property, option.value);
+          });
+        }
       } else if (entry.type === "dropdown") {
-        control = make("select", "zia-set-select", row);
+        const wrap = make("div", "zia-set-select-wrap", trailing);
+        control = make("select", "zia-set-select", wrap);
         setOptions(control, entry.options || []);
         control.addEventListener("change", () => writeSetting(list, entry.property, control.value));
+        icon(wrap, "M6 9l6 6 6-6");
       } else if (entry.type === "string") {
-        control = make("input", "zia-set-field", row);
-        // (an API key is a secret: not shown as it's typed or read off the screen)
-        control.type = /api_key/i.test(entry.property) ? "password" : "text";
+        const isSecret = /api_key/i.test(entry.property);
+        const wrap = make("div", "zia-set-field-wrap", trailing);
+        control = make("input", "zia-set-field", wrap);
+        control.type = isSecret ? "password" : "text";
         control.placeholder = entry.placeholder || "";
         control.spellcheck = false;
         control.setAttribute("autocomplete", "off");
         control.addEventListener("change", () => writeSetting(list, entry.property, control.value));
+        if (isSecret) {
+          const eye = make("button", "zia-set-field-eye", wrap);
+          eye.type = "button";
+          eye.setAttribute("aria-label", "Toggle visibility");
+          icon(eye, "M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z");
+          eye.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const reveal = control.type === "password";
+            control.type = reveal ? "text" : "password";
+            eye.classList.toggle("revealed", reveal);
+          });
+        }
       } else {
         row.remove();
         continue;
       }
-      control.setAttribute("aria-label", name);
-      // (found by its short name and detail, and by its full label too)
-      // (and the new ones by "new")
-      const words = `${name} ${detail} ${entry.label} ${entry.description || ""} ${section.el.firstChild.textContent}${isNew ? " new" : ""}`.toLowerCase();
-      const one = { entry, row, control, words };
-      rows.push(one);
-      section.rows.push(one);
-    }
-    make("div", "zia-set-none", listEl, "No settings match");
 
-    // ---------- what shows: each row's value, its conditions, then the search
+      control.setAttribute("aria-label", name);
+      const words = `${name} ${detail} ${entry.label} ${entry.description || ""} ${currentSection.label} ${groupName}${isNew ? " new" : ""}`.toLowerCase();
+      const one = { entry, kind, row, control, modDot, resetBtn, words, section: currentSection };
+      rows.push(one);
+      currentSection.rows.push(one);
+      grp.rows.push(one);
+    }
+
+    const emptyBox = make("div", "zia-set-none", listEl);
+    icon(emptyBox, "M10.5 4.5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM19.5 19.5l-4.5-4.5");
+    make("div", "zia-set-none-title", emptyBox, "No matching settings");
+    make("div", "zia-set-none-sub", emptyBox, "Try a different keyword or clear the search filter.");
+
+    // Reset active section handler
+    resetSectionBtn.addEventListener("click", () => {
+      if (!activeSection) {
+        return;
+      }
+      for (const one of activeSection.rows) {
+        if (one.kind !== "action" && one.entry.defaultValue !== undefined && !isDefaultValue(one.entry, values[one.entry.property])) {
+          writeSetting(list, one.entry.property, one.entry.defaultValue);
+        }
+      }
+    });
+
+    // ---------- visibility & active-page rendering
     const show = () => {
       const query = search.value.trim().toLowerCase();
-      let any = false;
+      const searching = query.length > 0;
+      clearSearch.hidden = !searching;
+      card.classList.toggle("searching", searching);
+
+      let matchCount = 0;
+      let anyVisible = false;
+
       for (const one of rows) {
         const allowed = !one.entry.conditions || holds(one.entry.conditions, one.entry.operator || "OR");
-        // (searching, a matching row shows even if its condition hides it, so it can be found)
-        one.row.hidden = query ? !query.split(/\s+/).every((word) => one.words.includes(word)) : !allowed;
-        one.row.classList.toggle("off", !!query && !allowed);
+        if (searching) {
+          const matched = query.split(/\s+/).every((word) => one.words.includes(word));
+          one.row.hidden = !matched;
+          one.row.classList.toggle("off", matched && !allowed);
+          if (matched) {
+            matchCount++;
+          }
+        } else {
+          const inActive = one.section === activeSection;
+          one.row.hidden = !inActive || !allowed;
+          one.row.classList.remove("off");
+          if (inActive && allowed && one.row.dataset.property) {
+            seenNow.add(one.row.dataset.property);
+          }
+        }
       }
+
       for (const part of sections) {
+        let secModified = 0;
+        for (const one of part.rows) {
+          if (one.kind !== "action" && one.entry.defaultValue !== undefined && !isDefaultValue(one.entry, values[one.entry.property])) {
+            secModified++;
+          }
+        }
+        part.badge.textContent = String(secModified);
+        part.badge.hidden = secModified === 0;
+
+        for (const grp of part.groups.values()) {
+          const hasRows = grp.rows.some((one) => !one.row.hidden);
+          grp.wrap.hidden = !hasRows;
+        }
+
         const visible = part.rows.some((one) => !one.row.hidden);
-        part.el.hidden = !visible;
-        part.link.hidden = !visible;
-        any ||= visible;
+        part.el.hidden = searching ? !visible : part !== activeSection;
+        if (searching) {
+          anyVisible ||= visible;
+        } else if (part === activeSection) {
+          anyVisible = true;
+        }
       }
-      listEl.classList.toggle("empty", !any);
+
+      if (searching) {
+        headTitle.textContent = "Search results";
+        headMeta.textContent = matchCount === 1 ? "1 matching setting across all categories" : `${matchCount} matching settings across all categories`;
+        resetSectionBtn.hidden = true;
+      } else if (activeSection) {
+        headTitle.textContent = activeSection.label;
+        headMeta.textContent = activeSection.meta.desc;
+        const activeModified = activeSection.rows.some(
+          (one) => one.kind !== "action" && one.entry.defaultValue !== undefined && !isDefaultValue(one.entry, values[one.entry.property])
+        );
+        resetSectionBtn.hidden = !activeModified;
+      }
+
+      listEl.classList.toggle("empty", !anyVisible);
     };
+
     const fill = () => {
       values = settingValues(list);
       for (const one of rows) {
         const value = values[one.entry.property];
-        if (one.entry.type === "checkbox") {
+        const modified = one.kind !== "action" && one.entry.defaultValue !== undefined && !isDefaultValue(one.entry, value);
+        one.modDot.hidden = !modified;
+        one.resetBtn.hidden = !modified;
+
+        if (one.kind === "checkbox") {
           one.control.setAttribute("aria-checked", String(!!value));
+          continue;
+        }
+        if (one.kind === "action") {
+          continue;
+        }
+        if (one.kind === "segmented") {
+          for (const btn of one.control.children) {
+            const checked = btn.dataset.value === (value ?? "");
+            btn.setAttribute("aria-checked", String(checked));
+            btn.classList.toggle("active", checked);
+          }
           continue;
         }
         // (a saved choice that isn't in the list, a model fetched in Sine's page say, is added
@@ -21880,13 +22277,12 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       show();
       fillModels();
     };
-    // The AI services' model dropdowns with the models each service actually offers, as
-    // Sine's page has them (tidy-downloads-models.js, read live, cached a few minutes):
-    // the list in preferences.json is only a fallback
+
+    // Live AI model lists (tidy-downloads-models.js)
     const fillModels = () => {
       const lists = window.ziaTidyModels;
       for (const one of rows) {
-        if (one.entry.type !== "dropdown" || one.row.hidden || !lists?.handles(one.entry.property)) {
+        if (one.kind !== "dropdown" || one.row.hidden || !lists?.handles(one.entry.property)) {
           continue;
         }
         lists
@@ -21905,49 +22301,23 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
           .catch((err) => noteError("settings page: models", err));
       }
     };
+
+    if (activeSection) {
+      selectSection(activeSection);
+    }
     fill();
+
     search.addEventListener("input", () => {
       show();
       listEl.scrollTop = 0;
     });
+    clearSearch.addEventListener("click", () => {
+      search.value = "";
+      show();
+      search.focus();
+    });
 
-    // the section in view lit in the side list
-    const lit = new IntersectionObserver(
-      (seen) => {
-        for (const item of seen) {
-          if (item.isIntersecting) {
-            for (const part of sections) {
-              part.link.classList.toggle("cur", part.el === item.target);
-            }
-          }
-        }
-      },
-      { root: listEl, rootMargin: "0px 0px -70% 0px" }
-    );
-    for (const part of sections) {
-      lit.observe(part.el);
-    }
-
-    // a "New" row once on screen counts as seen, from the next opening
-    const seenNow = new Set();
-    const spotted = new IntersectionObserver(
-      (seen) => {
-        for (const item of seen) {
-          if (item.isIntersecting) {
-            seenNow.add(item.target.dataset.property);
-          }
-        }
-      },
-      { root: listEl }
-    );
-    for (const one of rows) {
-      if (one.row.dataset.property) {
-        spotted.observe(one.row);
-      }
-    }
-
-    // ---------- a change anywhere shows at once (this panel, Sine's list, another window, one
-    // that turns itself back off), till it's closed
+    // ---------- live pref sync while open
     let refresh = 0;
     const onPref = () => {
       refresh ||= requestAnimationFrame(() => {
@@ -21960,7 +22330,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       Services.prefs.addObserver(property, onPref);
     }
 
-    // ---------- closing: the ✕, Esc (which first clears a search) or a click outside the card
+    // ---------- keyboard & closing
     const onKey = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -21975,6 +22345,15 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
         event.preventDefault();
         event.stopPropagation();
         search.focus();
+        search.select();
+      } else if (!search.value && document.activeElement !== search && (event.key === "ArrowDown" || event.key === "ArrowUp") && nav.contains(document.activeElement)) {
+        event.preventDefault();
+        const idx = sections.indexOf(activeSection);
+        const next = sections[(idx + (event.key === "ArrowDown" ? 1 : -1) + sections.length) % sections.length];
+        if (next) {
+          selectSection(next);
+          next.link.focus();
+        }
       }
     };
     const close = () => {
@@ -21983,10 +22362,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       }
       overlay.setAttribute("closing", "");
       window.removeEventListener("keydown", onKey, true);
-      lit.disconnect();
-      spotted.disconnect();
       if (seenNow.size) {
-        // (kept to the stamped settings, so the list never outgrows them)
         const seen = news.stamped
           .map((entry) => entry.property)
           .filter((property) => seenNow.has(property) || news.seen.includes(property));
@@ -22044,7 +22420,6 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       settings.after(item);
     });
   }
-
   // ---------- Links in Glance (zia.glance.links, #592): with it on, a plain click on a link
   // opens it in Glance, every link or only those to another site, and Shift+click opens it in
   // a new tab. ZiaChild takes the click in the page; here it's checked again (the setting, a web
