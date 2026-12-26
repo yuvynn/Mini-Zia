@@ -97,7 +97,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
   user-select: none;
   color: var(--zia-nt-ink);
@@ -149,7 +149,8 @@
     will-change: transform, opacity;
   }
 
-  /* Centered stage: emblem + search card (nudged slightly above optical center, matching Dia) */
+  /* Top-anchored stage: emblem and input row stay fixed at idle vertical center,
+     so typing suggestions expand the search card strictly downward */
   & .zia-nt-stage {
     position: relative;
     z-index: 1;
@@ -157,8 +158,8 @@
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding: 0 24px;
-    transform: translateY(-4vh);
+    margin-top: max(24px, calc(46vh - 84px));
+    padding: 0 24px 24px;
   }
 
   /* ---------- Dia's sun / horizon emblem ---------- */

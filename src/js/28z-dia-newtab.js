@@ -83,12 +83,13 @@
     };
 
     const defs = el("defs", {}, svg);
-    // Dia's horizon orb: a circle whose bottom arcs gently upward like a rising sun
+    // Dia's horizon orb: a clean circular arc (260deg clockwise from bottom-left
+    // to bottom-right) with rounded bottom tips and a gentle concave arch
     const clip = el("clipPath", { id: clipId }, defs);
     el(
       "path",
       {
-        d: "M 50 4 A 46 46 0 1 1 85.2 79.6 C 83.2 82.0 80.5 82.4 77.8 81.1 C 69.2 77.0 59.8 74.8 50 74.8 C 40.2 74.8 30.8 77.0 22.2 81.1 C 19.5 82.4 16.8 82.0 14.8 79.6 A 46 46 0 0 1 50 4 Z",
+        d: "M 14.76 79.57 A 46 46 0 1 1 85.24 79.57 C 82.6 82.7 79.8 83.0 77.0 81.8 C 68.5 78.2 59.5 75.0 50.0 75.0 C 40.5 75.0 31.5 78.2 23.0 81.8 C 20.2 83.0 17.4 82.7 14.76 79.57 Z",
       },
       clip
     );
@@ -104,7 +105,7 @@
     el("stop", { offset: "100%", style: "stop-color: var(--zia-nt-emblem-deep); stop-opacity: 0" }, glow);
 
     // Subtle organic cloud texture inside the orb
-    const filter = el("filter", { id: cloudId, x: "0%", y: "0%", width: "100%", height: "100%" }, defs);
+    const filter = el("filter", { id: cloudId, x: "-10%", y: "-10%", width: "120%", height: "120%" }, defs);
     el("feTurbulence", { type: "fractalNoise", baseFrequency: "0.042 0.058", numOctaves: "3", seed: String((uid % 7) + 3), result: "noise" }, filter);
     el(
       "feColorMatrix",
