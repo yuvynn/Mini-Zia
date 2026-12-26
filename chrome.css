@@ -11506,17 +11506,31 @@ zen-workspace-creation {
   --zia-nt-card-bg: color-mix(in srgb, var(--zen-primary-color) 4%, rgba(255, 255, 255, 0.84));
 }
 
+/* Hide & disable the omnibar on Dia new tab (no hover, no click, matching Dia) */
+:root[zia-on-newtab="true"]:not([zia-split="true"]):not([inDOMFullscreen="true"]):not([popup-window]):not(#zia-none) {
+  & #urlbar-container,
+  & #urlbar-container * {
+    pointer-events: none !important;
+  }
+
+  & #urlbar:not([focused]):not([breakout-extend]) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  & #urlbar:is([focused], [breakout-extend]),
+  & #urlbar:is([focused], [breakout-extend]) * {
+    pointer-events: auto !important;
+  }
+}
+
 /* Seamless toolbar over the translucent new tab canvas (no dividing line) */
 :root[zia-on-newtab="true"]:not([zia-split="true"]):not([zen-single-toolbar="true"]):not([inDOMFullscreen="true"]):not([popup-window]):not(#zia-none) {
   & #zen-appcontent-navbar-wrapper {
     background: var(--zia-nt-bg) !important;
     border-bottom-color: transparent !important;
     border-top-color: transparent !important;
-  }
-
-  /* Keep the address bar serene until hovered or focused */
-  & #urlbar:not(:hover):not([focused]):not([breakout-extend]) .urlbar-input::placeholder {
-    opacity: 0 !important;
   }
 }
 
@@ -11591,7 +11605,7 @@ zen-workspace-creation {
     will-change: transform, opacity;
   }
 
-  /* Top-anchored stage: emblem and input row stay fixed at idle vertical center,
+  /* Top-anchored stage: emblem and input row stay fixed higher in the viewport,
      so typing suggestions expand the search card strictly downward */
   & .zia-nt-stage {
     position: relative;
@@ -11600,16 +11614,16 @@ zen-workspace-creation {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    margin-top: max(24px, calc(46vh - 84px));
+    margin-top: max(20px, calc(37vh - 46px));
     padding: 0 24px 24px;
   }
 
   /* ---------- Dia's sun / horizon emblem ---------- */
   & .zia-nt-emblem {
     position: relative;
-    width: 56px;
-    height: 50px;
-    margin-bottom: 20px;
+    width: 72px;
+    height: 60px;
+    margin-bottom: 30px;
     flex: none;
     display: grid;
     place-items: center;
@@ -11618,22 +11632,25 @@ zen-workspace-creation {
 
   & .zia-nt-emblem svg {
     display: block;
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
     overflow: visible;
   }
 
   /* ---------- Search card ---------- */
   & .zia-nt-card {
-    width: min(532px, 100%);
+    --zia-nt-row-h: 35px;
+    --zia-nt-row-gap: 2px;
+    --zia-nt-results-h: calc(6 * var(--zia-nt-row-h) + 5 * var(--zia-nt-row-gap) + 2px);
+    width: min(580px, 100%);
     background: var(--zia-nt-card-bg);
     backdrop-filter: blur(26px) saturate(1.4);
-    border-radius: calc(15px * var(--zia-squircle-grow));
+    border-radius: calc(16px * var(--zia-squircle-grow));
     box-shadow:
       inset 0 0 0 0.5px var(--zia-nt-card-border),
       var(--zia-glass-edge-lit, 0 0 transparent),
       0 14px 40px rgba(0, 0, 0, 0.28);
-    padding: 12px 12px 10px;
+    padding: 14px 14px 12px;
     display: flex;
     flex-direction: column;
     transition: box-shadow 0.2s ease, background-color 0.24s ease;
@@ -11665,8 +11682,8 @@ zen-workspace-creation {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 30px;
-    padding: 2px 4px 8px 6px;
+    min-height: 32px;
+    padding: 2px 4px 10px 6px;
   }
 
   & .zia-nt-search-icon {
@@ -11750,29 +11767,30 @@ zen-workspace-creation {
     pointer-events: auto;
   }
 
-  /* Smoothly expanding live Google suggestions */
+  /* Expand immediately to 6-item height so suggestions appear without jumping */
   & .zia-nt-results-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
+    height: 0;
+    overflow: hidden;
     opacity: 0;
     transition:
-      grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.16s ease,
       margin-bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     margin-bottom: 0;
   }
 
   & .zia-nt-card[has-query] .zia-nt-results-wrap {
-    grid-template-rows: 1fr;
+    height: var(--zia-nt-results-h);
     opacity: 1;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   & .zia-nt-results {
+    height: 100%;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--zia-nt-row-gap);
     padding-top: 2px;
   }
 
@@ -11780,8 +11798,9 @@ zen-workspace-creation {
     appearance: none;
     border: 0;
     margin: 0;
+    flex: none;
     width: 100%;
-    height: 34px;
+    height: var(--zia-nt-row-h);
     padding: 0 10px;
     display: flex;
     align-items: center;

@@ -22608,7 +22608,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
             noteError("dia newtab: suggest", err);
           }
         }
-      }, 110);
+      }, 60);
     };
 
     const resetQuery = () => {
@@ -22623,15 +22623,22 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     input.addEventListener("input", () => {
       const query = input.value.trim();
       if (!query) {
-        abortSuggestions();
-        items = [];
-        selectedIndex = 0;
-        card.removeAttribute("has-query");
-        resultsEl.replaceChildren();
+        resetQuery();
         return;
       }
       card.setAttribute("has-query", "");
-      renderSuggestions(query, []);
+      if (!items.length) {
+        renderSuggestions(query, []);
+      } else {
+        // Keep current suggestions visible until new ones arrive to avoid row-count flicker
+        items[0] = query;
+        selectedIndex = 0;
+        syncSelected();
+        const firstTerm = resultsEl.firstElementChild?.querySelector(".zia-nt-row-label > span:first-child");
+        if (firstTerm) {
+          firstTerm.textContent = query;
+        }
+      }
       fetchSuggestions(query);
     });
 
