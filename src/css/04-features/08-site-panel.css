@@ -10,14 +10,14 @@
    the space and macOS differed.) */
 #zen-unified-site-data-panel {
   --panel-border-color: transparent !important;
-  --zia-site-panel-radius: calc(18px * var(--zia-squircle-grow));
+  --zia-site-panel-radius: calc(22px * var(--zia-squircle-grow));
   --panel-border-radius: var(--zia-site-panel-radius) !important;
   --arrowpanel-border-color: transparent !important;
   --arrowpanel-border-radius: var(--zia-site-panel-radius) !important;
   --zia-site-tile: color-mix(in srgb, currentColor 7%, transparent);
   --zia-site-tile-hover: color-mix(in srgb, currentColor 12%, transparent);
   --zia-site-tile-on: color-mix(in srgb, currentColor 20%, transparent);
-  /* Concentric with the panel's outer radius minus its padding (18px - 10px = 8px) */
+  /* Concentric with the panel's outer radius minus its padding (22px - 14px = 8px) */
   --zia-site-tile-radius: var(--zia-sq-sm);
   --zia-site-inner-radius: var(--zia-sq-2xs);
   /* (flat, as macOS's own pop-ups' buttons: the glass edge on every tile was heavy
@@ -26,6 +26,7 @@
   font-size: var(--zia-text-size);
 
   &::part(content) {
+    border-radius: var(--zia-site-panel-radius) !important;
     corner-shape: var(--zia-squircle) !important;
     border: none !important;
     box-shadow: var(--zia-glass-edge-lit) !important;
