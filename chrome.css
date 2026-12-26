@@ -10964,68 +10964,77 @@ zen-workspace-creation {
   inset: 0;
   clip-path: var(--zg-clip-below, none);
 }
-/* Mini Zia Settings (11-settings-page.js): Dia-inspired tabbed settings panel with
-   focused category pages, grouped inset cards, tactile segmented controls, action buttons,
-   and dedicated high-contrast light & dark surface tokens. */
+/* Zia Tweaks (11-settings-page.js): styled after Zen Browser's native Settings UI
+   — frosted translucent sidebar with top search & category list, darker/cleaner elevated
+   main pane, large category heading, inset row cards, outlined/accent switches, and
+   high-contrast Light Mode adaptation. */
 #zia-settings {
   color-scheme: dark;
-  --zia-set-bg: #1e1e22;
-  --zia-set-rail: #17171a;
-  --zia-set-group-bg: rgba(255, 255, 255, 0.045);
-  --zia-set-group-border: rgba(255, 255, 255, 0.08);
+  --zia-set-shell: rgba(24, 24, 27, 0.72);
+  --zia-set-rail: rgba(20, 20, 23, 0.45);
+  --zia-set-main: rgba(30, 30, 34, 0.86);
+  --zia-set-group-bg: rgba(255, 255, 255, 0.055);
+  --zia-set-group-border: rgba(255, 255, 255, 0.065);
   --zia-set-group-shadow: none;
-  --zia-set-divider: rgba(255, 255, 255, 0.075);
-  --zia-set-ink: #f5f5f7;
-  --zia-set-dim: #a1a1aa;
+  --zia-set-divider: rgba(255, 255, 255, 0.07);
+  --zia-set-ink: #f4f4f6;
+  --zia-set-dim: rgba(244, 244, 246, 0.58);
   --zia-set-hover: rgba(255, 255, 255, 0.065);
-  --zia-set-active: rgba(255, 255, 255, 0.12);
+  --zia-set-active: rgba(255, 255, 255, 0.1);
   --zia-set-active-border: rgba(255, 255, 255, 0.12);
-  --zia-set-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --zia-set-field: rgba(255, 255, 255, 0.065);
-  --zia-set-field-border: rgba(255, 255, 255, 0.11);
-  --zia-set-field-focus: rgba(255, 255, 255, 0.1);
-  --zia-set-accent: #0a84ff;
-  --zia-set-accent-soft: rgba(10, 132, 255, 0.18);
-  --zia-set-track: rgba(255, 255, 255, 0.2);
-  --zia-set-track-hover: rgba(255, 255, 255, 0.28);
-  --zia-set-thumb: #ffffff;
-  --zia-set-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --zia-set-seg-bg: rgba(0, 0, 0, 0.26);
-  --zia-set-seg-active: rgba(255, 255, 255, 0.16);
+  --zia-set-active-shadow: none;
+  --zia-set-field: rgba(255, 255, 255, 0.075);
+  --zia-set-field-border: rgba(255, 255, 255, 0.12);
+  --zia-set-field-focus: rgba(255, 255, 255, 0.11);
+  --zia-set-accent: #529c8b;
+  --zia-set-accent-soft: color-mix(in srgb, var(--zia-set-accent) 22%, transparent);
+  --zia-set-track: rgba(255, 255, 255, 0.09);
+  --zia-set-track-border: rgba(255, 255, 255, 0.34);
+  --zia-set-track-hover: rgba(255, 255, 255, 0.15);
+  --zia-set-thumb: rgba(255, 255, 255, 0.55);
+  --zia-set-thumb-on: #ffffff;
+  --zia-set-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --zia-set-seg-bg: rgba(0, 0, 0, 0.28);
+  --zia-set-seg-active: rgba(255, 255, 255, 0.14);
   --zia-set-seg-ink: #ffffff;
-  --zia-set-sub-line: rgba(255, 255, 255, 0.12);
-  --zia-set-btn-bg: rgba(255, 255, 255, 0.09);
-  --zia-set-btn-hover: rgba(255, 255, 255, 0.15);
+  --zia-set-sub-line: rgba(255, 255, 255, 0.14);
+  --zia-set-btn-bg: rgba(255, 255, 255, 0.085);
+  --zia-set-btn-hover: rgba(255, 255, 255, 0.14);
   --zia-set-btn-border: rgba(255, 255, 255, 0.12);
-  --zia-set-card-shadow: var(--zia-glass-edge-dark), var(--zia-shadow-modal);
+  --zia-set-card-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 28px 72px rgba(0, 0, 0, 0.56);
 
   color: var(--zia-set-ink);
   font-size: var(--zia-text-size);
   font-weight: 400;
 
-  /* Explicit high-contrast Light Mode tokens (independent of active website colour) */
+  /* High-contrast Light Mode adaptation */
   :root[zia-light] & {
     color-scheme: light;
-    --zia-set-bg: #f5f5f7;
-    --zia-set-rail: #ececef;
+    --zia-set-shell: rgba(244, 244, 247, 0.84);
+    --zia-set-rail: rgba(235, 235, 240, 0.72);
+    --zia-set-main: rgba(250, 250, 252, 0.94);
     --zia-set-group-bg: #ffffff;
     --zia-set-group-border: rgba(15, 23, 42, 0.095);
     --zia-set-group-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     --zia-set-divider: rgba(15, 23, 42, 0.08);
     --zia-set-ink: #141417;
     --zia-set-dim: #52525b;
-    --zia-set-hover: rgba(15, 23, 42, 0.055);
+    --zia-set-hover: rgba(15, 23, 42, 0.05);
     --zia-set-active: #ffffff;
     --zia-set-active-border: rgba(15, 23, 42, 0.1);
     --zia-set-active-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    --zia-set-field: #ffffff;
-    --zia-set-field-border: rgba(15, 23, 42, 0.16);
+    --zia-set-field: rgba(255, 255, 255, 0.9);
+    --zia-set-field-border: rgba(15, 23, 42, 0.15);
     --zia-set-field-focus: #ffffff;
     --zia-set-accent: #007aff;
     --zia-set-accent-soft: rgba(0, 122, 255, 0.12);
-    --zia-set-track: #c7c7cc;
-    --zia-set-track-hover: #b4b4bb;
+    --zia-set-track: #d4d4d8;
+    --zia-set-track-border: #a1a1aa;
+    --zia-set-track-hover: #c4c4ca;
     --zia-set-thumb: #ffffff;
+    --zia-set-thumb-on: #ffffff;
     --zia-set-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.24), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
     --zia-set-seg-bg: rgba(15, 23, 42, 0.075);
     --zia-set-seg-active: #ffffff;
@@ -11034,7 +11043,9 @@ zen-workspace-creation {
     --zia-set-btn-bg: #ffffff;
     --zia-set-btn-hover: #f0f0f4;
     --zia-set-btn-border: rgba(15, 23, 42, 0.15);
-    --zia-set-card-shadow: var(--zia-glass-edge-light), 0 24px 60px rgba(15, 23, 42, 0.18);
+    --zia-set-card-shadow:
+      inset 0 0 0 1px rgba(15, 23, 42, 0.09),
+      0 24px 64px rgba(15, 23, 42, 0.2);
   }
 
   & * {
@@ -11063,17 +11074,18 @@ zen-workspace-creation {
     justify-content: center;
   }
 
-  /* ---------- main dialog shell ---------- */
+  /* ---------- main Zen-style split dialog shell ---------- */
   & .zia-set-card {
     position: relative;
     display: flex !important;
     flex-direction: column;
     flex: none;
-    width: min(880px, 100vw - 48px);
-    height: min(630px, 100vh - 48px);
+    width: min(920px, 100vw - 44px);
+    height: min(680px, 100vh - 44px);
     border-radius: var(--zia-sq-2xl);
     corner-shape: var(--zia-squircle) !important;
-    background: var(--zia-set-bg);
+    background: var(--zia-set-shell);
+    backdrop-filter: blur(42px) saturate(1.45);
     box-shadow: var(--zia-set-card-shadow);
     overflow: hidden;
     transition: translate 0.3s var(--zia-ease-out), scale 0.3s var(--zia-ease-out);
@@ -11096,14 +11108,15 @@ zen-workspace-creation {
     flex-direction: row !important;
 
     & > .zia-set-nav {
-      width: 196px;
+      width: 210px;
       flex: none;
-      padding: 10px 8px;
+      padding: 12px 10px;
       background: var(--zia-set-rail);
       border-inline-end: 1px solid var(--zia-set-divider);
     }
 
     & > .zia-set-list {
+      background: var(--zia-set-main);
       padding-top: 8px;
     }
   }
@@ -11115,233 +11128,35 @@ zen-workspace-creation {
     color: var(--zia-set-ink);
   }
 
-  /* ---------- left category navigation rail ---------- */
+  /* ---------- left category rail (Zen Settings style: Search on top, grouped tabs, quiet footer) ---------- */
   & .zia-set-rail {
-    width: 206px;
+    width: 232px;
     flex: none;
     display: flex !important;
     flex-direction: column !important;
     background: var(--zia-set-rail);
-    border-inline-end: 1px solid var(--zia-set-divider);
+    padding: 14px 10px 12px;
+    gap: 10px;
   }
 
-  & .zia-set-brand {
-    display: flex;
-    align-items: center;
-    gap: var(--zia-space-2);
-    padding: 18px 16px 12px;
-  }
-
-  & .zia-set-brand-name {
-    font-size: var(--zia-text-lg);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--zia-set-ink);
-  }
-
-  & .zia-set-version {
-    padding: 1px 6px;
-    border-radius: var(--zia-radius-pill);
-    background: var(--zia-set-accent-soft);
-    color: var(--zia-set-accent);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  & .zia-set-nav {
-    flex: 1;
-    min-height: 0;
-    padding: 4px 10px 14px;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 2px;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-
-  & .zia-set-nav-item {
-    appearance: none;
-    border: 1px solid transparent;
+  & .zia-set-search-wrap {
     flex: none;
-    height: 34px;
-    padding: 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    text-align: start;
-    border-radius: var(--zia-sq-sm);
-    corner-shape: var(--zia-squircle) !important;
-    background: transparent;
-    color: var(--zia-set-dim);
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color var(--zia-dur-fast) ease, color var(--zia-dur-fast) ease, box-shadow var(--zia-dur-fast) ease;
-
-    &:hover {
-      background: var(--zia-set-hover);
-      color: var(--zia-set-ink);
-    }
-
-    &.cur {
-      background: var(--zia-set-active);
-      border-color: var(--zia-set-active-border);
-      box-shadow: var(--zia-set-active-shadow);
-      color: var(--zia-set-ink);
-      font-weight: 600;
-
-      & .zia-set-nav-icon {
-        color: var(--zia-set-accent);
-      }
-    }
-
-    &.new .zia-set-nav-label::after {
-      content: "";
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      margin-inline-start: 6px;
-      border-radius: 50%;
-      vertical-align: 1px;
-      background: var(--zia-set-accent);
-    }
-  }
-
-  & .zia-set-card.searching .zia-set-nav-item.cur {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    color: var(--zia-set-dim);
-    font-weight: 500;
-
-    & .zia-set-nav-icon {
-      color: inherit;
-    }
-  }
-
-  & .zia-set-nav-icon {
-    width: 16px;
-    height: 16px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    color: inherit;
-
-    & svg {
-      width: 15px;
-      height: 15px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-  }
-
-  & .zia-set-nav-label {
-    flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  & .zia-set-nav-badge {
-    flex: none;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 5px;
-    border-radius: var(--zia-radius-pill);
-    background: var(--zia-set-accent-soft);
-    color: var(--zia-set-accent);
-    font-size: 10.5px;
-    font-weight: 600;
-    line-height: 18px;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ---------- right main column ---------- */
-  & .zia-set-main {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  & .zia-set-head {
-    display: flex;
-    align-items: center;
-    gap: var(--zia-space-3);
-    padding: 16px 18px 14px 24px;
-    border-bottom: 1px solid var(--zia-set-divider);
-  }
-
-  & .zia-set-head-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  & .zia-set-page-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    color: var(--zia-set-ink);
-  }
-
-  & .zia-set-page-desc {
-    margin-top: 2px;
-    font-size: var(--zia-text-sm);
-    color: var(--zia-set-dim);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  & .zia-set-head-actions {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: var(--zia-space-2);
-  }
-
-  & .zia-set-reset-section {
-    appearance: none;
-    height: 30px;
-    padding: 0 10px;
-    border: 1px solid var(--zia-set-btn-border);
-    border-radius: var(--zia-sq-xs);
-    corner-shape: var(--zia-squircle) !important;
-    background: var(--zia-set-btn-bg);
-    color: var(--zia-set-dim);
-    font-size: var(--zia-text-sm);
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color var(--zia-dur-fast) ease, color var(--zia-dur-fast) ease;
-
-    &:hover {
-      background: var(--zia-set-btn-hover);
-      color: var(--zia-set-ink);
-    }
   }
 
   & .zia-set-search {
-    width: 196px;
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 7px;
-    height: 32px;
+    gap: 8px;
+    height: 34px;
     padding: 0 8px 0 10px;
     border: 1px solid var(--zia-set-field-border);
     border-radius: var(--zia-sq-sm);
     corner-shape: var(--zia-squircle) !important;
     background: var(--zia-set-field);
-    transition: border-color var(--zia-dur-fast) ease, width var(--zia-dur-base) var(--zia-ease-out), background-color var(--zia-dur-fast) ease;
+    transition: border-color var(--zia-dur-fast) ease, background-color var(--zia-dur-fast) ease;
 
     &:focus-within {
-      width: 236px;
       border-color: var(--zia-set-accent);
       background: var(--zia-set-field-focus);
     }
@@ -11405,12 +11220,216 @@ zen-workspace-creation {
     }
   }
 
-  & .zia-set-close {
+  & .zia-set-nav {
+    flex: 1;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  & .zia-set-nav-sep {
+    height: 1px;
+    margin: 8px 6px;
+    background: var(--zia-set-divider);
+    flex: none;
+  }
+
+  & .zia-set-nav-item {
     appearance: none;
     border: 1px solid transparent;
     flex: none;
-    width: 30px;
-    height: 30px;
+    height: 35px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: start;
+    border-radius: var(--zia-sq-sm);
+    corner-shape: var(--zia-squircle) !important;
+    background: transparent;
+    color: var(--zia-set-ink);
+    opacity: 0.78;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--zia-dur-fast) ease, opacity var(--zia-dur-fast) ease, border-color var(--zia-dur-fast) ease, box-shadow var(--zia-dur-fast) ease;
+
+    &:hover {
+      background: var(--zia-set-hover);
+      opacity: 1;
+    }
+
+    &.cur {
+      background: var(--zia-set-active);
+      border-color: var(--zia-set-active-border);
+      box-shadow: var(--zia-set-active-shadow);
+      opacity: 1;
+      font-weight: 600;
+    }
+
+    &.new .zia-set-nav-label::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-inline-start: 6px;
+      border-radius: 50%;
+      vertical-align: 1px;
+      background: var(--zia-set-accent);
+    }
+  }
+
+  & .zia-set-card.searching .zia-set-nav-item.cur {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    opacity: 0.78;
+    font-weight: 500;
+  }
+
+  & .zia-set-nav-icon {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: inherit;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  & .zia-set-nav-label {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .zia-set-nav-badge {
+    flex: none;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--zia-radius-pill);
+    background: var(--zia-set-accent-soft);
+    color: var(--zia-set-accent);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .zia-set-rail-foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 2px;
+    border-top: 1px solid var(--zia-set-divider);
+  }
+
+  & .zia-set-brand-name {
+    font-size: var(--zia-text-sm);
+    font-weight: 600;
+    color: var(--zia-set-dim);
+  }
+
+  & .zia-set-version {
+    padding: 1px 6px;
+    border-radius: var(--zia-radius-pill);
+    background: var(--zia-set-hover);
+    color: var(--zia-set-dim);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ---------- right elevated pane (Zen Settings main surface) ---------- */
+  & .zia-set-main {
+    flex: 1;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--zia-set-main);
+    border-inline-start: 1px solid var(--zia-set-divider);
+  }
+
+  & .zia-set-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--zia-space-3);
+    padding: 20px 20px 10px 32px;
+  }
+
+  & .zia-set-head-info {
+    flex: 1;
+    min-width: 0;
+    padding-top: 6px;
+  }
+
+  & .zia-set-page-title {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--zia-set-ink);
+  }
+
+  & .zia-set-page-desc {
+    margin-top: 4px;
+    font-size: var(--zia-text-sm);
+    color: var(--zia-set-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  & .zia-set-head-actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--zia-space-2);
+  }
+
+  & .zia-set-reset-section {
+    appearance: none;
+    height: 28px;
+    padding: 0 11px;
+    border: 1px solid var(--zia-set-btn-border);
+    border-radius: var(--zia-sq-xs);
+    corner-shape: var(--zia-squircle) !important;
+    background: var(--zia-set-btn-bg);
+    color: var(--zia-set-dim);
+    font-size: var(--zia-text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--zia-dur-fast) ease, color var(--zia-dur-fast) ease;
+
+    &:hover {
+      background: var(--zia-set-btn-hover);
+      color: var(--zia-set-ink);
+    }
+  }
+
+  & .zia-set-close {
+    appearance: none;
+    border: 0;
+    flex: none;
+    width: 28px;
+    height: 28px;
     padding: 0;
     border-radius: var(--zia-sq-xs);
     corner-shape: var(--zia-squircle) !important;
@@ -11431,7 +11450,7 @@ zen-workspace-creation {
       height: 15px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 2;
+      stroke-width: 1.9;
       stroke-linecap: round;
     }
   }
@@ -11441,14 +11460,14 @@ zen-workspace-creation {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 18px 24px 28px;
+    padding: 8px 32px 30px;
     scrollbar-width: thin;
   }
 
   & .zia-set-section {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
   }
 
   & .zia-set-card.searching .zia-set-section + .zia-set-section {
@@ -11461,7 +11480,7 @@ zen-workspace-creation {
     font-weight: 600;
     color: var(--zia-set-ink);
     padding-inline: 2px;
-    margin-bottom: -8px;
+    margin-bottom: -10px;
   }
 
   & .zia-set-card.searching .zia-set-search-section-label {
@@ -11471,14 +11490,15 @@ zen-workspace-creation {
   & .zia-set-subgroup {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
   }
 
   & .zia-set-subgroup-title {
-    padding-inline: 4px;
-    font-size: var(--zia-text-sm);
+    padding-inline: 2px;
+    font-size: 13px;
     font-weight: 600;
-    color: var(--zia-set-dim);
+    color: var(--zia-set-ink);
+    opacity: 0.92;
   }
 
   & .zia-set-group {
@@ -11495,9 +11515,9 @@ zen-workspace-creation {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     min-height: 46px;
-    padding: 10px 14px;
+    padding: 11px 16px;
     transition: background-color var(--zia-dur-fast) ease;
 
     &:has(.zia-set-switch) {
@@ -11510,21 +11530,20 @@ zen-workspace-creation {
 
     /* Dependent sub-setting: indented with a subtle vertical guide line */
     &.sub {
-      padding-inline-start: 30px;
+      padding-inline-start: 32px;
 
       &::before {
         content: "";
         position: absolute;
         inset-inline-start: 16px;
-        top: 8px;
-        bottom: 8px;
+        top: 9px;
+        bottom: 9px;
         width: 2px;
         border-radius: 2px;
         background: var(--zia-set-sub-line);
       }
     }
 
-    /* Matching search result whose parent toggle is currently off */
     &.off {
       opacity: 0.52;
     }
@@ -11544,7 +11563,7 @@ zen-workspace-creation {
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-    font-weight: 500;
+    font-weight: 450;
     color: var(--zia-set-ink);
     line-height: 1.3;
   }
@@ -11582,7 +11601,6 @@ zen-workspace-creation {
     gap: var(--zia-space-2);
   }
 
-  /* Per-row reset icon button (revealed on row hover when value != default) */
   & .zia-set-row-reset {
     appearance: none;
     border: 0;
@@ -11620,10 +11638,10 @@ zen-workspace-creation {
     opacity: 1;
   }
 
-  /* ---------- switch control ---------- */
+  /* ---------- Zen Settings outlined-pill toggle switch ---------- */
   & .zia-set-switch {
     appearance: none !important;
-    border: 0 !important;
+    border: 1.5px solid var(--zia-set-track-border) !important;
     flex: none;
     position: relative;
     width: 38px;
@@ -11634,21 +11652,20 @@ zen-workspace-creation {
     corner-shape: round !important;
     cursor: pointer;
     background: var(--zia-set-track) !important;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
-    transition: background-color var(--zia-dur-base) ease;
+    transition: background-color var(--zia-dur-base) ease, border-color var(--zia-dur-base) ease;
 
     &::after {
       content: "";
       position: absolute;
-      top: 2px;
-      inset-inline-start: 2px;
-      width: 18px;
-      height: 18px;
+      top: 50%;
+      inset-inline-start: 2.5px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: var(--zia-set-thumb);
       box-shadow: var(--zia-set-thumb-shadow);
-      translate: 0 0;
-      transition: translate 0.28s var(--zia-spring, ease);
+      translate: 0 -50%;
+      transition: translate 0.26s var(--zia-spring, ease), background-color var(--zia-dur-base) ease;
     }
 
     &:hover {
@@ -11657,10 +11674,11 @@ zen-workspace-creation {
 
     &[aria-checked="true"] {
       background: var(--zia-set-accent) !important;
-      box-shadow: none;
+      border-color: transparent !important;
 
       &::after {
-        translate: 16px 0;
+        background: var(--zia-set-thumb-on);
+        translate: 16px -50%;
       }
     }
   }
@@ -11703,11 +11721,11 @@ zen-workspace-creation {
     }
   }
 
-  /* ---------- action button (for one-shot triggers) ---------- */
+  /* ---------- Zen Settings button & dropdown controls ---------- */
   & .zia-set-action {
     appearance: none;
     height: 30px;
-    padding: 0 12px;
+    padding: 0 13px;
     border: 1px solid var(--zia-set-btn-border);
     border-radius: var(--zia-sq-sm);
     corner-shape: var(--zia-squircle) !important;
@@ -11733,7 +11751,6 @@ zen-workspace-creation {
     }
   }
 
-  /* ---------- styled dropdown select ---------- */
   & .zia-set-select-wrap {
     position: relative;
     display: inline-flex;
@@ -11758,11 +11775,11 @@ zen-workspace-creation {
     min-height: 0 !important;
     max-width: 230px;
     margin: 0 !important;
-    padding: 0 28px 0 10px !important;
-    border: 1px solid var(--zia-set-field-border) !important;
+    padding: 0 28px 0 11px !important;
+    border: 1px solid var(--zia-set-btn-border) !important;
     border-radius: var(--zia-sq-sm) !important;
     corner-shape: var(--zia-squircle) !important;
-    background: var(--zia-set-field) !important;
+    background: var(--zia-set-btn-bg) !important;
     color: var(--zia-set-ink) !important;
     font-size: var(--zia-text-sm) !important;
     font-weight: 500 !important;
@@ -11770,15 +11787,21 @@ zen-workspace-creation {
     outline: none !important;
     appearance: none !important;
     cursor: pointer;
-    transition: border-color var(--zia-dur-fast) ease;
+    transition: border-color var(--zia-dur-fast) ease, background-color var(--zia-dur-fast) ease;
 
     &:hover {
+      background: var(--zia-set-btn-hover) !important;
       border-color: var(--zia-set-accent) !important;
     }
 
     & option {
-      background: var(--zia-set-bg);
-      color: var(--zia-set-ink);
+      background: #242428;
+      color: #f4f4f6;
+    }
+
+    :root[zia-light] & option {
+      background: #ffffff;
+      color: #141417;
     }
   }
 

@@ -21881,7 +21881,8 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       return svg;
     };
 
-    // ---------- frame: two-column dialog (left navigation rail, right active page + search)
+    // ---------- frame: Zen Settings style split window (frosted left rail with top
+    // search + categories, right elevated content pane with top-right close)
     const overlay = make("div");
     overlay.id = "zia-settings";
     overlay.setAttribute("popover", "manual");
@@ -21890,16 +21891,31 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-label", "Zia Tweaks");
 
-    // Left rail: brand mark + category tabs
+    // Left rail: top search bar + grouped category list + quiet footer mark
     const rail = make("div", "zia-set-rail", card);
-    const brand = make("div", "zia-set-brand", rail);
-    make("span", "zia-set-brand-name", brand, "Zia Tweaks");
-    make("span", "zia-set-version", brand, "3.0");
+    const searchWrap = make("div", "zia-set-search-wrap", rail);
+    const searchBox = make("label", "zia-set-search", searchWrap);
+    icon(searchBox, "M10.5 4.5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM19.5 19.5l-4.5-4.5");
+    const search = make("input", null, searchBox);
+    search.type = "search";
+    search.placeholder = "Search";
+    search.setAttribute("autocomplete", "off");
+    search.spellcheck = false;
+    const clearSearch = make("button", "zia-set-search-clear", searchBox);
+    clearSearch.type = "button";
+    clearSearch.setAttribute("aria-label", "Clear search");
+    clearSearch.hidden = true;
+    icon(clearSearch, "M7 7l10 10M17 7L7 17");
+
     const nav = make("div", "zia-set-nav", rail);
     nav.setAttribute("role", "navigation");
-    nav.setAttribute("aria-label", "Settings categories");
+    nav.setAttribute("aria-label", "Zia Tweaks categories");
 
-    // Right column: top bar (page title / search / close) + scrollable page pane
+    const railFoot = make("div", "zia-set-rail-foot", rail);
+    make("span", "zia-set-brand-name", railFoot, "Zia Tweaks");
+    make("span", "zia-set-version", railFoot, "v3.0");
+
+    // Right column: borderless header (page title + reset + close) + scrollable content
     const main = make("div", "zia-set-main", card);
     const head = make("div", "zia-set-head", main);
     const headInfo = make("div", "zia-set-head-info", head);
@@ -21909,23 +21925,10 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     const headMeta = make("div", "zia-set-page-desc", headInfo, "");
     const headActions = make("div", "zia-set-head-actions", head);
 
-    const resetSectionBtn = make("button", "zia-set-reset-section", headActions, "Reset");
+    const resetSectionBtn = make("button", "zia-set-reset-section", headActions, "Reset defaults");
     resetSectionBtn.type = "button";
     resetSectionBtn.title = "Restore defaults for this category";
     resetSectionBtn.hidden = true;
-
-    const searchBox = make("label", "zia-set-search", headActions);
-    icon(searchBox, "M10.5 4.5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM19.5 19.5l-4.5-4.5");
-    const search = make("input", null, searchBox);
-    search.type = "search";
-    search.placeholder = "Search settings…";
-    search.setAttribute("autocomplete", "off");
-    search.spellcheck = false;
-    const clearSearch = make("button", "zia-set-search-clear", searchBox);
-    clearSearch.type = "button";
-    clearSearch.setAttribute("aria-label", "Clear search");
-    clearSearch.hidden = true;
-    icon(clearSearch, "M7 7l10 10M17 7L7 17");
 
     const closeButton = make("button", "zia-set-close", headActions);
     closeButton.type = "button";
@@ -21977,7 +21980,11 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       return grp;
     };
 
+    const NAV_DIVIDERS = new Set(["Page", "Rename downloads with AI"]);
     const newSection = (label) => {
+      if (NAV_DIVIDERS.has(label) && sections.length) {
+        make("div", "zia-set-nav-sep", nav);
+      }
       const meta = SECTION_META[label] || {
         nav: label,
         desc: "",
