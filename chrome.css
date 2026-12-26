@@ -2792,8 +2792,8 @@ zen-split-fake-tab {
     position: absolute;
     inset: var(--zia-folder-box-top) var(--zia-folder-box-right) calc(var(--zia-folder-box-bottom) - var(--zia-folder-bottom-extra)) var(--zia-folder-box-left);
     z-index: -1;
-    border-radius: calc(var(--zia-folder-box-radius) * var(--zia-squircle-row-grow));
-    corner-shape: var(--zia-squircle-row) !important;
+    border-radius: var(--zia-folder-box-radius);
+    corner-shape: round !important;
     pointer-events: none;
     background-color: transparent;
   }
@@ -2802,24 +2802,22 @@ zen-split-fake-tab {
     content: "";
     position: absolute;
     inset: var(--zia-folder-box-top) var(--zia-folder-box-right) calc(var(--zia-folder-box-bottom) - var(--zia-folder-bottom-extra)) var(--zia-folder-box-left);
-    /* Dia's row squircle; the fine shine round it a hairline ring, its
-       inside cut by the same squircle a hairline in (each corner exact,
-       two bars between), as a plain content-box cut stays square inside */
-    --zia-folder-hole: calc(var(--zia-folder-box-radius) * var(--zia-squircle-row-grow) - var(--zia-shine-width));
-    border-radius: calc(var(--zia-folder-box-radius) * var(--zia-squircle-row-grow));
-    corner-shape: var(--zia-squircle-row) !important;
+    /* Match tab row corner radius & round shape so group and tab corners align */
+    --zia-folder-hole: calc(var(--zia-folder-box-radius) - var(--zia-shine-width));
+    border-radius: var(--zia-folder-box-radius);
+    corner-shape: round !important;
     pointer-events: none;
     /* (Dia's row shine, measured off its folder rows: along the top and
        bottom only, fading to nothing over half of each corner's length, so
        the corners are about half as bright and the ends unlit) */
-    --zia-row-fade: calc(var(--zia-folder-box-radius) * var(--zia-squircle-row-grow) * 0.55);
+    --zia-row-fade: calc(var(--zia-folder-box-radius) * 0.55);
     background: linear-gradient(to right, transparent, var(--zia-shine-row-ink) var(--zia-row-fade), var(--zia-shine-row-ink) calc(100% - var(--zia-row-fade)), transparent);
     mask:
       linear-gradient(#000 0 0),
-      var(--zia-row-tl) var(--zia-shine-width) var(--zia-shine-width) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
-      var(--zia-row-tr) calc(100% - var(--zia-shine-width)) var(--zia-shine-width) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
-      var(--zia-row-bl) var(--zia-shine-width) calc(100% - var(--zia-shine-width)) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
-      var(--zia-row-br) calc(100% - var(--zia-shine-width)) calc(100% - var(--zia-shine-width)) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
+      var(--zia-round-tl) var(--zia-shine-width) var(--zia-shine-width) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
+      var(--zia-round-tr) calc(100% - var(--zia-shine-width)) var(--zia-shine-width) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
+      var(--zia-round-bl) var(--zia-shine-width) calc(100% - var(--zia-shine-width)) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
+      var(--zia-round-br) calc(100% - var(--zia-shine-width)) calc(100% - var(--zia-shine-width)) / var(--zia-folder-hole) var(--zia-folder-hole) no-repeat,
       linear-gradient(#000 0 0) calc(var(--zia-shine-width) + var(--zia-folder-hole) - 1px) var(--zia-shine-width) / calc(100% - 2 * var(--zia-shine-width) - 2 * var(--zia-folder-hole) + 2px) calc(100% - 2 * var(--zia-shine-width)) no-repeat,
       linear-gradient(#000 0 0) var(--zia-shine-width) calc(var(--zia-shine-width) + var(--zia-folder-hole) - 1px) / calc(100% - 2 * var(--zia-shine-width)) calc(100% - 2 * var(--zia-shine-width) - 2 * var(--zia-folder-hole) + 2px) no-repeat;
     mask-composite: subtract, add, add, add, add, add, add;
