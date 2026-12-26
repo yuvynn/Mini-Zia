@@ -1,12 +1,12 @@
 #!/bin/sh
-# Builds zia.uc.js and chrome.css from the per-feature parts in src/.
+# Builds zia.uc.js and chrome.css from the modular parts in src/.
 #   scripts/build.sh          rebuild both files
 #   scripts/build.sh --check  fail if either file doesn't match src/
 set -eu
 cd "$(dirname "$0")/.."
 
 build() {
-  LC_ALL=C ls "src/$1"/*."$2" | while IFS= read -r part; do cat "$part"; done
+  find "src/$1" -type f -name "*.$2" | LC_ALL=C sort | while IFS= read -r part; do cat "$part"; done
 }
 
 if [ "${1:-}" = "--check" ]; then

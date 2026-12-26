@@ -18,8 +18,8 @@ A [Sine](https://github.com/CosmoCreeper/Sine) mod that reshapes Zen Browser fro
 
 </div>
 
-> [!IMPORTANT]
-> **Zia is no longer maintained.** v2.122.28 is the last release. It still installs and works with the Zen versions it was tested on, but future Zen updates may break it, and there won't be fixes. The code is [MIT licensed](LICENSE), so you're welcome to fork it.
+> [!NOTE]
+> **Mini Zia 3.0.0** is an actively maintained, Dia-inspired refinement of Zia for Zen Browser — featuring a Dia-style New Tab page, a toggle between squircle and regular rounded corners, instant folder preview popups, a unified design token system, and a clean modular codebase.
 
 ![Zia](https://raw.githubusercontent.com/z1n-k/zia/readme-images/hero.webp)
 
@@ -185,6 +185,7 @@ Open **Zia Settings** from the **⋯** menu, or find them under Zia in Sine. Alm
 | Glass edges | Off |
 | Blur over video | Off |
 | Zia page corners | On |
+| Squircle corners | On |
 | Edge-to-edge page | Off |
 | Ultra effects | On |
 | **Tabs and essentials** | — |
@@ -230,6 +231,7 @@ Open **Zia Settings** from the **⋯** menu, or find them under Zia in Sine. Alm
 | Address bar position | Top |
 | Zia find bar | On |
 | Real new tabs | On |
+| Dia-style new tab | On |
 | Search page in new tabs | On |
 | New tabs start in the address bar | Off |
 | **Page** | — |
@@ -303,6 +305,6 @@ Zia follows your system's reduced motion setting. To let Zen animate anyway, add
 <details>
 <summary>For developers</summary>
 
-`zia.uc.js` and `chrome.css` are built from the parts in `src/js` and `src/css`, one file per feature. Edit the parts, then run `scripts/build.sh`. `scripts/build.sh --check` runs on every push.
+`zia.uc.js` and `chrome.css` are built recursively from modular domain folders under `src/js/` and `src/css/`, while standalone page stylesheets and scripts live under `modules/` (`pdf`, `pip`, `screenshots`, `sidebar`). Edit the source modules, then run `scripts/build.sh`. `scripts/build.sh --check` runs on every push.
 
 </details>

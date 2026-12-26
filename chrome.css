@@ -1,6 +1,59 @@
-/* Zia: built from src/css by scripts/build.sh. Edit the parts in src/css, not this file. */
+/* Mini Zia 3.0: built from src/css by scripts/build.sh. Edit the parts in src/css, not this file. */
 
 :root {
+  /* ---------- Design Token Scale (Dia macOS & Windows baseline) ---------- */
+  /* Radii (base round values; --zia-sq-* scales automatically with zia.squircle) */
+  --zia-radius-2xs: 4px;
+  --zia-radius-xs: 6px;
+  --zia-radius-sm: 8px;
+  --zia-radius-md: 10px;
+  --zia-radius-lg: 12px;
+  --zia-radius-xl: 14px;
+  --zia-radius-2xl: 16px;
+  --zia-radius-pill: 999px;
+
+  --zia-sq-2xs: calc(var(--zia-radius-2xs) * var(--zia-squircle-grow));
+  --zia-sq-xs: calc(var(--zia-radius-xs) * var(--zia-squircle-grow));
+  --zia-sq-sm: calc(var(--zia-radius-sm) * var(--zia-squircle-grow));
+  --zia-sq-md: calc(var(--zia-radius-md) * var(--zia-squircle-grow));
+  --zia-sq-lg: calc(var(--zia-radius-lg) * var(--zia-squircle-grow));
+  --zia-sq-xl: calc(var(--zia-radius-xl) * var(--zia-squircle-grow));
+  --zia-sq-2xl: calc(var(--zia-radius-2xl) * var(--zia-squircle-grow));
+
+  /* Spacing scale */
+  --zia-space-1: 4px;
+  --zia-space-1-5: 6px;
+  --zia-space-2: 8px;
+  --zia-space-2-5: 10px;
+  --zia-space-3: 12px;
+  --zia-space-3-5: 14px;
+  --zia-space-4: 16px;
+  --zia-space-6: 24px;
+
+  /* Typography scale */
+  --zia-text-2xs: 10px;
+  --zia-text-xs: 11.5px;
+  --zia-text-sm: 12px;
+  --zia-text-md: 14px;
+  --zia-text-lg: 15px;
+
+  /* Motion & easing (Dia-calibrated deceleration and spring curves) */
+  --zia-dur-fast: 120ms;
+  --zia-dur-base: 180ms;
+  --zia-dur-slow: 280ms;
+  --zia-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --zia-ease-smooth: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --zia-ease-pop: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Elevation & z-index layers */
+  --zia-z-elevated: 3;
+  --zia-z-overlay: 10;
+  --zia-z-popover: 50;
+  --zia-z-modal: 10000;
+  --zia-z-top: 2147483647;
+  --zia-shadow-popover: 0 10px 30px rgba(0, 0, 0, 0.32);
+  --zia-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.45);
+
   /* A spring with a slight overshoot, for things that open and close: about
    * 3px past on the music player's 60px. Folders have their own, a little
    * gentler (zia.uc.js). */
@@ -12,13 +65,13 @@
   --zia-urlbar-hover-bg: rgba(0, 0, 0, 0.2);
   --zia-urlbar-open-bg: #2c2c2c;
   --zia-pop-row-height: 36px;
-  --zia-pop-row-gap: 4px;
-  --zia-pop-row-inset: 8px;
-  --zia-pop-row-radius: 8px;
-  --zia-pop-list-pad: 6px;
-  --zia-pop-bottom-trim: 10px;
+  --zia-pop-row-gap: var(--zia-space-1);
+  --zia-pop-row-inset: var(--zia-space-2);
+  --zia-pop-row-radius: var(--zia-radius-sm);
+  --zia-pop-list-pad: var(--zia-space-1-5);
+  --zia-pop-bottom-trim: var(--zia-space-2-5);
   --zia-loading-color: rgb(90, 185, 245);
-  --zia-urlbar-radius: 6px;
+  --zia-urlbar-radius: var(--zia-radius-xs);
   --zia-urlbar-open-offset: 0px;
   --zia-urlbar-open-top: 0px;
   /* Zen stores this already multiplied by --zen-squircle-value, because its
@@ -48,15 +101,15 @@
   --zia-essential-min-width: 54px;
   --zia-essential-height: 41px;
   --zia-essential-inner-tighten: 1;
-  --zia-essential-radius: 12px;
+  --zia-essential-radius: var(--zia-radius-lg);
   --zia-essential-gap: 3px;
-  --zia-essential-bottom-space: 8px;
+  --zia-essential-bottom-space: var(--zia-space-2);
   --zia-essential-bg: rgba(255, 255, 255, 0.13);
   --zia-tab-height: 34px;
   --zia-tab-gap: 2px;
   --zia-tab-radius: 9.5px;
   --zia-close-size: 22px;
-  --zia-close-radius: 6px;
+  --zia-close-radius: var(--zia-radius-xs);
   --zia-close-hover-bg: rgba(255, 255, 255, 0.1);
   --zia-folder-mark-opacity: 0.55;
   --zia-folder-hover-bg: rgba(255, 255, 255, 0.1);
@@ -129,7 +182,7 @@
   --zia-folder-radius: var(--zia-tab-radius);
   --zia-glass-button-radius: var(--zia-tab-radius);
   --zia-pop-radius: 16.5px;
-  --zia-split-card-radius: 14px;
+  --zia-split-card-radius: var(--zia-radius-xl);
 
   --zia-split-backdrop: rgb(23, 23, 23);
   /* (the music player a deeper shade of the sidebar than the selected tab) */
@@ -159,7 +212,6 @@
   --zia-space-name-tint: 25%;
   /* (no shadow round the page: Olly, 23 Nov) */
   --zia-card-shadow: none;
-  --zia-hover-card-shadow: none;
   --zia-color-fade: 0.15s;
   /* the toolbar's ink, with a faint touch of the site's hue (zia.uc.js
      sets the hue and strength, and darkens it on a bright colour it'd
@@ -730,7 +782,7 @@
       top: calc(var(--zia-pop-trim-top, 0px) - var(--zia-pop-reach-top, 0px)) !important;
       bottom: calc(-1 * var(--zia-pop-reach-bottom, 0px)) !important;
       transform-origin: 50% 0 !important;
-      animation: zia-urlbar-open 0.18s cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+      animation: zia-urlbar-open 0.18s var(--zia-ease-smooth) !important;
     }
   }
 
@@ -2238,7 +2290,7 @@ tab-group[split-view-group]:has(.tabbrowser-tab[zia-split-of]) {
 
 :root[zia-tab-numbers] .tabbrowser-tab > .tab-stack > .tab-content > .zia-tab-number {
   display: grid;
-  animation: zia-tab-number-in 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+  animation: zia-tab-number-in 0.16s var(--zia-ease-smooth);
 }
 
 @media -moz-pref("zia.tab-numbers.always") {
@@ -2573,7 +2625,7 @@ tab-group[split-view-group][zia-no-glow] > .tab-group-container {
 }
 
 .tabbrowser-tab[zia-essential-enter="true"] > .tab-stack {
-  animation: zia-essential-enter 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both !important;
+  animation: zia-essential-enter 0.3s var(--zia-ease-smooth) both !important;
 }
 
 @keyframes zia-essential-enter {
@@ -2828,7 +2880,7 @@ zen-split-fake-tab {
             -moz-context-properties: stroke;
             stroke: currentColor;
             transform-origin: center;
-            transition: rotate 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+            transition: rotate 0.22s var(--zia-ease-smooth);
           }
         }
       }
@@ -2971,7 +3023,7 @@ zen-split-fake-tab {
 
 #zia-drag-thumb {
   position: fixed;
-  z-index: 2147483647;
+  z-index: var(--zia-z-top);
   translate: -50% -50%;
   pointer-events: none;
   display: flex;
@@ -4119,7 +4171,7 @@ zen-workspace[collapsedpinnedtabs] :is(zen-folder, tab-group:not([split-view-gro
 /* the tab, folder and tip cards (tip: 28o-tooltips.js) */
 :is(#zia-tab-card, #zia-folder-card, #zia-tip-card) {
   position: fixed;
-  z-index: 2147483647;
+  z-index: var(--zia-z-top);
   box-sizing: border-box;
   background-color: var(--zia-tab-card-bg);
   border-radius: calc(var(--zia-tab-card-radius) * var(--zia-squircle-grow));
@@ -4177,9 +4229,9 @@ zen-workspace[collapsedpinnedtabs] :is(zen-folder, tab-group:not([split-view-gro
 #zia-tip-card {
   width: max-content;
   max-width: var(--zia-tab-card-width);
-  padding: 10px 14px;
+  padding: var(--zia-space-2-5) var(--zia-space-3-5);
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--zia-text-size);
   line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
@@ -4263,7 +4315,7 @@ zen-workspace[collapsedpinnedtabs] :is(zen-folder, tab-group:not([split-view-gro
 }
 
 .zia-folder-card-act[zia-act="mute"] {
-  border-radius: calc(4px * var(--zia-squircle-grow));
+  border-radius: var(--zia-sq-2xs);
 
   &:hover {
     background-color: rgba(255, 255, 255, 0.12);
@@ -4370,7 +4422,7 @@ zen-workspace[collapsedpinnedtabs] :is(zen-folder, tab-group:not([split-view-gro
   padding: 0;
   width: 30px;
   height: 30px;
-  border-radius: calc(8px * var(--zia-squircle-grow));
+  border-radius: var(--zia-sq-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4556,6 +4608,10 @@ zen-workspace[collapsedpinnedtabs] :is(zen-folder, tab-group:not([split-view-gro
     width: 13px;
     height: 13px;
   }
+}
+
+:root:not(#zia-none) .zia-glance-ghost {
+  corner-shape: var(--zia-squircle) !important;
 }
 
 .tabbrowser-tab[zen-essential] > .tab-stack > .tab-content > .tab-icon-stack {
@@ -5334,7 +5390,7 @@ zen-workspace arrowscrollbox::part(scrollbox) {
     margin-inline: 0 !important;
     padding: 0 !important;
     justify-self: center;
-    border-radius: calc(8px * var(--zia-squircle-grow)) !important;
+    border-radius: var(--zia-sq-sm) !important;
     corner-shape: var(--zia-squircle) !important;
     color: rgba(255, 255, 255, 0.92) !important;
     fill: currentColor !important;
@@ -5344,7 +5400,7 @@ zen-workspace arrowscrollbox::part(scrollbox) {
       width: 28px !important;
       height: 28px !important;
       padding: 6px !important;
-      border-radius: calc(8px * var(--zia-squircle-grow)) !important;
+      border-radius: var(--zia-sq-sm) !important;
       corner-shape: var(--zia-squircle) !important;
       background-color: transparent !important;
     }
@@ -5433,7 +5489,7 @@ zen-workspace arrowscrollbox::part(scrollbox) {
   --zia-zone-edge: 44px;
   --zia-zone-tx: 0px;
   --zia-zone-ty: 0px;
-  --zia-zone-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --zia-zone-ease: var(--zia-ease-smooth);
   position: absolute;
   top: 50%;
   width: min(var(--zia-zone-w), 45%);
@@ -5727,30 +5783,34 @@ tab-group[split-view-group] .tab-group-container > .tabbrowser-tab::after {
   backface-visibility: hidden !important;
 }
 
+:root:not(#zia-none) findbar {
+  corner-shape: var(--zia-squircle) !important;
+}
+
 findbar {
   grid-area: auto !important;
   position: absolute !important;
-  top: 10px;
-  right: 12px;
+  top: var(--zia-space-2-5);
+  right: var(--zia-space-3);
   left: auto !important;
   bottom: auto !important;
-  z-index: 3;
+  z-index: var(--zia-z-elevated);
   width: 380px;
-  max-width: calc(100% - 24px);
+  max-width: calc(100% - var(--zia-space-6));
   /* as tall as the address bar, and a touch see-through, the page
      blurred behind it, as in Dia */
   height: var(--zia-urlbar-height, 32px);
   margin: 0 !important;
-  padding: 0 4px 0 10px !important;
+  padding: 0 var(--zia-space-1) 0 var(--zia-space-2-5) !important;
   display: flex;
   align-items: center;
   background: rgba(38, 38, 38, 0.78) !important;
   backdrop-filter: blur(18px) saturate(1.4);
   border: none !important;
-  border-radius: calc(12px * var(--zia-squircle-grow));
+  border-radius: var(--zia-sq-lg);
   /* Zia's glass edge, its sides a faint light line rather than dark ones,
      which went nowhere against a dark page, and a soft lift off it */
-  box-shadow: var(--zia-glass-edge-lit-dark), 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--zia-glass-edge-lit-dark), var(--zia-shadow-popover);
   color: rgba(255, 255, 255, 0.92) !important;
   color-scheme: dark;
   transition: none !important;
@@ -5804,7 +5864,7 @@ findbar {
     outline: none !important;
     box-shadow: none !important;
     color: inherit !important;
-    font-size: 14px !important;
+    font-size: var(--zia-text-md) !important;
 
     &::placeholder {
       color: rgba(255, 255, 255, 0.45);
@@ -5823,7 +5883,7 @@ findbar {
 
     &::after {
       content: attr(zia-count);
-      font-size: 13px;
+      font-size: var(--zia-text-size);
       font-variant-numeric: tabular-nums;
     }
   }
@@ -6359,7 +6419,7 @@ findbar {
   justify-content: center !important;
   height: var(--zia-space-pill-height) !important;
   min-height: var(--zia-space-pill-height) !important;
-  border-radius: calc(10px * var(--zia-squircle-grow)) !important;
+  border-radius: var(--zia-sq-md) !important;
   corner-shape: var(--zia-squircle) !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -6445,7 +6505,7 @@ findbar {
 }
 
 #downloads-button[animate][notification="start"] #downloads-indicator-icon {
-  animation: zia-download-start 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+  animation: zia-download-start 0.5s var(--zia-ease-smooth);
 }
 
 #downloads-button[animate][notification="finish"] #downloads-indicator-icon {
@@ -6579,7 +6639,7 @@ findbar {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    border-radius: calc(6px * var(--zia-squircle-grow)) !important;
+    border-radius: var(--zia-sq-xs) !important;
     corner-shape: var(--zia-squircle) !important;
     background-color: color-mix(in srgb, currentColor 12%, transparent) !important;
     color: inherit !important;
@@ -6613,7 +6673,7 @@ findbar {
     min-width: 16px !important;
     margin: 0 !important;
     padding: 0 !important;
-    border-radius: calc(4px * var(--zia-squircle-grow)) !important;
+    border-radius: var(--zia-sq-2xs) !important;
     corner-shape: var(--zia-squircle) !important;
     background: url("chrome://sine/content/mini-zia/icons/ui/x.svg") center / 10px no-repeat !important;
     -moz-context-properties: fill, fill-opacity !important;
@@ -6683,7 +6743,7 @@ findbar {
 #zia-download-flight {
   position: fixed;
   inset: 0;
-  z-index: 2147483647;
+  z-index: var(--zia-z-top);
   pointer-events: none;
   overflow: hidden;
 
@@ -7405,79 +7465,21 @@ zen-folder .tab-reset-button {
     background-position: -30% 0;
   }
 }
-/* The pop-up is light in a light space and dark in a dark one, as Zen's theme is (25-sidebar-paint's
-   zia-light): it went by the setting for web pages' light or dark, so a dark theme on a light
-   system got a white pop-up (#562) */
-:root[zia-light]:not([privatebrowsingmode="temporary"]) #urlbar[breakout-extend]:not([zia-classic], [zia-pop-site]) {
-  color-scheme: light !important;
-  color: rgb(28, 28, 30) !important;
-  --zia-urlbar-open-bg: rgb(248, 249, 250) !important;
-  --toolbar-field-color: rgb(28, 28, 30) !important;
-  --toolbar-field-focus-color: rgb(28, 28, 30) !important;
-  --urlbarView-highlight-background: rgba(28, 28, 30, 0.09) !important;
-  --urlbarView-highlight-color: rgb(28, 28, 30) !important;
-
-  & > .urlbar-background {
-    background: rgb(248, 249, 250) !important;
-    outline: none !important;
-    box-shadow: var(--zia-glass-edge-light), 0 16px 48px rgba(0, 0, 0, 0.2) !important;
-  }
-
-  & .urlbar-input,
-  & .urlbarView,
-  & .urlbarView-title,
-  & .urlbarView-title strong {
-    color: rgb(28, 28, 30) !important;
-  }
-
-  & .urlbar-input::placeholder {
-    color: rgb(100, 103, 108) !important;
-    opacity: 1 !important;
-  }
-
-  & :is(.urlbarView-url, .urlbarView-action, .urlbarView-title-separator, .urlbarView-tags) {
-    color: rgb(90, 94, 100) !important;
-  }
-
-  & .urlbar-icon,
-  & .urlbarView-shortcutContent {
-    color: rgb(28, 28, 30) !important;
-    fill: currentColor !important;
-  }
-
-  & .urlbarView-row:hover {
-    background-color: rgba(28, 28, 30, 0.05) !important;
-  }
-
-  & .urlbarView-row[selected] {
-    background-color: rgba(28, 28, 30, 0.09) !important;
-  }
-}
-
 /* The pop-up's icons in its light look: the search glass by the typing and
    the rows' globes and glasses stayed white */
-:is(:root[zia-light]:not([privatebrowsingmode="temporary"]) #urlbar:not([zia-pop-site]), #urlbar#urlbar[zia-pop-site="light"])[breakout-extend]:not([zia-classic]) :is(#identity-icon, .urlbarView-favicon, .urlbarView-type-icon) {
+:is(
+  :root[zia-light]:not([privatebrowsingmode="temporary"]) #urlbar#urlbar:not([zia-pop-site="dark"]),
+  #urlbar#urlbar[zia-pop-site="light"]
+)[breakout-extend]:not([zia-classic]) :is(#identity-icon, .urlbarView-favicon, .urlbarView-type-icon) {
   fill: rgba(28, 28, 30, 0.72) !important;
   fill-opacity: 1 !important;
 }
 
 /* and on the selected row, which Zen darkens for its white chip */
-:is(:root[zia-light]:not([privatebrowsingmode="temporary"]) #urlbar:not([zia-pop-site]), #urlbar#urlbar[zia-pop-site="light"])[breakout-extend]:not([zia-classic]) .urlbarView-row[selected] {
-  & .urlbarView-favicon {
-    fill: rgba(28, 28, 30, 0.72) !important;
-  }
-
-  & .urlbarView-shortcutContent {
-    color: rgb(90, 94, 100) !important;
-  }
-}
-
-:root[zia-light]:not([privatebrowsingmode="temporary"]) #urlbar#urlbar[breakout-extend]:not([zia-classic]):not([zia-pop-site="dark"]) :is(#identity-icon, .urlbarView-favicon, .urlbarView-type-icon) {
-  fill: rgba(28, 28, 30, 0.72) !important;
-  fill-opacity: 1 !important;
-}
-
-:root[zia-light]:not([privatebrowsingmode="temporary"]) #urlbar#urlbar[breakout-extend]:not([zia-classic]):not([zia-pop-site="dark"]) .urlbarView-row[selected] {
+:is(
+  :root[zia-light]:not([privatebrowsingmode="temporary"]) #urlbar#urlbar:not([zia-pop-site="dark"]),
+  #urlbar#urlbar[zia-pop-site="light"]
+)[breakout-extend]:not([zia-classic]) .urlbarView-row[selected] {
   & .urlbarView-favicon {
     fill: rgba(28, 28, 30, 0.72) !important;
   }
@@ -7986,7 +7988,7 @@ zen-folder .tab-reset-button {
     background: transparent;
   }
   opacity: 0;
-  transition: opacity 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: opacity 0.26s var(--zia-ease-smooth);
 
   &[shown] {
     opacity: 1;
@@ -8135,7 +8137,7 @@ zen-folder .tab-reset-button {
     height: 42px !important;
     rotate: -8deg;
     translate: 0 3px;
-    transition: rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: rotate 0.45s var(--zia-ease-pop);
     /* rises out of the tab as the glance opens, overshoots and settles
      after two small bounces */
     animation: zia-glance-rise 1.1s ease-in-out backwards;
@@ -8271,7 +8273,7 @@ zen-folder .tab-reset-button {
     height: 42px !important;
     rotate: -8deg;
     translate: 0 3px;
-    transition: rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: rotate 0.45s var(--zia-ease-pop);
     animation: zia-glance-sink 0.30s ease-in-out both;
   }
 
@@ -9157,7 +9159,7 @@ zen-folder .tab-reset-button {
       margin: 0 !important;
       padding: 9px 0 8px !important;
       gap: 6px !important;
-      font-size: 11.5px !important;
+      font-size: var(--zia-text-xs) !important;
       font-weight: 500 !important;
 
       &::before {
@@ -9302,7 +9304,7 @@ zen-folder .tab-reset-button {
 
     & .zen-library-filter-group h3,
     & .zen-library-group h3 {
-      font-size: 11.5px !important;
+      font-size: var(--zia-text-xs) !important;
       font-weight: 500 !important;
       opacity: 0.55 !important;
     }
@@ -9364,7 +9366,7 @@ zen-folder .tab-reset-button {
       border-top-color: color-mix(in srgb, var(--zia-lib-ink) 7%, transparent) !important;
 
       & h3 {
-        font-size: 11.5px !important;
+        font-size: var(--zia-text-xs) !important;
         font-weight: 500 !important;
         opacity: 0.55 !important;
       }
@@ -9417,7 +9419,7 @@ zen-folder .tab-reset-button {
     }
 
     & .zen-library-row-subtitle {
-      font-size: 11.5px !important;
+      font-size: var(--zia-text-xs) !important;
       opacity: 0.55 !important;
     }
 
@@ -9706,7 +9708,7 @@ zen-folder .tab-reset-button {
       & .zen-library-download-badge:not([downloading]) {
         width: 16px !important;
         height: 16px !important;
-        border-radius: calc(4px * var(--zia-squircle-grow)) !important;
+        border-radius: var(--zia-sq-2xs) !important;
         scale: 1 !important;
       }
 
@@ -9752,7 +9754,7 @@ zen-folder .tab-reset-button {
         max-width: 55%;
         margin-inline-start: auto;
         padding-inline-end: 10px;
-        font-size: 11.5px !important;
+        font-size: var(--zia-text-xs) !important;
         opacity: 0.5 !important;
       }
 
@@ -9771,7 +9773,7 @@ zen-folder .tab-reset-button {
   :root:not(#zia-none) #library-button-badge:not([downloading]) {
     width: 16px !important;
     height: 16px !important;
-    border-radius: calc(4px * var(--zia-squircle-grow)) !important;
+    border-radius: var(--zia-sq-2xs) !important;
     scale: none !important;
     transform: translate(var(--zen-library-badge-tx, 0px), var(--zen-library-badge-ty, 0px)) !important;
   }
@@ -9992,7 +9994,7 @@ zen-library {
     border-radius: var(--zia-site-tile-radius) !important;
     corner-shape: round !important;
     box-shadow: var(--zia-site-tile-edge) !important;
-    transition: background-color 0.12s ease, transform 0.12s ease !important;
+    transition: background-color var(--zia-dur-fast) ease, transform var(--zia-dur-fast) ease !important;
   }
 
   &:hover::before {
@@ -10039,7 +10041,7 @@ zen-library {
 /* the headings: small and quiet, as the Library's ("Manage", "More" beside
    them as before, on hover) */
 .zen-site-data-section-header {
-  font-size: 11.5px !important;
+  font-size: var(--zia-text-xs) !important;
   font-weight: 500 !important;
 
   & > label:first-child {
@@ -10063,9 +10065,9 @@ zen-library {
 
 :is(.permission-popup-permission-item, .permission-popup-boost-item) {
   margin-inline: -5px !important;
-  padding: 4px 5px !important;
+  padding: var(--zia-space-1) 5px !important;
   border-radius: var(--zia-tab-radius) !important;
-  transition: background-color 0.12s ease;
+  transition: background-color var(--zia-dur-fast) ease;
 
   &:hover {
     background-color: color-mix(in srgb, currentColor 7%, transparent);
@@ -10139,9 +10141,9 @@ zen-workspace-creation {
 
   & .zen-workspace-creation {
     & .zen-workspace-creation-title {
-      font-size: 15px !important;
+      font-size: var(--zia-text-lg) !important;
       font-weight: 600 !important;
-      margin-bottom: 4px !important;
+      margin-bottom: var(--zia-space-1) !important;
     }
 
     & .zen-workspace-creation-label {
@@ -10153,7 +10155,7 @@ zen-workspace-creation {
       font-size: var(--zia-text-size);
 
       & .zen-workspace-creation-form {
-        gap: 6px !important;
+        gap: var(--zia-space-1-5) !important;
       }
 
       /* the name, with its icon, and the profile: soft wells */
@@ -10166,7 +10168,7 @@ zen-workspace-creation {
       }
 
       & .zen-workspace-creation-name-wrapper {
-        padding: 0 8px !important;
+        padding: 0 var(--zia-space-2) !important;
 
         & .zen-workspace-creation-name {
           font-size: inherit !important;
@@ -10175,7 +10177,7 @@ zen-workspace-creation {
         /* the icon to pick: a dashed box as the empty folder's slot */
         & .zen-workspace-creation-icon-label::before {
           border: 1px dashed color-mix(in srgb, var(--zia-form-ink) 28%, transparent) !important;
-          border-radius: 6px !important;
+          border-radius: var(--zia-radius-xs) !important;
         }
       }
 
@@ -10216,7 +10218,7 @@ zen-workspace-creation {
       /* Create: the sidebar's ink, as the Library's chosen filter; quiet
          until the space has a name */
       & .zen-workspace-creation-buttons {
-        gap: 6px !important;
+        gap: var(--zia-space-1-5) !important;
 
         & .zen-workspace-creation-create-button {
           min-height: var(--zia-tab-height);
@@ -10320,17 +10322,17 @@ zen-workspace-creation {
 
   position: absolute;
   inset-inline: 2px;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + var(--zia-space-1-5));
   z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--zia-space-1);
   margin: 0;
-  padding: 6px;
-  border-radius: calc(calc(var(--zia-pop-row-radius, 8px) + 6px) * var(--zia-squircle-grow));
+  padding: var(--zia-space-1-5);
+  border-radius: calc((var(--zia-pop-row-radius, 8px) + var(--zia-space-1-5)) * var(--zia-squircle-grow));
   corner-shape: var(--zia-squircle) !important;
   background: var(--zia-rc-glass);
-  box-shadow: var(--zia-glass-edge), 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--zia-glass-edge), var(--zia-shadow-popover);
   color: var(--zia-rc-ink);
   font-size: var(--zia-text-size);
   -moz-window-dragging: no-drag;
@@ -10360,10 +10362,10 @@ zen-workspace-creation {
 .zia-rc-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--zia-space-1-5);
   min-width: 0;
-  padding: 2px 2px 0 8px;
-  font-size: 11.5px;
+  padding: 2px 2px 0 var(--zia-space-2);
+  font-size: var(--zia-text-xs);
   color: color-mix(in srgb, var(--zia-rc-ink) 60%, transparent);
 }
 
@@ -10454,7 +10456,7 @@ zen-workspace-creation {
 }
 
 :root:not(#zia-none) #library-button-badge:not([downloading]) {
-  border-radius: calc(4px * var(--zia-squircle-grow)) !important;
+  border-radius: var(--zia-sq-2xs) !important;
 }
 
 .zia-rc-name {
@@ -11017,7 +11019,7 @@ zen-workspace-creation {
     border-radius: calc(var(--zia-tab-card-radius) * var(--zia-squircle-grow));
     corner-shape: var(--zia-squircle);
     background: var(--zia-tab-card-bg);
-    box-shadow: var(--zia-glass-edge), 0 24px 60px rgba(0, 0, 0, 0.45);
+    box-shadow: var(--zia-glass-edge), var(--zia-shadow-modal);
     overflow: hidden;
     transition: translate 0.32s var(--zia-spring, ease), scale 0.32s var(--zia-spring, ease);
   }
@@ -11226,9 +11228,9 @@ zen-workspace-creation {
   /* "New" after a setting added lately: a small blue pill */
   & .zia-set-new {
     display: inline-block;
-    margin-inline-start: 6px;
-    padding: 0 6px;
-    border-radius: 999px;
+    margin-inline-start: var(--zia-space-1-5);
+    padding: 0 var(--zia-space-1-5);
+    border-radius: var(--zia-radius-pill);
     font-size: 0.75em;
     font-weight: 600;
     line-height: 1.5;
@@ -11254,7 +11256,7 @@ zen-workspace-creation {
     width: 34px;
     height: 20px;
     padding: 0;
-    border-radius: 10px;
+    border-radius: var(--zia-radius-pill);
     cursor: pointer;
     background: color-mix(in srgb, var(--zia-set-ink) 14%, transparent);
     transition: background-color 0.2s ease;
@@ -11350,27 +11352,28 @@ zen-workspace-creation {
   &::after {
     position: fixed;
     left: 50%;
-    z-index: 2147483647;
+    z-index: var(--zia-z-top);
     box-sizing: border-box;
-    bottom: 16px;
+    bottom: var(--zia-space-4);
     width: 400px;
     height: 84px;
     max-width: calc(100vw - 32px);
     translate: -50% 0;
-    padding-inline: 16px;
+    padding-inline: var(--zia-space-4);
     font: menu;
     pointer-events: none;
-    animation: zia-script-notice 0.3s ease 8s both;
+    animation: zia-script-notice var(--zia-dur-slow) ease 8s both;
   }
 
   &::before {
     content: "Zia's script isn't running";
-    padding-top: 14px;
-    border-radius: 12px;
+    padding-top: var(--zia-space-3-5);
+    border-radius: var(--zia-sq-lg);
+    corner-shape: var(--zia-squircle) !important;
     background: rgb(24, 24, 27);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    box-shadow: var(--zia-shadow-popover);
     color: rgb(250, 250, 250);
-    font-size: 13px;
+    font-size: var(--zia-text-size);
     font-weight: 600;
   }
 
@@ -11379,7 +11382,7 @@ zen-workspace-creation {
     content: "Settings → Sine Mods → Sine's settings: tick “Enable installing JS from unofficial sources”, then restart Zen.";
     padding-top: 37px;
     color: rgb(161, 161, 170);
-    font-size: 12px;
+    font-size: var(--zia-text-sm);
     line-height: 1.45;
   }
 }
@@ -11645,7 +11648,8 @@ zen-workspace-creation {
     width: min(580px, 100%);
     background: var(--zia-nt-card-bg);
     backdrop-filter: blur(26px) saturate(1.4);
-    border-radius: calc(16px * var(--zia-squircle-grow));
+    border-radius: var(--zia-sq-2xl);
+    corner-shape: var(--zia-squircle) !important;
     box-shadow:
       inset 0 0 0 0.5px var(--zia-nt-card-border),
       var(--zia-glass-edge-lit, 0 0 transparent),
@@ -11739,7 +11743,8 @@ zen-workspace-creation {
     height: 24px;
     display: grid;
     place-items: center;
-    border-radius: calc(6px * var(--zia-squircle-grow));
+    border-radius: var(--zia-sq-xs);
+    corner-shape: var(--zia-squircle) !important;
     background: transparent;
     color: var(--zia-nt-ink-muted);
     cursor: pointer;
@@ -11773,9 +11778,9 @@ zen-workspace-creation {
     overflow: hidden;
     opacity: 0;
     transition:
-      height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.22s var(--zia-ease-out),
       opacity 0.16s ease,
-      margin-bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom 0.22s var(--zia-ease-out);
     margin-bottom: 0;
   }
 
@@ -11804,8 +11809,9 @@ zen-workspace-creation {
     padding: 0 10px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    border-radius: calc(8px * var(--zia-squircle-grow));
+    gap: var(--zia-space-2-5);
+    border-radius: var(--zia-sq-sm);
+    corner-shape: var(--zia-squircle) !important;
     background: transparent;
     color: var(--zia-nt-ink);
     font: 400 13.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
@@ -11895,7 +11901,8 @@ zen-workspace-creation {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    border-radius: calc(8px * var(--zia-squircle-grow));
+    border-radius: var(--zia-sq-sm);
+    corner-shape: var(--zia-squircle) !important;
     background: var(--zia-nt-btn-idle);
     color: var(--zia-nt-ink-muted);
     font: 500 12.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
@@ -11903,7 +11910,7 @@ zen-workspace-creation {
     transition:
       background-color 0.16s ease,
       color 0.16s ease,
-      padding 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.18s var(--zia-ease-out),
       transform 0.12s ease;
 
     &:hover {
@@ -11970,23 +11977,23 @@ zen-workspace-creation {
   /* ---------- Opening transition (Dia-style atmospheric background reveal) ---------- */
   &[zia-nt-enter] {
     & .zia-nt-backdrop {
-      animation: zia-nt-backdrop-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: zia-nt-backdrop-in 0.42s var(--zia-ease-out) both;
     }
 
     & .zia-nt-bloom {
-      animation: zia-nt-bloom-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: zia-nt-bloom-in 1.05s var(--zia-ease-pop) both;
     }
 
     & .zia-nt-horizon {
-      animation: zia-nt-horizon-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: zia-nt-horizon-in 0.95s var(--zia-ease-out) both;
     }
 
     & .zia-nt-emblem {
-      animation: zia-nt-emblem-in 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.03s both;
+      animation: zia-nt-emblem-in 0.54s var(--zia-ease-out) 0.03s both;
     }
 
     & .zia-nt-card {
-      animation: zia-nt-card-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+      animation: zia-nt-card-in 0.48s var(--zia-ease-out) 0.08s both;
     }
   }
 }

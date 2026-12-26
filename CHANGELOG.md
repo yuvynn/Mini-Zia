@@ -1,8 +1,33 @@
 # Changelog
 
-Every release of Zia, newest first. The format follows
+Every release of Mini Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.0.0] — 2026-12-26
+
+### Added
+
+- **Dia-style New Tab Page** (`zia.newtab.dia-style`, on by default): translucent, theme-tinted canvas with an atmospheric opening transition, Dia horizon emblem, disabled omnibar hover/click on new tabs, and a Google-Search-only search card with smooth downward 6-suggestion expansion and live autocomplete.
+- **Squircle / Regular Rounded Corners toggle** (`zia.squircle`, on by default): switches all UI elements, masks, SVG rings, glow canvases, and sidebar panels cleanly between Dia squircles and standard rounded corners.
+- **Unified Design Token Foundation** (`src/css/01-foundation/01-tokens.css`): standardized radius scale (`--zia-radius-*` / `--zia-sq-*`), spacing scale (`--zia-space-*`), typography scale (`--zia-text-*`), Dia-calibrated motion/easing curves (`--zia-dur-*` / `--zia-ease-*`), elevation shadows, and z-index layers.
+- **Shared Core JS Primitives** (`src/js/00-core/01-core.js`): centralized `modUri`, `SVG_NS`, `clamp`, `reducedMotion`, `squircleOn`, and safe preference helpers (`getBool`, `getInt`, `getStr`).
+
+### Changed
+
+- **Modular Repository Architecture**: reorganized 39 CSS parts into 5 layered folders (`src/css/01-foundation` through `05-surfaces-and-newtab`) and 60 JS parts into 7 domain folders (`src/js/00-core` through `99-bootstrap`), with recursive deterministic bundling in `scripts/build.sh`.
+- **Cleaner Project Root**: moved standalone injected page assets (`zia-pdf.css`, `zia-pip.css`, `zia-pip.js`, `zia-screenshots.css`, `zia-sidebar.css`) into `modules/` and third-party license notices into `docs/licenses/`.
+- **Instant Collapsed Folder Previews**: hovering a collapsed folder or tab group opens its tab preview popup immediately without delay.
+- **Code & Style Deduplication**: eliminated ~150+ redundant JS preference, namespace, reduced-motion, and URI patterns across `src/js/`, and merged duplicated light-mode address popup CSS rules in `08-light-popup-overrides.css`.
+
+### Fixed
+
+- Added proper `corner-shape: var(--zia-squircle)` specificity on the Find Bar, Dia New Tab search card/rows/buttons, Script Notice, and Glance Ghost tiles so every rounded surface stays consistent in both squircle and regular rounded modes.
+- Removed redundant nested `calc(calc(...))` in Tidy Downloads rename card styling.
+
+### Removed
+
+- Removed dead JS/CSS code (`isOverPage`, `ORB_STATES`, `--zia-hover-card-shadow`, and duplicate local `SVG_NS`/`clamp` redeclarations).
 
 ## [2.122.28] — 2026-12-12
 

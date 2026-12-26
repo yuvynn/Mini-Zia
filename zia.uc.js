@@ -17,6 +17,34 @@
 
   const root = document.documentElement;
   const XHTML_NS = "http://www.w3.org/1999/xhtml";
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const MOD_URI = "chrome://sine/content/mini-zia";
+  const modUri = (path) => `${MOD_URI}/${path}`;
+
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const getBool = (name, fallback = false) => {
+    try {
+      return Services.prefs.getBoolPref(name, fallback);
+    } catch {
+      return fallback;
+    }
+  };
+  const getInt = (name, fallback = 0) => {
+    try {
+      return Services.prefs.getIntPref(name, fallback);
+    } catch {
+      return fallback;
+    }
+  };
+  const getStr = (name, fallback = "") => {
+    try {
+      return Services.prefs.getStringPref(name, fallback);
+    } catch {
+      return fallback;
+    }
+  };
+  const squircleOn = () => getBool("zia.squircle", true);
 
   // Errors Zia can carry on past (a pref that isn't set, a tab that's gone)
   // are logged once per place at debug level instead of vanishing: visible in
@@ -110,7 +138,7 @@
   const UNSURE_RECHECK = 200;
   let unsureColor = null;
 
-  const siteColorOn = () => Services.prefs.getBoolPref("zia.toolbar.site-color", true);
+  const siteColorOn = () => getBool("zia.toolbar.site-color", true);
 
   function applyColor(rgb) {
     // off: clear over Zen's own window colour (01-page-card-and-toolbar.css), not Zia's near-black
@@ -639,7 +667,7 @@
     if (
       !text ||
       !siteColorOn() ||
-      !Services.prefs.getBoolPref(POP_UP_SITE_COLOR_PREF, false) ||
+      !getBool(POP_UP_SITE_COLOR_PREF, false) ||
       urlbar.hasAttribute("zia-classic") ||
       urlbar.getAttribute("zen-floating-urlbar") === "true"
     ) {
@@ -693,7 +721,7 @@
     }
     siteColors = new Map();
     try {
-      siteColors = new Map(Object.entries(JSON.parse(Services.prefs.getStringPref(SITE_COLORS_PREF, "{}"))));
+      siteColors = new Map(Object.entries(JSON.parse(getStr(SITE_COLORS_PREF, "{}"))));
     } catch (err) {
       noteError("site colour: loadSiteColors", err);
     }
@@ -857,7 +885,7 @@
     const update = () =>
       setFlag(
         "zia-video",
-        !Services.prefs.getBoolPref("zia.glass.blur-over-video", false) &&
+        !getBool("zia.glass.blur-over-video", false) &&
           !!panels.querySelector(':scope > .browserSidebarContainer:is(.deck-selected, [zen-split="true"]) browser[zia-video]')
       );
     new MutationObserver(update).observe(panels, { subtree: true, attributeFilter: ["class", "zen-split", "zia-video"] });
@@ -874,8 +902,8 @@
   function registerActor(name, events, label, { version = "", allFrames = false } = {}) {
     try {
       ChromeUtils.registerWindowActor(name, {
-        parent: { esModuleURI: `chrome://sine/content/mini-zia/actors/${name}Parent.sys.mjs${version}` },
-        child: { esModuleURI: `chrome://sine/content/mini-zia/actors/${name}Child.sys.mjs${version}`, events },
+        parent: { esModuleURI: modUri(`actors/${name}Parent.sys.mjs${version}`) },
+        child: { esModuleURI: modUri(`actors/${name}Child.sys.mjs${version}`), events },
         allFrames,
         messageManagerGroups: ["browsers"],
         // Firefox only starts a helper inside a website's process when told it's
@@ -904,7 +932,7 @@
     }
     manualColors = {};
     try {
-      const saved = JSON.parse(Services.prefs.getStringPref(MANUAL_COLORS_PREF, "{}"));
+      const saved = JSON.parse(getStr(MANUAL_COLORS_PREF, "{}"));
       if (saved && typeof saved === "object") {
         manualColors = saved;
       }
@@ -1323,7 +1351,7 @@
 
   function titleOnly() {
     try {
-      return Services.prefs.getBoolPref(TITLE_ONLY_PREF, false);
+      return getBool(TITLE_ONLY_PREF, false);
     } catch (err) {
       return false;
     }
@@ -1364,7 +1392,7 @@
     const title = (browser?.contentTitle || "").trim();
     const valid = urlbar.getAttribute("pageproxystate") === "valid";
 
-    if (!host || !valid || isErrorPage(browser) || Services.prefs.getBoolPref(FULL_URL_PREF, false)) {
+    if (!host || !valid || isErrorPage(browser) || getBool(FULL_URL_PREF, false)) {
       urlbar.removeAttribute("zia-has-title");
       return;
     }
@@ -1399,7 +1427,7 @@
   function plainAddress(value) {
     // (with "Full address" on, the address as it is: Firefox's own trimming, browser.urlbar.
     // trimHttps, decides on its scheme, #519)
-    if (typeof value !== "string" || Services.prefs.getBoolPref(FULL_URL_PREF, false)) {
+    if (typeof value !== "string" || getBool(FULL_URL_PREF, false)) {
       return value;
     }
     return value.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(BARE_SLASH, "$1");
@@ -1658,7 +1686,7 @@
     const update = () => {
       let before = 0;
       let after = 0;
-      if (Services.prefs.getBoolPref(CENTER_BAR_PREF, false) && root.getAttribute("zen-single-toolbar") !== "true") {
+      if (getBool(CENTER_BAR_PREF, false) && root.getAttribute("zen-single-toolbar") !== "true") {
         const style = getComputedStyle(container);
         const own = [parseFloat(container.style.marginInlineStart) || 0, parseFloat(container.style.marginInlineEnd) || 0];
         const bar = container.getBoundingClientRect();
@@ -1720,7 +1748,7 @@
       if (
         urlbar.hasAttribute("breakout-extend") &&
         urlbar.getAttribute("zen-floating-urlbar") !== "true" &&
-        !Services.prefs.getBoolPref("zia.urlbar.center-text.pop-up-left", false)
+        !getBool("zia.urlbar.center-text.pop-up-left", false)
       ) {
         const bar = box.getBoundingClientRect();
         if (closedCentre !== null && bar.width) {
@@ -1732,7 +1760,7 @@
       }
       closedCentre = null;
       if (
-        Services.prefs.getBoolPref("zia.urlbar.center-text", false) &&
+        getBool("zia.urlbar.center-text", false) &&
         root.getAttribute("zen-single-toolbar") !== "true" &&
         !urlbar.hasAttribute("breakout-extend") &&
         urlbar.getAttribute("zen-floating-urlbar") !== "true"
@@ -1844,8 +1872,8 @@
     // (with the text centred, it's kept where it was by its centring, watchCenteredAddress:
     // lined up by the left of its box as well, the opened pop-up went off to the left, #515)
     const centred =
-      Services.prefs.getBoolPref("zia.urlbar.center-text", false) &&
-      !Services.prefs.getBoolPref("zia.urlbar.center-text.pop-up-left", false);
+      getBool("zia.urlbar.center-text", false) &&
+      !getBool("zia.urlbar.center-text.pop-up-left", false);
     if (!openedByClick && openOffsetX) {
       openOffsetX = 0;
       root.style.setProperty("--zia-urlbar-open-offset-x", "0px");
@@ -1990,7 +2018,7 @@
     };
     const go = (target, instant = false) => {
       cancelAnimationFrame(frame);
-      if (instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (instant || reducedMotion()) {
         setCut(target);
         return;
       }
@@ -2023,7 +2051,7 @@
   // buttons; the "icon" only there (with none, the slot has nothing to show); above the tabs,
   // where Zen puts it ("list"); or "none", hidden
   const SPACE_LABEL_PREF = "zia.sidebar.space-label";
-  const spaceLabelPlace = () => Services.prefs.getStringPref(SPACE_LABEL_PREF, "top");
+  const spaceLabelPlace = () => getStr(SPACE_LABEL_PREF, "top");
   // (in Zen's collapsed sidebar the icon column has no room beside the window buttons: the
   // space's icon goes back above the tabs, where Zen puts it)
   const spaceNameInList = () =>
@@ -2291,8 +2319,8 @@
     if (!placement) {
       return;
     }
-    const single = Services.prefs.getBoolPref(SINGLE_TOOLBAR_PREF, true);
-    const moved = Services.prefs.getBoolPref(SIDEBAR_TOGGLE_MOVED_PREF, false);
+    const single = getBool(SINGLE_TOOLBAR_PREF, true);
+    const moved = getBool(SIDEBAR_TOGGLE_MOVED_PREF, false);
     if (!single && placement.area === SIDEBAR_TOGGLE_ZEN_AREA) {
       const back = CustomizableUI.getPlacementOfWidget("back-button");
       const at = back?.area === CustomizableUI.AREA_NAVBAR ? back.position : 0;
@@ -2366,9 +2394,9 @@
   // translucent theme-tinted page renders immediately inside .browserStack.
   function diaNewTabEnabled() {
     return (
-      Services.prefs.getBoolPref("zia.newtab.real-tab", true) &&
-      Services.prefs.getBoolPref("zia.newtab.dia-style", true) &&
-      !Services.prefs.getBoolPref(EXTENSION_NEW_TAB_PREF, false)
+      getBool("zia.newtab.real-tab", true) &&
+      getBool("zia.newtab.dia-style", true) &&
+      !getBool(EXTENSION_NEW_TAB_PREF, false)
     );
   }
 
@@ -2380,9 +2408,9 @@
   function newTabSearchEnabled() {
     return (
       !diaNewTabEnabled() &&
-      Services.prefs.getBoolPref("zia.newtab.real-tab", true) &&
-      Services.prefs.getBoolPref("zia.newtab.search-engine", true) &&
-      !Services.prefs.getBoolPref(EXTENSION_NEW_TAB_PREF, false)
+      getBool("zia.newtab.real-tab", true) &&
+      getBool("zia.newtab.search-engine", true) &&
+      !getBool(EXTENSION_NEW_TAB_PREF, false)
     );
   }
 
@@ -2444,7 +2472,7 @@
 
   // Optional: Cmd/Ctrl+T leaves the address bar ready to type in, with the
   // search page showing behind it (off: the page's own search box)
-  const focusAddressBarOnNewTab = () => Services.prefs.getBoolPref("zia.newtab.focus-address-bar", false);
+  const focusAddressBarOnNewTab = () => getBool("zia.newtab.focus-address-bar", false);
 
   function keepNewTabUrlbar(tab) {
     const focus = () => {
@@ -2562,7 +2590,7 @@
       root.getAttribute("zen-compact-mode") === "true" &&
       root.getAttribute("zen-single-toolbar") !== "true" &&
       root.getAttribute("zia-urlbar-position") !== "bottom" &&
-      Services.prefs.getBoolPref("zen.view.compact.hide-toolbar", false)
+      getBool("zen.view.compact.hide-toolbar", false)
     );
   }
 
@@ -2756,7 +2784,7 @@
 
   const bounceOn = () => {
     try {
-      return Services.prefs.getBoolPref("zia.folders.bounce", true);
+      return getBool("zia.folders.bounce", true);
     } catch (err) {
       return false;
     }
@@ -4153,7 +4181,7 @@
 
   async function glowSelectedTab() {
     const tab = gBrowser.selectedTab;
-    if (!tab || tab.hasAttribute("zen-essential") || !Services.prefs.getBoolPref("zia.tabs.favicon-glow", false)) {
+    if (!tab || tab.hasAttribute("zen-essential") || !getBool("zia.tabs.favicon-glow", false)) {
       return;
     }
     // a split glows left in the left tab's colours, right in the right tab's
@@ -4268,7 +4296,7 @@
 
   // still under reduced motion, unless the "always move" option is on
   const SOUND_BARS_ALWAYS_PREF = "zia.sound-bars.always-move";
-  const soundBarsAlwaysMove = () => Services.prefs.getBoolPref(SOUND_BARS_ALWAYS_PREF, false);
+  const soundBarsAlwaysMove = () => getBool(SOUND_BARS_ALWAYS_PREF, false);
 
   // dark in light mode: white bars went missing on the white selected tab
   const plainBarInk = () => (root.hasAttribute("zia-light") ? "rgb(28, 28, 32)" : "rgb(255, 255, 255)");
@@ -4423,7 +4451,7 @@
     if (tab.hasAttribute("zen-essential")) {
       return null;
     }
-    const mode = Services.prefs.getStringPref(SOUND_BARS_COLOR_PREF, "glow");
+    const mode = getStr(SOUND_BARS_COLOR_PREF, "glow");
     if (mode === "artwork") {
       // (plain until the artwork's are read, never the site's colour first)
       return tabArtworkColors(tab);
@@ -4431,7 +4459,7 @@
     if (mode === "plain") {
       return null;
     }
-    return Services.prefs.getBoolPref("zia.tabs.favicon-glow", false) ? tabSiteColors(tab) : null;
+    return getBool("zia.tabs.favicon-glow", false) ? tabSiteColors(tab) : null;
   }
 
   function applyTabSoundBars(tab) {
@@ -4522,13 +4550,12 @@
     repaintSoundTabs();
   }
 
-  const SVG_NS = "http://www.w3.org/2000/svg";
   const RING_PATH_SQUIRCLE =
     "M23.00 1.00 L30.50 1.00 L35.98 1.09 L38.33 1.38 L40.08 1.85 L41.47 2.53 L42.59 3.41 L43.47 4.53 L44.15 5.92 L44.62 7.67 L44.91 10.02 L45.00 15.50 L45.00 30.50 L44.91 35.98 L44.62 38.33 L44.15 40.08 L43.47 41.47 L42.59 42.59 L41.47 43.47 L40.08 44.15 L38.33 44.62 L35.98 44.91 L30.50 45.00 L15.50 45.00 L10.02 44.91 L7.67 44.62 L5.92 44.15 L4.53 43.47 L3.41 42.59 L2.53 41.47 L1.85 40.08 L1.38 38.33 L1.09 35.98 L1.00 30.50 L1.00 15.50 L1.09 10.02 L1.38 7.67 L1.85 5.92 L2.53 4.53 L3.41 3.41 L4.53 2.53 L5.92 1.85 L7.67 1.38 L10.02 1.09 L15.50 1.00 L23.00 1.00 Z";
   const RING_PATH_ROUND =
     "M23 1 L35 1 A10 10 0 0 1 45 11 L45 35 A10 10 0 0 1 35 45 L11 45 A10 10 0 0 1 1 35 L1 11 A10 10 0 0 1 11 1 Z";
   const ringPath = () =>
-    Services.prefs.getBoolPref("zia.squircle", true) && (typeof CSS === "undefined" || CSS.supports("corner-shape", "round"))
+    squircleOn() && (typeof CSS === "undefined" || CSS.supports("corner-shape", "round"))
       ? RING_PATH_SQUIRCLE
       : RING_PATH_ROUND;
   let ringCount = 0;
@@ -4626,7 +4653,7 @@
 
   function flipArtwork(button, swap) {
     const icon = button.querySelector(":scope > .toolbarbutton-icon") || button.querySelector("image");
-    if (!icon || typeof icon.animate !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!icon || typeof icon.animate !== "function" || reducedMotion()) {
       swap();
       return;
     }
@@ -4714,7 +4741,7 @@
 
   function keepWithPip() {
     try {
-      return Services.prefs.getBoolPref(KEEP_WITH_PIP_PREF, true);
+      return getBool(KEEP_WITH_PIP_PREF, true);
     } catch (err) {
       return true;
     }
@@ -4834,7 +4861,7 @@
 
   function youTubeAvatar(card) {
     try {
-      if (!Services.prefs.getBoolPref(YOUTUBE_AVATAR_PREF, false)) {
+      if (!getBool(YOUTUBE_AVATAR_PREF, false)) {
         return "";
       }
     } catch (err) {
@@ -5030,7 +5057,7 @@
   function dropCardEmoji(card) {
     let hide = true;
     try {
-      hide = Services.prefs.getBoolPref(HIDE_EMOJI_PREF, true);
+      hide = getBool(HIDE_EMOJI_PREF, true);
     } catch (err) {
       hide = true;
     }
@@ -5477,7 +5504,6 @@
       const box = overlay.getBoundingClientRect();
       const w = Math.min(ZONE_ACTIVE_W, box.width * 0.45);
       const h = Math.min(ZONE_ACTIVE_H, box.height * 0.86);
-      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       let tx;
       if (name === "left") {
         const baseCentre = box.left + ZONE_EDGE + w / 2;
@@ -5585,7 +5611,7 @@
       "dragover",
       (event) => {
         const open = splitDrop.overlay?.hasAttribute("open");
-        if (!open && !Services.prefs.getBoolPref("zia.split.drop-cards", true)) {
+        if (!open && !getBool("zia.split.drop-cards", true)) {
           return;
         }
         // (the page's box measured once a drag, not on every move: each read laid the
@@ -5642,10 +5668,6 @@
   }
 
   const pointIn = (box, event) => event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-
-  function isOverPage(event) {
-    return pointIn(gBrowser.tabbox.getBoundingClientRect(), event) && !isOverCollapsedSidebar(event);
-  }
 
   function isOverCollapsedSidebar(event) {
     if (root.getAttribute("zen-compact-mode") !== "true") {
@@ -5746,7 +5768,7 @@
     }
   }
 
-  const ICONS = "chrome://sine/content/mini-zia/icons/";
+  const ICONS = modUri("icons/");
   const paneColorTimers = new WeakMap();
 
   function splitContainers() {
@@ -6002,7 +6024,7 @@
 
   function paneBarsOn() {
     try {
-      return Services.prefs.getBoolPref(PANE_BARS_PREF, true);
+      return getBool(PANE_BARS_PREF, true);
     } catch (err) {
       return true;
     }
@@ -6238,7 +6260,7 @@
     let frame = null;
     let lastKey = null;
     const schedule = () => {
-      const key = `${root.getAttribute("zen-default-theme")}|${root.style.getPropertyValue("--zen-primary-color")}|${Services.prefs.getStringPref("zen.workspaces.active", "")}`;
+      const key = `${root.getAttribute("zen-default-theme")}|${root.style.getPropertyValue("--zen-primary-color")}|${getStr("zen.workspaces.active", "")}`;
       if (key === lastKey) {
         return;
       }
@@ -6275,7 +6297,7 @@
     manager.addToEssentials = patched;
 
     window.addEventListener("TabAddedToEssentials", (event) => {
-      if (!fromMenu || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!fromMenu || reducedMotion()) {
         return;
       }
       const tab = event.detail?.tab || event.target;
@@ -6650,8 +6672,6 @@
   let popTextGap = null;
   let popLayout = null;
 
-  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-
   function alignTypedTextWithRows(results, passesLeft = 8) {
     const urlbar = gURLBar.textbox || document.getElementById("urlbar");
 
@@ -6846,17 +6866,17 @@
       }
     };
     set("zen.widget.mac.mono-window-controls", false);
-    set("zen.urlbar.replace-newtab", !Services.prefs.getBoolPref("zia.newtab.real-tab", true));
+    set("zen.urlbar.replace-newtab", !getBool("zia.newtab.real-tab", true));
     // (Zia's "Real new tabs" decides, over a value of Zen's own saved for it, #618)
     try {
       Services.prefs.clearUserPref("zen.urlbar.replace-newtab");
     } catch (err) {
       noteError("zen defaults: replace-newtab", err);
     }
-    set("zen.splitView.enable-tab-drop", !Services.prefs.getBoolPref("zia.split.drop-cards", true));
+    set("zen.splitView.enable-tab-drop", !getBool("zia.split.drop-cards", true));
     // (not with "Full address" on, which shows the address as it is, #519; a choice of your own
     // in about:config stays)
-    const trimHttps = () => set("browser.urlbar.trimHttps", !Services.prefs.getBoolPref("zia.urlbar.full-url", false));
+    const trimHttps = () => set("browser.urlbar.trimHttps", !getBool("zia.urlbar.full-url", false));
     trimHttps();
     watchPrefs("zia.urlbar.full-url", trimHttps);
     // answers in the address bar: maths, and units and time zones (Firefox's own)
@@ -6868,7 +6888,7 @@
       // (trimHttps was written as your own choice at every start, which outranked the default
       // above, "Full address" included, and any choice of yours: put back once, it's left to
       // the default from then on, #519)
-      if (!Services.prefs.getBoolPref("zia.trim-https-reset", false)) {
+      if (!getBool("zia.trim-https-reset", false)) {
         Services.prefs.clearUserPref("browser.urlbar.trimHttps");
         Services.prefs.setBoolPref("zia.trim-https-reset", true);
       }
@@ -6897,7 +6917,7 @@
     // off: switched off once for anyone who had it from then.
     set("zia.tabs.dim-asleep", false);
     try {
-      if (!Services.prefs.getBoolPref("zia.tabs.dim-asleep-reset", false)) {
+      if (!getBool("zia.tabs.dim-asleep-reset", false)) {
         Services.prefs.clearUserPref("zia.tabs.dim-asleep");
         Services.prefs.setBoolPref("zia.tabs.dim-asleep-reset", true);
       }
@@ -6907,7 +6927,7 @@
     // Zen 1.23 turned its see-through "acrylic" sidebar on for everyone, under Zia's own:
     // off once for anyone who hadn't chosen it (from the next start; zen.theme.acrylic-elements).
     try {
-      if (!Services.prefs.getBoolPref("zia.acrylic-reset", false)) {
+      if (!getBool("zia.acrylic-reset", false)) {
         if (!Services.prefs.prefHasUserValue("zen.theme.acrylic-elements")) {
           Services.prefs.setBoolPref("zen.theme.acrylic-elements", false);
         }
@@ -6920,7 +6940,7 @@
     // (zen.widget.macos.window-vibrancy), and 2.107 took the setting away, leaving it off
     // with nothing to turn it back on: back to Zen's own once (from the next start).
     try {
-      if (!Services.prefs.getBoolPref("zia.vibrancy-reset", false)) {
+      if (!getBool("zia.vibrancy-reset", false)) {
         Services.prefs.clearUserPref("zen.widget.macos.window-vibrancy");
         Services.prefs.setBoolPref("zia.vibrancy-reset", true);
       }
@@ -6934,7 +6954,7 @@
       "zia.pip.auto-on-tab-switch": ["media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled", false],
     };
     for (const [zia, [firefox, fallback]] of Object.entries(FIREFOX_FOR_ZIA)) {
-      set(zia, Services.prefs.getBoolPref(firefox, fallback));
+      set(zia, getBool(firefox, fallback));
     }
     watchPrefs(Object.keys(FIREFOX_FOR_ZIA), (_subject, _topic, zia) => {
       Services.prefs.setBoolPref(FIREFOX_FOR_ZIA[zia][0], Services.prefs.getBoolPref(zia));
@@ -6947,7 +6967,7 @@
     // way round, as the other options are: anyone who'd turned Zen's on
     // keeps it
     try {
-      if (Services.prefs.getBoolPref("zia.urlbar.zen-look", false)) {
+      if (getBool("zia.urlbar.zen-look", false)) {
         Services.prefs.setBoolPref("zia.urlbar.zia-look", false);
       }
       Services.prefs.clearUserPref("zia.urlbar.zen-look");
@@ -7011,7 +7031,7 @@
   }
   // ---------- Picture-in-picture: Dia's look, and tucking into the screen edge
   const PIP_PLAYER_URL = "chrome://global/content/pictureinpicture/player.xhtml";
-  const PIP_SCRIPT_URL = "chrome://sine/content/mini-zia/zia-pip.js";
+  const PIP_SCRIPT_URL = modUri("modules/pip/zia-pip.js");
 
   function decoratePipWindow(win) {
     try {
@@ -7051,7 +7071,7 @@
     const apply = () => {
       let position = "top";
       try {
-        position = Services.prefs.getStringPref(URLBAR_POSITION_PREF, "top");
+        position = getStr(URLBAR_POSITION_PREF, "top");
       } catch (err) {
         noteError("options: apply", err);
       }
@@ -7083,17 +7103,17 @@
       // (Zen's own address bar takes Zen's pop-up with it)
       urlbar?.toggleAttribute(
         "zia-classic",
-        !Services.prefs.getBoolPref("zia.urlbar.dia-style", true) || !Services.prefs.getBoolPref("zia.urlbar.zia-look", true)
+        !getBool("zia.urlbar.dia-style", true) || !getBool("zia.urlbar.zia-look", true)
       );
       // Off gives Cmd/Ctrl+T back to Zen's floating address bar, and tab
       // drops on the page back to Zen's own split.
       try {
         const defaults = Services.prefs.getDefaultBranch("");
-        defaults.setBoolPref("zen.urlbar.replace-newtab", !Services.prefs.getBoolPref("zia.newtab.real-tab", true));
+        defaults.setBoolPref("zen.urlbar.replace-newtab", !getBool("zia.newtab.real-tab", true));
         // (a value of Zen's own saved for it outranked the setting, and new tabs kept opening
         // with it off: Zia's setting decides, #618)
         Services.prefs.clearUserPref("zen.urlbar.replace-newtab");
-        defaults.setBoolPref("zen.splitView.enable-tab-drop", !Services.prefs.getBoolPref("zia.split.drop-cards", true));
+        defaults.setBoolPref("zen.splitView.enable-tab-drop", !getBool("zia.split.drop-cards", true));
       } catch (err) {
         noteError("options: apply (2)", err);
       }
@@ -7111,7 +7131,7 @@
 
   function featureOn(name) {
     try {
-      return Services.prefs.getBoolPref(`zia.features.${name}`, true);
+      return getBool(`zia.features.${name}`, true);
     } catch (err) {
       return true;
     }
@@ -7498,10 +7518,10 @@
               if (
                 !fresh ||
                 !start ||
-                !Services.prefs.getBoolPref("zen.downloads.download-animation", true) ||
+                !getBool("zen.downloads.download-animation", true) ||
                 // (this window, the front one, or the one that box came from)
                 (Services.focus.activeWindow !== window && !fromDialog) ||
-                matchMedia("(prefers-reduced-motion: reduce)").matches
+                reducedMotion()
               ) {
                 return;
               }
@@ -7991,7 +8011,7 @@
 
   function readFolderColors() {
     try {
-      return JSON.parse(Services.prefs.getStringPref(FOLDER_COLOR_PREF, "{}")) || {};
+      return JSON.parse(getStr(FOLDER_COLOR_PREF, "{}")) || {};
     } catch (err) {
       return {};
     }
@@ -8626,7 +8646,7 @@
 
   function readIconOnFolder() {
     try {
-      return JSON.parse(Services.prefs.getStringPref(FOLDER_ICON_ON_FOLDER_PREF, "{}")) || {};
+      return JSON.parse(getStr(FOLDER_ICON_ON_FOLDER_PREF, "{}")) || {};
     } catch (err) {
       return {};
     }
@@ -8752,7 +8772,7 @@
     // how full the box looks: none at four, all of it at eight
     icon.style.setProperty("--fb-full", full ? ((shown - FOLDER_ICON_MAX_SHEETS - 1) / (FOLDER_BOX_MAX_SHEETS - FOLDER_ICON_MAX_SHEETS - 1)).toFixed(3) : "0");
     const sheets = [...icon.querySelectorAll(".zia-fb-sheet")];
-    const quiet = before === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const quiet = before === null || reducedMotion();
     if (quiet) {
       folder.toggleAttribute("zia-fi-full", full);
       sheets.forEach((sheet, i) => sheet.toggleAttribute("zia-on", i < shown));
@@ -9128,7 +9148,7 @@
   const TWO_PER_ROW_PREF = "zia.essentials.two-per-row";
 
   function gridColumns(grid) {
-    if (Services.prefs.getBoolPref(TWO_PER_ROW_PREF, false)) {
+    if (getBool(TWO_PER_ROW_PREF, false)) {
       return 2;
     }
     const style = getComputedStyle(grid);
@@ -9140,8 +9160,8 @@
 
   function fillEssentialRows() {
     const on =
-      Services.prefs.getBoolPref(FILL_ROW_PREF, false) &&
-      (Services.prefs.getBoolPref(ZIA_WIDTH_PREF, true) || Services.prefs.getBoolPref(TWO_PER_ROW_PREF, false)) &&
+      getBool(FILL_ROW_PREF, false) &&
+      (getBool(ZIA_WIDTH_PREF, true) || getBool(TWO_PER_ROW_PREF, false)) &&
       root.getAttribute("zen-sidebar-expanded") === "true";
     const wanted = new Map();
     if (on) {
@@ -9236,7 +9256,7 @@
   const SPLIT_OF = "zia-split-of";
   const SPLIT_SIDE = "zia-split-side";
 
-  const splitEssentialsOn = () => Services.prefs.getBoolPref(SPLIT_PREF, true);
+  const splitEssentialsOn = () => getBool(SPLIT_PREF, true);
 
   function sessionValue(tab, key) {
     try {
@@ -9311,7 +9331,7 @@
   const tabIcon = (tab) => tab?.getAttribute("image") || "";
   const tabUrl = (tab) => tab?.linkedBrowser?.currentURI?.spec || "";
 
-  const DEFAULT_ICON = "chrome://sine/content/mini-zia/icons/tab-default.svg";
+  const DEFAULT_ICON = modUri("icons/tab-default.svg");
   const cssUrl = (url) => `url("${url.replace(/"/g, "%22")}")`;
 
   // The tile: both sites' icons, each in an upright half of its own (the
@@ -9952,7 +9972,7 @@
   function keepRoomForEssentials() {
     const separate = () => {
       try {
-        return Services.prefs.getBoolPref("zen.workspaces.separate-essentials", false);
+        return getBool("zen.workspaces.separate-essentials", false);
       } catch (err) {
         return false;
       }
@@ -10012,7 +10032,7 @@
   // corners on both, 6px brings the card's corner to the tile's)
   const ESSENTIAL_CARD_OVERLAP_X = 6;
   const ESSENTIAL_CARD_OVERLAP_Y = 2;
-  const DEFAULT_TAB_ICON = "chrome://sine/content/mini-zia/icons/tab-default.svg";
+  const DEFAULT_TAB_ICON = modUri("icons/tab-default.svg");
 
   const TAB_CARD_ACTIONS = [
     {
@@ -10082,12 +10102,12 @@
   // and fades, then the tick springs in, running a touch past full size.
   // After a moment the tick pops back into the paperclip the same way.
   const POP_SPRING = "cubic-bezier(0.3, 1.4, 0.5, 1)";
-  const COPIED_ICON = "chrome://sine/content/mini-zia/icons/ui/check.svg";
-  const COPY_ICON = "chrome://sine/content/mini-zia/icons/ui/paperclip.svg";
+  const COPIED_ICON = modUri("icons/ui/check.svg");
+  const COPY_ICON = modUri("icons/ui/paperclip.svg");
 
   function popIcon(icon, toTick, swap) {
     icon?.ziaPop?.cancel();
-    if (typeof icon?.animate !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (typeof icon?.animate !== "function" || reducedMotion()) {
       swap();
       return;
     }
@@ -10268,7 +10288,7 @@
       button.title = action.label;
 
       const icon = document.createElementNS(XHTML_NS, "img");
-      icon.setAttribute("src", `chrome://sine/content/mini-zia/icons/ui/${action.icon}.svg`);
+      icon.setAttribute("src", modUri(`icons/ui/${action.icon}.svg`));
       icon.setAttribute("alt", "");
       button.appendChild(icon);
       button.addEventListener("click", (event) => {
@@ -10333,7 +10353,7 @@
 
   const keepsPictureOf = (url) =>
     /^https?:/i.test(url) &&
-    Services.prefs.getBoolPref("zia.cards.page-picture", true) &&
+    getBool("zia.cards.page-picture", true) &&
     !window.PrivateBrowsingUtils?.isWindowPrivate(window);
 
   // the saved pictures, listed once; past PICTURES_KEPT, the oldest go
@@ -10457,7 +10477,7 @@
   }
 
   function wantsTabThumb(tab) {
-    if (!Services.prefs.getBoolPref("zia.cards.page-picture", true) || !tab.linkedBrowser || tabCardKind(tab) === "new") {
+    if (!getBool("zia.cards.page-picture", true) || !tab.linkedBrowser || tabCardKind(tab) === "new") {
       return false;
     }
     return !asleep(tab) || pictureFiles.has(pictureName(tabAddress(tab)));
@@ -10634,7 +10654,7 @@
   function tabButtonIcon(tab, selector, fallback) {
     const button = tab.querySelector(selector);
     const url = button ? getComputedStyle(button).listStyleImage?.match(/^url\("?(.*?)"?\)$/)?.[1] : null;
-    return url || `chrome://sine/content/mini-zia/icons/ui/${fallback}.svg`;
+    return url || modUri(`icons/ui/${fallback}.svg`);
   }
 
   function fillFolderCard(card, folder) {
@@ -10651,7 +10671,7 @@
       if (tab.hasAttribute("soundplaying") || tab.hasAttribute("muted")) {
         const muted = tab.hasAttribute("muted");
         const speaker = folderCardIcon(
-          `chrome://sine/content/mini-zia/icons/ui/${muted ? "volume-off" : "volume"}.svg`,
+          modUri(`icons/ui/${muted ? "volume-off" : "volume"}.svg`),
           "zia-folder-card-sound"
         );
         speaker.classList.add("zia-folder-card-act");
@@ -10729,7 +10749,7 @@
     const shown = button?.querySelector(".toolbarbutton-icon");
     const style = shown ? getComputedStyle(shown) : null;
     const url = style?.listStyleImage?.match(/^url\("?(.*?)"?\)$/)?.[1];
-    const icon = folderCardIcon(url || "chrome://sine/content/mini-zia/icons/ui/plus.svg", "zia-folder-card-icon");
+    const icon = folderCardIcon(url || modUri("icons/ui/plus.svg"), "zia-folder-card-icon");
     if (style) {
       const size = (value) => (parseFloat(value) > 0 ? value : "");
       icon.style.width = size(style.width) || "16px";
@@ -10818,7 +10838,7 @@
             toolbox.setAttribute("zen-has-hover", "true");
             toolbox.setAttribute("zen-has-implicit-hover", "true");
           } else {
-            const keep = Services.prefs.getIntPref("zen.view.compact.sidebar-keep-hover.duration", 0);
+            const keep = getInt("zen.view.compact.sidebar-keep-hover.duration", 0);
             if (keep > 0) {
               manager.flashElement(toolbox, keep, `has-hover${toolbox.id}`, "zen-has-hover");
             }
@@ -11761,7 +11781,7 @@
       }
     };
 
-    const newTabOnTop = () => Services.prefs.getBoolPref("zen.view.show-newtab-button-top", false);
+    const newTabOnTop = () => getBool("zen.view.show-newtab-button-top", false);
     const newTabButton = () =>
       window.gZenWorkspaces?.activeWorkspaceElement?.newTabButton ||
       document.querySelector("#tabs-newtab-button, #vertical-tabs-newtab-button");
@@ -11771,7 +11791,7 @@
     // muted, they're let through for just this one.
     const tap = () => {
       const muted = hapticsWereOn !== null;
-      if (muted ? !hapticsWereOn : !Services.prefs.getBoolPref(HAPTIC_PREF, true)) {
+      if (muted ? !hapticsWereOn : !getBool(HAPTIC_PREF, true)) {
         return;
       }
       const now = Date.now();
@@ -12536,7 +12556,7 @@
       if (!node) {
         return;
       }
-      const blur = matchMedia("(prefers-reduced-motion: reduce)").matches ? "blur(0px)" : "blur(6px)";
+      const blur = reducedMotion() ? "blur(0px)" : "blur(6px)";
       node.querySelector(".tab-content")?.animate(
         [
           { opacity: 0, filter: blur },
@@ -14227,7 +14247,7 @@
           return;
         }
         if (!event || state.asTab || !copy.isConnected || !state.tab.isConnected ||
-            !state.tab.hasAttribute("zen-essential") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            !state.tab.hasAttribute("zen-essential") || reducedMotion()) {
           reveal();
           return;
         }
@@ -15059,7 +15079,7 @@
       }
       sprung.add(tab);
       tab.setAttribute("zia-glance-shown", "true");
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (reducedMotion()) {
         return;
       }
       tab.animate(
@@ -15090,7 +15110,7 @@
         return;
       }
       glanceTab.style.visibility = "hidden";
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (reducedMotion()) {
         return;
       }
       const ghost = document.createXULElement("hbox");
@@ -15133,7 +15153,7 @@
 
   function readJSONPref(name, fallback) {
     try {
-      return JSON.parse(Services.prefs.getStringPref(name, "")) || fallback;
+      return JSON.parse(getStr(name, "")) || fallback;
     } catch (err) {
       return fallback;
     }
@@ -15799,7 +15819,7 @@
   function watchTabNumbers() {
     const mac = AppConstants.platform === "macosx";
     // Read on every key, so a change in Settings counts at once
-    const onAlt = () => Services.prefs.getStringPref(TAB_NUMBERS_KEY_PREF, "cmd") === "alt";
+    const onAlt = () => getStr(TAB_NUMBERS_KEY_PREF, "cmd") === "alt";
     const isModKey = (event) => event.key === (onAlt() ? "Alt" : mac ? "Meta" : "Control");
     // Only the one key held: AltGr (Ctrl and Alt together) still types its characters
     const modHeld = (event) => {
@@ -15828,7 +15848,7 @@
     const hide = () => {
       typed = "";
       markTarget();
-      if (root.hasAttribute("zia-tab-numbers") && !Services.prefs.getBoolPref(TAB_NUMBERS_ALWAYS_PREF, false)) {
+      if (root.hasAttribute("zia-tab-numbers") && !getBool(TAB_NUMBERS_ALWAYS_PREF, false)) {
         setFlag("zia-tab-numbers-leaving", true);
         clearTimeout(leaving);
         leaving = setTimeout(() => setFlag("zia-tab-numbers-leaving", false), TAB_NUMBERS_LEAVE_MS);
@@ -15938,7 +15958,7 @@
     // Kept up to date as tabs come and go, for when they show all the time
     let queued = false;
     const renumber = () => {
-      if (queued || !(root.hasAttribute("zia-tab-numbers") || Services.prefs.getBoolPref(TAB_NUMBERS_ALWAYS_PREF, false))) {
+      if (queued || !(root.hasAttribute("zia-tab-numbers") || getBool(TAB_NUMBERS_ALWAYS_PREF, false))) {
         return;
       }
       queued = true;
@@ -15957,7 +15977,7 @@
 
     // Zia blue or the space's colour for the number being typed
     const showColor = () => {
-      const space = Services.prefs.getStringPref(TAB_NUMBERS_COLOR_PREF, "zia") === "space";
+      const space = getStr(TAB_NUMBERS_COLOR_PREF, "zia") === "space";
       setAttr(root, "zia-tab-number-color", space ? "space" : null);
     };
     showColor();
@@ -15972,7 +15992,7 @@
   const WELCOME_UPDATES_PREF = "zia.welcome.show";
   const WELCOME_AGAIN_PREF = "zia.welcome.again";
   const WHATS_NEW_AGAIN_PREF = "zia.welcome.whats-new-again";
-  const WELCOME_URL = "chrome://sine/content/mini-zia/welcome/index.html";
+  const WELCOME_URL = modUri("welcome/index.html");
 
   function showWelcome(mode) {
     if (document.getElementById("zia-welcome")) {
@@ -15985,7 +16005,7 @@
     overlay.setAttribute("popover", "manual");
     const frame = document.createElementNS(XHTML_NS, "iframe");
     // (with Ultra on, the page puts its wordmark in liquid metal)
-    const ultra = Services.prefs.getBoolPref("zia.ultra", true) ? "?ultra" : "";
+    const ultra = getBool("zia.ultra", true) ? "?ultra" : "";
     frame.setAttribute("src", `${WELCOME_URL}${ultra}#${mode === "update" ? `update-${WELCOME_VERSION}` : mode}`);
     frame.setAttribute("title", "Welcome to Zia");
     overlay.append(frame);
@@ -16067,13 +16087,13 @@
   }
 
   function watchWelcome() {
-    const seen = Services.prefs.getStringPref(WELCOME_SEEN_PREF, "");
+    const seen = getStr(WELCOME_SEEN_PREF, "");
     if (seen !== WELCOME_VERSION) {
       const firstTime = !seen;
       // Marked seen straight away, so a second window opening now doesn't
       // show it too
       Services.prefs.setStringPref(WELCOME_SEEN_PREF, WELCOME_VERSION);
-      if (firstTime || Services.prefs.getBoolPref(WELCOME_UPDATES_PREF, true)) {
+      if (firstTime || getBool(WELCOME_UPDATES_PREF, true)) {
         // after the window has settled, so it isn't lost under the restore
         setTimeout(() => showWelcome(firstTime ? "install" : "update"), 1500);
       }
@@ -16083,7 +16103,7 @@
     // settings: each shows its tour, then turns itself back off
     for (const [pref, mode] of [[WELCOME_AGAIN_PREF, "install"], [WHATS_NEW_AGAIN_PREF, "update"]]) {
       const again = () => {
-        if (!Services.prefs.getBoolPref(pref, false)) {
+        if (!getBool(pref, false)) {
           return;
         }
         Services.prefs.setBoolPref(pref, false);
@@ -16190,9 +16210,9 @@
     const parent = glanceHostTab(glanceTab);
     const content = parent?.querySelector(":scope > .tab-stack > .tab-content");
     glanceHost.delete(glanceTab);
-    const thumbsOn = Services.prefs.getBoolPref(GLANCE_THUMB_PREF, true);
+    const thumbsOn = getBool(GLANCE_THUMB_PREF, true);
     if (!canvas || !parent?.isConnected || !content || !thumbsOn ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        reducedMotion()) {
       clearGlanceThumb(glanceTab);
       return false;
     }
@@ -16335,7 +16355,7 @@
   }
 
   function watchGlanceThumbs() {
-    const on = () => Services.prefs.getBoolPref(GLANCE_THUMB_PREF, true);
+    const on = () => getBool(GLANCE_THUMB_PREF, true);
     // on unless switched off: the styles look for this mark, not the setting
     const markOff = () => setFlag("zia-glance-thumb-off", !on());
     markOff();
@@ -16480,7 +16500,7 @@
   // frame is styled in chrome.css. On unless switched off in settings.
   const SIDEBAR_PANELS_PREF = "zia.sidebar-panels.style";
   // fresh each session, so an updated Zia's styles aren't served from cache
-  const SIDEBAR_SHEET = `chrome://sine/content/mini-zia/zia-sidebar.css?${Date.now()}`;
+  const SIDEBAR_SHEET = modUri(`modules/sidebar/zia-sidebar.css?${Date.now()}`);
 
   // The tabs' own measurements, read off a tab in the sidebar, for the
   // panels' rows to match: text size and weight, row height, the gap
@@ -16819,7 +16839,7 @@
   }
 
   function watchSidebarPanels() {
-    const on = () => Services.prefs.getBoolPref(SIDEBAR_PANELS_PREF, true);
+    const on = () => getBool(SIDEBAR_PANELS_PREF, true);
     const styled = new WeakSet();
     const style = () => {
       const win = document.getElementById("sidebar")?.contentWindow;
@@ -16889,7 +16909,7 @@
       }
     };
     const place = () => {
-      const beside = Services.prefs.getBoolPref(SIDEBAR_BESIDE_PREF, true);
+      const beside = getBool(SIDEBAR_BESIDE_PREF, true);
       setFlag("zia-panels-beside", beside);
       const end = box.hasAttribute("sidebar-positionend");
       let moved = false;
@@ -16948,7 +16968,7 @@
         return;
       }
       capped = key;
-      const beside = Services.prefs.getBoolPref(SIDEBAR_BESIDE_PREF, true);
+      const beside = getBool(SIDEBAR_BESIDE_PREF, true);
       const max = maxWidth();
       if (!beside || !(max > 0)) {
         box.style.removeProperty("max-width");
@@ -16975,7 +16995,7 @@
     // to it, and back out as it closes: exactly as Zen slides the tab
     // sidebar (its outer margin, from minus its width to nothing, with
     // Zen's own spring: no bounce, a tenth of a second)
-    const beside = () => Services.prefs.getBoolPref(SIDEBAR_BESIDE_PREF, true) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const beside = () => getBool(SIDEBAR_BESIDE_PREF, true) && !reducedMotion();
     let slides = 0;
     const sliding = (on) => {
       slides = Math.max(0, slides + (on ? 1 : -1));
@@ -17160,7 +17180,7 @@
   // now: play macOS's tap at once rather than Zen's
   function swipeTap(now = false) {
     try {
-      if (!Services.prefs.getBoolPref(HAPTIC_PREF, true)) {
+      if (!getBool(HAPTIC_PREF, true)) {
         return;
       }
       const tap = now && nativeTapNow();
@@ -17180,7 +17200,7 @@
       return;
     }
     swipe.ziaWrapped = true;
-    const on = () => Services.prefs.getBoolPref(SWIPE_PREF, true);
+    const on = () => getBool(SWIPE_PREF, true);
     // hides Firefox's own arrow (22-swipe-arrow.css)
     const mark = () => setFlag("zia-swipe-arrow", on());
     mark();
@@ -17417,7 +17437,7 @@
   // Off with "Zen's own Library look" (zia.library.zen-look): Zia leaves the
   // Library as Zen draws it (24-library.css is off then too).
   const LIBRARY_ZEN_LOOK_PREF = "zia.library.zen-look";
-  const libraryZenLook = () => Services.prefs.getBoolPref(LIBRARY_ZEN_LOOK_PREF, false);
+  const libraryZenLook = () => getBool(LIBRARY_ZEN_LOOK_PREF, false);
 
   // The Library's rows (and the downloads that fan out above its button)
   // take the tabs' own padding before the icon and gap after it, measured
@@ -17720,12 +17740,12 @@
   const TIDY_DOWNLOADS_SCRIPTS = ["tidy-downloads", "tidy-downloads-models"];
 
   function loadTidyDownloads() {
-    if (!Services.prefs.getBoolPref("zia.features.tidy-downloads", false) || window.__ziaTidyDownloads) {
+    if (!getBool("zia.features.tidy-downloads", false) || window.__ziaTidyDownloads) {
       return;
     }
     for (const name of TIDY_DOWNLOADS_SCRIPTS) {
       try {
-        Services.scriptloader.loadSubScript(`chrome://sine/content/mini-zia/tidy-downloads/${name}.js`, window);
+        Services.scriptloader.loadSubScript(modUri(`tidy-downloads/${name}.js`), window);
       } catch (err) {
         console.error(`[Zia] Couldn't load Tidy Downloads (${name}):`, err);
         return;
@@ -17801,7 +17821,7 @@
     };
     const press = (event) => {
       // (only with Zia's glass on, an option)
-      if (event.button !== 0 || !Services.prefs.getBoolPref("zia.glass", false)) {
+      if (event.button !== 0 || !getBool("zia.glass", false)) {
         return;
       }
       for (const node of event.composedPath()) {
@@ -17874,7 +17894,7 @@
     let rows = null;
     const loadRows = async () => {
       if (!rows) {
-        const prefs = await (await fetch("chrome://sine/content/mini-zia/preferences.json")).json();
+        const prefs = await (await fetch(modUri("preferences.json"))).json();
         rows = new Map(prefs.filter((pref) => pref.conditions).map((pref) => [(pref.id ?? pref.property).replaceAll(".", "-"), pref]));
       }
       return rows;
@@ -17882,12 +17902,12 @@
 
     const prefValue = ({ property, value }) => {
       if (typeof value === "boolean") {
-        return Services.prefs.getBoolPref(property, false);
+        return getBool(property, false);
       }
       if (typeof value === "number") {
-        return Services.prefs.getIntPref(property, 0);
+        return getInt(property, 0);
       }
-      return Services.prefs.getStringPref(property, "");
+      return getStr(property, "");
     };
     // (Sine's rules: "if" or "not", nested lists with their own "operator",
     // and a row's own list "OR" unless it says otherwise)
@@ -18373,7 +18393,7 @@
     ziaAction("Clear Recent History", "history", "Tools:Sanitize"),
     ziaAction("What's New in Zia", "sparkles", () => Services.prefs.setBoolPref("zia.welcome.whats-new-again", true)),
     ziaAction("Toggle Edge to Edge Page", "fullscreen", () => {
-      Services.prefs.setBoolPref("zia.page.edge-to-edge", !Services.prefs.getBoolPref("zia.page.edge-to-edge", false));
+      Services.prefs.setBoolPref("zia.page.edge-to-edge", !getBool("zia.page.edge-to-edge", false));
     }),
   ];
 
@@ -18503,7 +18523,7 @@
   // Another mod's provider that never answers leaves the bar with no list
   // (#607): those get a second (ZiaUrlbarGuard.sys.mjs).
   function guardAddressBarProviders() {
-    ChromeUtils.importESModule("chrome://sine/content/mini-zia/actors/ZiaUrlbarGuard.sys.mjs").guardAddressBarProviders();
+    ChromeUtils.importESModule(modUri("actors/ZiaUrlbarGuard.sys.mjs")).guardAddressBarProviders();
   }
 
   function setupAddressBarCommands() {
@@ -18762,7 +18782,7 @@
         return;
       }
       try {
-        win.windowUtils.loadSheetUsingURIString("chrome://sine/content/mini-zia/zia-screenshots.css", win.windowUtils.AUTHOR_SHEET);
+        win.windowUtils.loadSheetUsingURIString(modUri("modules/screenshots/zia-screenshots.css"), win.windowUtils.AUTHOR_SHEET);
       } catch (err) {
         noteError("screenshots: preview", err);
       }
@@ -18809,7 +18829,7 @@
   //   box.append(orb.canvas);
   //   orb.setState("connecting"); orb.setDark(false); orb.destroy();
   //
-  // Options: state (one of ORB_STATES, default "working"); size in CSS px
+  // Options: state (one of ORB_STATE_MODE keys, default "working"); size in CSS px
   // (default 64; 64, 32 and 20 are the package's tunings, sizes between
   // are interpolated the way the package made its 32, and anything under
   // 20 is the 20 tuning drawn at that size); dark (true: light dots for a
@@ -19528,7 +19548,6 @@
     breathing: "ring",
     shaping: "morph",
   };
-  const ORB_STATES = Object.keys(ORB_STATE_MODE);
 
   const ORB_LABELS = {
     working: "Working…",
@@ -19975,7 +19994,7 @@
   // glow under what's playing, the Library's chosen section springing to the
   // next, and the colour round the open essential drifting.
   const ULTRA_PREF = "zia.ultra";
-  const ultraOn = () => Services.prefs.getBoolPref(ULTRA_PREF, true);
+  const ultraOn = () => getBool(ULTRA_PREF, true);
 
   // A loading tab's spinner as a thinking orb (28r-ultra-orb-engine.js):
   // "connecting" until the page starts arriving, then "searching", the dotted
@@ -20226,7 +20245,7 @@
   // spring than its own, 28-ultra.css, so the two don't add up to a wobble).
   // Nothing under reduced motion.
   function ultraRailSquash(rail) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof rail.animate !== "function") {
+    if (reducedMotion() || typeof rail.animate !== "function") {
       return;
     }
     rail.ziaSquash?.cancel();
@@ -20290,7 +20309,7 @@
       }
     };
     const still = matchMedia("(prefers-reduced-motion: reduce)");
-    const wanted = () => ultraOn() && Services.prefs.getBoolPref("zen.theme.essentials-favicon-bg", false) && !still.matches;
+    const wanted = () => ultraOn() && getBool("zen.theme.essentials-favicon-bg", false) && !still.matches;
     const stop = () => {
       for (const animations of drifting.values()) {
         for (const animation of animations) {
@@ -21483,7 +21502,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
   // value of the kind it takes.
   let settingsList = null;
   const loadSettingsList = async () =>
-    (settingsList ??= await (await fetch("chrome://sine/content/mini-zia/preferences.json")).json());
+    (settingsList ??= await (await fetch(modUri("preferences.json"))).json());
 
   // every setting the panel shows or decides a row by (its conditions), by name
   function settingValues(list) {
@@ -21509,10 +21528,10 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       try {
         values[property] =
           kind === "boolean"
-            ? Services.prefs.getBoolPref(property, entry?.defaultValue ?? false)
+            ? getBool(property, entry?.defaultValue ?? false)
             : kind === "number"
-              ? Services.prefs.getIntPref(property, 0)
-              : Services.prefs.getStringPref(property, entry?.defaultValue ?? "");
+              ? getInt(property, 0)
+              : getStr(property, entry?.defaultValue ?? "");
       } catch (err) {
         values[property] = entry?.defaultValue ?? null;
       }
@@ -21661,7 +21680,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     const minor = (version) => Number(version.split(".")[1]);
     const stamped = list.filter((entry) => entry.since && entry.type !== "separator");
     const newest = Math.max(0, ...stamped.map((entry) => minor(entry.since)));
-    const seen = Services.prefs.getStringPref(NEW_SEEN_PREF, "").split(",");
+    const seen = getStr(NEW_SEEN_PREF, "").split(",");
     const fresh = new Set();
     for (const entry of stamped) {
       if (newest - minor(entry.since) < 3 && !seen.includes(entry.property)) {
@@ -21701,10 +21720,10 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       }
     };
     const icon = (parent, d) => {
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const svg = document.createElementNS(SVG_NS, "svg");
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("aria-hidden", "true");
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const path = document.createElementNS(SVG_NS, "path");
       path.setAttribute("d", d);
       svg.append(path);
       parent.append(svg);
@@ -22036,7 +22055,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
 
   function watchGlanceLinks() {
     window.ziaOpenLink = (browser, data) => {
-      const mode = Services.prefs.getStringPref(GLANCE_LINKS_PREF, "off");
+      const mode = getStr(GLANCE_LINKS_PREF, "off");
       if ((mode !== "other" && mode !== "all") || !browser?.isConnected || typeof data?.url !== "string") {
         return;
       }
@@ -22067,7 +22086,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
 
     // the setting, for the pages to read (a website's process isn't shown Zia's own settings)
     const shareMode = () => {
-      Services.ppmm.sharedData.set("zia:glance-links", Services.prefs.getStringPref(GLANCE_LINKS_PREF, "off"));
+      Services.ppmm.sharedData.set("zia:glance-links", getStr(GLANCE_LINKS_PREF, "off"));
       Services.ppmm.sharedData.flush();
     };
     watchPrefs(GLANCE_LINKS_PREF, shareMode);
@@ -22117,8 +22136,8 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
 
   function genieWanted() {
     return (
-      Services.prefs.getBoolPref(GLANCE_GENIE_PREF, false) &&
-      !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      getBool(GLANCE_GENIE_PREF, false) &&
+      !reducedMotion() &&
       !window.gZenUIManager?.testingEnabled
     );
   }
@@ -22178,7 +22197,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
   // The colour Zen gives a page that hasn't drawn yet (white, or its dark grey when pages are
   // shown dark), which is what the glance shows as it lands
   function genieColor(wrapper) {
-    const probe = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
+    const probe = document.createElementNS(XHTML_NS, "div");
     probe.style.cssText =
       "position: fixed; width: 0; height: 0; color-scheme: env(-moz-content-preferred-color-scheme); background: light-dark(rgb(255, 255, 255), rgb(32, 32, 32))";
     wrapper.appendChild(probe);
@@ -22197,13 +22216,13 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     const radius = parseFloat(getComputedStyle(wrapper).borderRadius) || parseFloat(getComputedStyle(root).getPropertyValue("--zia-card-radius")) || 8;
     let duration = GENIE_FALLBACK_MS;
     try {
-      duration = Services.prefs.getIntPref("zen.glance.animation-duration", GENIE_FALLBACK_MS) || GENIE_FALLBACK_MS;
+      duration = getInt("zen.glance.animation-duration", GENIE_FALLBACK_MS) || GENIE_FALLBACK_MS;
     } catch (err) {
       // (Zen's pref missing: the fallback above)
     }
 
     const scale = window.devicePixelRatio || 1;
-    const canvas = document.createElementNS("http://www.w3.org/1999/xhtml", "canvas");
+    const canvas = document.createElementNS(XHTML_NS, "canvas");
     canvas.id = "zia-glance-genie";
     const { panels } = rects;
     Object.assign(canvas.style, {
@@ -22905,7 +22924,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       Services.prefs.setBoolPref(HAPTIC_PREF, true);
     } else {
       Services.prefs.clearUserPref(HAPTIC_PREF);
-      if (!Services.prefs.getBoolPref(HAPTIC_PREF, true)) {
+      if (!getBool(HAPTIC_PREF, true)) {
         Services.prefs.setBoolPref(HAPTIC_PREF, true);
       }
     }
@@ -22914,7 +22933,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
   function muteZenHaptics(muted) {
     try {
       if (muted && hapticsWereOn === null) {
-        hapticsWereOn = Services.prefs.getBoolPref(HAPTIC_PREF, true);
+        hapticsWereOn = getBool(HAPTIC_PREF, true);
         hapticsHadUserValue = Services.prefs.prefHasUserValue(HAPTIC_PREF);
         if (hapticsWereOn) {
           Services.prefs.setBoolPref(MUTE_MARK, true);
@@ -22935,15 +22954,15 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
   function watchHapticsMute() {
     // Left muted by a drag that didn't finish (or a quit mid-drag)
     try {
-      if (Services.prefs.getBoolPref(MUTE_MARK, false) && hapticsWereOn === null) {
+      if (getBool(MUTE_MARK, false) && hapticsWereOn === null) {
         restoreHaptics(false);
       }
       // Before 2.40.1 the mute wasn't marked, so a drag that didn't finish left
       // haptics off with no trace. Put them back once. Anyone who turns them
       // off again afterwards is left alone.
-      if (!Services.prefs.getBoolPref(REPAIRED_MARK, false)) {
+      if (!getBool(REPAIRED_MARK, false)) {
         Services.prefs.setBoolPref(REPAIRED_MARK, true);
-        if (hapticsWereOn === null && !Services.prefs.getBoolPref(HAPTIC_PREF, true)) {
+        if (hapticsWereOn === null && !getBool(HAPTIC_PREF, true)) {
           restoreHaptics(false);
         }
       }
