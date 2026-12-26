@@ -168,7 +168,7 @@ Just the video until you hover. Throw it at a screen edge, or right-click it, to
 
 ## Settings
 
-Open **Zia Settings** from the **⋯** menu, or find them under Zia in Sine. Almost everything can be switched off.
+Open **Sia Tweaks** from the **⋯** menu, or find them under Mini Zia in Sine. Almost everything can be switched off.
 
 <details>
 <summary>Every setting and its default</summary>

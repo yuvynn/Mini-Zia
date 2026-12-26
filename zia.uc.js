@@ -18352,7 +18352,7 @@
 
   const ZIA_ACTIONS = [
     // Settings, straight to the page
-    ziaAction("Zia Settings", "settings", openSineMods),
+    ziaAction("Sia Tweaks", "settings", openSineMods),
     // (Zen 1.24 moved its shortcuts out of Settings, to Firefox's own page)
     ziaAction("Keyboard Shortcuts", "settings", openPage("about:keyboard")),
     ziaAction("Look and Feel Settings", "palette", openPane("paneZenLooks")),
@@ -21888,21 +21888,24 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     const scrim = make("div", "zia-set-scrim", overlay);
     const card = make("div", "zia-set-card", scrim);
     card.setAttribute("role", "dialog");
-    card.setAttribute("aria-label", "Mini Zia settings");
+    card.setAttribute("aria-label", "Sia Tweaks");
 
     // Left rail: brand mark + category tabs
-    const rail = make("aside", "zia-set-rail", card);
+    const rail = make("div", "zia-set-rail", card);
     const brand = make("div", "zia-set-brand", rail);
-    make("span", "zia-set-brand-name", brand, "Mini Zia");
+    make("span", "zia-set-brand-name", brand, "Sia Tweaks");
     make("span", "zia-set-version", brand, "3.0");
-    const nav = make("nav", "zia-set-nav", rail);
+    const nav = make("div", "zia-set-nav", rail);
+    nav.setAttribute("role", "navigation");
     nav.setAttribute("aria-label", "Settings categories");
 
     // Right column: top bar (page title / search / close) + scrollable page pane
     const main = make("div", "zia-set-main", card);
     const head = make("div", "zia-set-head", main);
     const headInfo = make("div", "zia-set-head-info", head);
-    const headTitle = make("h2", "zia-set-page-title", headInfo, "Look");
+    const headTitle = make("div", "zia-set-page-title", headInfo, "Look");
+    headTitle.setAttribute("role", "heading");
+    headTitle.setAttribute("aria-level", "2");
     const headMeta = make("div", "zia-set-page-desc", headInfo, "");
     const headActions = make("div", "zia-set-head-actions", head);
 
@@ -21980,7 +21983,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
         desc: "",
         icon: "M12 5v14M5 12h14",
       };
-      const el = make("section", "zia-set-section", listEl);
+      const el = make("div", "zia-set-section", listEl);
       // Shown only in cross-section search mode so results clearly identify their category
       make("div", "zia-set-search-section-label", el, label);
 
@@ -22400,7 +22403,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     });
   }
 
-  // "Zia Settings" in the ⋯ menu, under Firefox's own Settings (the menu is built the
+  // "Sia Tweaks" in the ⋯ menu, under Firefox's own Settings (the menu is built the
   // first time it opens)
   function addSettingsMenuItem() {
     const popup = document.getElementById("appMenu-popup");
@@ -22412,7 +22415,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       const item = document.createXULElement("toolbarbutton");
       item.id = "zia-settings-menu-button";
       item.className = "subviewbutton";
-      item.setAttribute("label", "Zia Settings");
+      item.setAttribute("label", "Sia Tweaks");
       item.addEventListener("command", () => {
         PanelUI.hide();
         showZiaSettings().catch((err) => noteError("settings page: open", err));

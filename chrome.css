@@ -11066,8 +11066,8 @@ zen-workspace-creation {
   /* ---------- main dialog shell ---------- */
   & .zia-set-card {
     position: relative;
-    display: flex;
-    flex-direction: row;
+    display: flex !important;
+    flex-direction: column;
     flex: none;
     width: min(880px, 100vw - 48px);
     height: min(630px, 100vh - 48px);
@@ -11077,6 +11077,10 @@ zen-workspace-creation {
     box-shadow: var(--zia-set-card-shadow);
     overflow: hidden;
     transition: translate 0.3s var(--zia-ease-out), scale 0.3s var(--zia-ease-out);
+
+    &:has(> .zia-set-rail) {
+      flex-direction: row !important;
+    }
   }
 
   &:not([shown]) .zia-set-card {
@@ -11084,12 +11088,39 @@ zen-workspace-creation {
     scale: 0.985;
   }
 
+  /* Fallback layout if old cached JS renders .zia-set-body before restart/cache clear */
+  & .zia-set-body {
+    flex: 1;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: row !important;
+
+    & > .zia-set-nav {
+      width: 196px;
+      flex: none;
+      padding: 10px 8px;
+      background: var(--zia-set-rail);
+      border-inline-end: 1px solid var(--zia-set-divider);
+    }
+
+    & > .zia-set-list {
+      padding-top: 8px;
+    }
+  }
+
+  & .zia-set-section-title {
+    padding: 14px 4px 6px;
+    font-size: var(--zia-text-md);
+    font-weight: 600;
+    color: var(--zia-set-ink);
+  }
+
   /* ---------- left category navigation rail ---------- */
   & .zia-set-rail {
     width: 206px;
     flex: none;
-    display: flex;
-    flex-direction: column;
+    display: flex !important;
+    flex-direction: column !important;
     background: var(--zia-set-rail);
     border-inline-end: 1px solid var(--zia-set-divider);
   }
@@ -11122,8 +11153,8 @@ zen-workspace-creation {
     flex: 1;
     min-height: 0;
     padding: 4px 10px 14px;
-    display: flex;
-    flex-direction: column;
+    display: flex !important;
+    flex-direction: column !important;
     gap: 2px;
     overflow-y: auto;
     scrollbar-width: none;
@@ -11591,16 +11622,19 @@ zen-workspace-creation {
 
   /* ---------- switch control ---------- */
   & .zia-set-switch {
-    appearance: none;
-    border: 0;
+    appearance: none !important;
+    border: 0 !important;
     flex: none;
     position: relative;
     width: 38px;
     height: 22px;
-    padding: 0;
-    border-radius: var(--zia-radius-pill);
+    min-height: 22px !important;
+    padding: 0 !important;
+    border-radius: var(--zia-radius-pill) !important;
+    corner-shape: round !important;
     cursor: pointer;
-    background: var(--zia-set-track);
+    background: var(--zia-set-track) !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
     transition: background-color var(--zia-dur-base) ease;
 
     &::after {
@@ -11613,15 +11647,17 @@ zen-workspace-creation {
       border-radius: 50%;
       background: var(--zia-set-thumb);
       box-shadow: var(--zia-set-thumb-shadow);
+      translate: 0 0;
       transition: translate 0.28s var(--zia-spring, ease);
     }
 
     &:hover {
-      background: var(--zia-set-track-hover);
+      background: var(--zia-set-track-hover) !important;
     }
 
     &[aria-checked="true"] {
-      background: var(--zia-set-accent);
+      background: var(--zia-set-accent) !important;
+      box-shadow: none;
 
       &::after {
         translate: 16px 0;

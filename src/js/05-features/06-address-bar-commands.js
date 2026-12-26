@@ -91,7 +91,7 @@
 
   const ZIA_ACTIONS = [
     // Settings, straight to the page
-    ziaAction("Zia Settings", "settings", openSineMods),
+    ziaAction("Sia Tweaks", "settings", openSineMods),
     // (Zen 1.24 moved its shortcuts out of Settings, to Firefox's own page)
     ziaAction("Keyboard Shortcuts", "settings", openPage("about:keyboard")),
     ziaAction("Look and Feel Settings", "palette", openPane("paneZenLooks")),
