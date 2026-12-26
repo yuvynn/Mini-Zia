@@ -6,7 +6,7 @@
   // corners on both, 6px brings the card's corner to the tile's)
   const ESSENTIAL_CARD_OVERLAP_X = 6;
   const ESSENTIAL_CARD_OVERLAP_Y = 2;
-  const DEFAULT_TAB_ICON = "chrome://sine/content/zia/icons/tab-default.svg";
+  const DEFAULT_TAB_ICON = "chrome://sine/content/mini-zia/icons/tab-default.svg";
 
   const TAB_CARD_ACTIONS = [
     {
@@ -76,8 +76,8 @@
   // and fades, then the tick springs in, running a touch past full size.
   // After a moment the tick pops back into the paperclip the same way.
   const POP_SPRING = "cubic-bezier(0.3, 1.4, 0.5, 1)";
-  const COPIED_ICON = "chrome://sine/content/zia/icons/ui/check.svg";
-  const COPY_ICON = "chrome://sine/content/zia/icons/ui/paperclip.svg";
+  const COPIED_ICON = "chrome://sine/content/mini-zia/icons/ui/check.svg";
+  const COPY_ICON = "chrome://sine/content/mini-zia/icons/ui/paperclip.svg";
 
   function popIcon(icon, toTick, swap) {
     icon?.ziaPop?.cancel();

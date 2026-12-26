@@ -6,7 +6,7 @@
   // value of the kind it takes.
   let settingsList = null;
   const loadSettingsList = async () =>
-    (settingsList ??= await (await fetch("chrome://sine/content/zia/preferences.json")).json());
+    (settingsList ??= await (await fetch("chrome://sine/content/mini-zia/preferences.json")).json());
 
   // every setting the panel shows or decides a row by (its conditions), by name
   function settingValues(list) {

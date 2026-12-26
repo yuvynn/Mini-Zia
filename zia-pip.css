@@ -122,16 +122,16 @@
 }
 
 #controls .zia-pip-back::before {
-  background-image: url("chrome://sine/content/zia/icons/pip/to-tab.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/to-tab.svg");
 }
 
 #controls .zia-pip-close::before {
-  background-image: url("chrome://sine/content/zia/icons/pip/close.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/close.svg");
 }
 
 /* Minimise: away, still playing in its tab (zia-pip.js) */
 #controls .zia-pip-minimise::before {
-  background-image: url("chrome://sine/content/zia/icons/pip/minimise.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/minimise.svg");
 }
 
 #controls .zia-pip-host {
@@ -288,19 +288,19 @@
 }
 
 :root[zia-dia] #controls.playing #playpause {
-  background-image: url("chrome://sine/content/zia/icons/pip/pause.svg") !important;
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/pause.svg") !important;
 }
 
 :root[zia-dia] #controls:not(.playing) #playpause {
-  background-image: url("chrome://sine/content/zia/icons/pip/play.svg") !important;
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/play.svg") !important;
 }
 
 :root[zia-dia] #seekBackward {
-  background-image: url("chrome://sine/content/zia/icons/pip/back15.svg") !important;
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/back15.svg") !important;
 }
 
 :root[zia-dia] #seekForward {
-  background-image: url("chrome://sine/content/zia/icons/pip/forward15.svg") !important;
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/forward15.svg") !important;
 }
 
 /* Live streams: no progress line or time (zia-pip.js) */
@@ -396,12 +396,12 @@
   background-size: 16px !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  background-image: url("chrome://sine/content/zia/icons/pip/volume.svg") !important;
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/volume.svg") !important;
   filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.3));
 }
 
 :root[zia-dia] #controls.muted #audio {
-  background-image: url("chrome://sine/content/zia/icons/pip/volume-muted.svg") !important;
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/volume-muted.svg") !important;
 }
 
 :root[zia-dia] #audio:hover {
@@ -480,7 +480,7 @@
 }
 
 #controls .zia-pip-tuck-button::before {
-  background-image: url("chrome://sine/content/zia/icons/pip/tuck.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/tuck.svg");
 }
 
 /* the arrow points at the spot the button will use */
@@ -508,12 +508,12 @@
   padding: 0;
   border: 0;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.22) url("chrome://sine/content/zia/icons/pip/captions.svg") center / 15px no-repeat;
+  background: rgba(255, 255, 255, 0.22) url("chrome://sine/content/mini-zia/icons/pip/captions.svg") center / 15px no-repeat;
   -moz-window-dragging: no-drag;
 }
 
 :root[zia-dia][zia-cc-on] #controls .zia-pip-end > #closed-caption {
-  background-image: url("chrome://sine/content/zia/icons/pip/captions-on.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/pip/captions-on.svg");
 }
 
 :root[zia-dia] #controls .zia-pip-end > #closed-caption:is(:hover, :focus-visible, [aria-expanded="true"]) {
@@ -761,7 +761,7 @@
   content: "";
   width: 12px;
   height: 12px;
-  background: url("chrome://sine/content/zia/icons/pip/chevron.svg") center / contain no-repeat;
+  background: url("chrome://sine/content/mini-zia/icons/pip/chevron.svg") center / contain no-repeat;
   rotate: var(--zia-spot-turn);
 }
 
@@ -901,7 +901,7 @@
   flex: none;
   width: 14px;
   height: 14px;
-  background: url("chrome://sine/content/zia/icons/pip/chevron.svg") center / contain no-repeat;
+  background: url("chrome://sine/content/mini-zia/icons/pip/chevron.svg") center / contain no-repeat;
   opacity: 0.7;
   rotate: var(--zia-tuck-turn, 0deg);
   transition: rotate 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);

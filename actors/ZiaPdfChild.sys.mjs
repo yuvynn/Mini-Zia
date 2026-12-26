@@ -37,7 +37,7 @@ export class ZiaPdfChild extends JSWindowActorChild {
       // no pref yet: on by default
     }
     try {
-      const url = "chrome://sine/content/zia/actors/ZiaPdf.sys.mjs" + new URL(import.meta.url).search;
+      const url = "chrome://sine/content/mini-zia/actors/ZiaPdf.sys.mjs" + new URL(import.meta.url).search;
       ChromeUtils.importESModule(url).diaPdf(win);
       console.info("[Zia] PDF view: applied");
     } catch (err) {

@@ -462,13 +462,13 @@
   }
 
   #zia-copy-link-button image {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/paperclip.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/paperclip.svg") !important;
     -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity;
     fill: currentColor;
   }
 
   #zia-copy-link-button[zia-copied] image {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/check.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/check.svg") !important;
   }
 
   /* (Dia's tile, measured: 22 square with a 3.5px corner, 26px from one icon
@@ -535,7 +535,7 @@
   }
 
   #zen-site-data-icon-button image {
-    list-style-image: url("chrome://sine/content/zia/icons/site-settings.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/site-settings.svg") !important;
   }
 }
 
@@ -572,7 +572,7 @@
 }
 
 #zen-toggle-compact-mode {
-  list-style-image: url("chrome://sine/content/zia/icons/sidebar.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/sidebar.svg") !important;
 }
 
 /* the same shade as back, forward and reload (Zen's toolbar buttons are a
@@ -582,19 +582,19 @@
 }
 
 #back-button {
-  list-style-image: url("chrome://sine/content/zia/icons/back.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/back.svg") !important;
 }
 
 #forward-button {
-  list-style-image: url("chrome://sine/content/zia/icons/forward.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/forward.svg") !important;
 }
 
 #reload-button {
-  list-style-image: url("chrome://sine/content/zia/icons/reload-arc.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/reload-arc.svg") !important;
 }
 
 #stop-button {
-  list-style-image: url("chrome://sine/content/zia/icons/stop.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/stop.svg") !important;
 }
 
 /* (the buttons themselves not in the sidebar's address bar, Zen's single toolbar, where

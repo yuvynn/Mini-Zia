@@ -101,7 +101,7 @@
         return;
       }
       try {
-        win.windowUtils.loadSheetUsingURIString("chrome://sine/content/zia/zia-screenshots.css", win.windowUtils.AUTHOR_SHEET);
+        win.windowUtils.loadSheetUsingURIString("chrome://sine/content/mini-zia/zia-screenshots.css", win.windowUtils.AUTHOR_SHEET);
       } catch (err) {
         noteError("screenshots: preview", err);
       }

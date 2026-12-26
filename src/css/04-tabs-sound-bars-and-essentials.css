@@ -47,7 +47,7 @@
 }
 
 .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
-  list-style-image: var(--zia-sound-wave, url("chrome://sine/content/zia/icons/sound-wave.svg")) !important;
+  list-style-image: var(--zia-sound-wave, url("chrome://sine/content/mini-zia/icons/sound-wave.svg")) !important;
   -moz-context-properties: fill !important;
   fill: rgb(255, 255, 255) !important;
   background-color: rgba(22, 22, 22, 0.86) !important;
@@ -60,14 +60,14 @@
   transition: background-color 0.15s ease !important;
 
   &[muted] {
-    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/zia/icons/sound-muted.svg")) !important;
+    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/mini-zia/icons/sound-muted.svg")) !important;
     fill: rgba(255, 255, 255, 0.8) !important;
   }
 
   /* a site waiting to play (autoplay blocked): Zen's music note becomes
      a small play button in the same badge, and a click plays it */
   &[activemedia-blocked]:not([soundplaying], [muted]) {
-    list-style-image: url("chrome://sine/content/zia/icons/media-blocked.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/media-blocked.svg") !important;
 
     &::before,
     &::after {
@@ -109,7 +109,7 @@
   height: 18px;
   margin-inline: -3px 5px;
   border-radius: 5px;
-  background: var(--zia-sound-wave, url("chrome://sine/content/zia/icons/sound-wave.svg")) center / 16px no-repeat;
+  background: var(--zia-sound-wave, url("chrome://sine/content/mini-zia/icons/sound-wave.svg")) center / 16px no-repeat;
   cursor: pointer;
   transition: background-color 0.15s ease, scale 0.15s ease;
 
@@ -123,7 +123,7 @@
 }
 
 .tabbrowser-tab[muted] > .tab-stack > .tab-content > .zia-tab-sound {
-  background-image: var(--zia-sound-muted, url("chrome://sine/content/zia/icons/sound-muted.svg"));
+  background-image: var(--zia-sound-muted, url("chrome://sine/content/mini-zia/icons/sound-muted.svg"));
 }
 
 :root[zen-sidebar-expanded="true"] .tabbrowser-tab:not([zen-essential]):is([soundplaying], [muted]) {
@@ -274,7 +274,7 @@
 
 /* A tab with no icon of its own shows a plain translucent square (no logo) */
 .tabbrowser-tab:not([busy], [crashed]) .tab-icon-image:is(:not([src]), [src=""], :-moz-broken, [src="chrome://branding/content/icon32.png"], [src="chrome://global/skin/icons/defaultFavicon.svg"]) {
-  content: url("chrome://sine/content/zia/icons/tab-blank.svg") !important;
+  content: url("chrome://sine/content/mini-zia/icons/tab-blank.svg") !important;
 }
 
 /* Asleep (unloaded) tabs and essentials fade their icon and title to about

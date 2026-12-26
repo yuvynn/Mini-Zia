@@ -99,7 +99,7 @@
   const tabIcon = (tab) => tab?.getAttribute("image") || "";
   const tabUrl = (tab) => tab?.linkedBrowser?.currentURI?.spec || "";
 
-  const DEFAULT_ICON = "chrome://sine/content/zia/icons/tab-default.svg";
+  const DEFAULT_ICON = "chrome://sine/content/mini-zia/icons/tab-default.svg";
   const cssUrl = (url) => `url("${url.replace(/"/g, "%22")}")`;
 
   // The tile: both sites' icons, each in an upright half of its own (the

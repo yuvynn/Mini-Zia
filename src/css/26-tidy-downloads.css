@@ -75,7 +75,7 @@
 .zia-rc-mark {
   width: 12px;
   height: 12px;
-  background-image: url("chrome://sine/content/zia/icons/ui/check.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/ui/check.svg");
   background-size: 12px;
 }
 
@@ -117,11 +117,11 @@
 }
 
 .zia-rc-undo {
-  background-image: url("chrome://sine/content/zia/icons/ui/arrow-back-up.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/ui/arrow-back-up.svg");
 }
 
 .zia-rc-close {
-  background-image: url("chrome://sine/content/zia/icons/ui/x.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg");
 }
 
 /* the file, as one of the pop-up's rows, lit */
@@ -193,7 +193,7 @@
   border: none;
   border-radius: 999px;
   padding: 3px 10px 3px 24px;
-  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/zia/icons/ui/arrow-back-up.svg") 8px center / 12px no-repeat;
+  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/mini-zia/icons/ui/arrow-back-up.svg") 8px center / 12px no-repeat;
   -moz-context-properties: fill, fill-opacity;
   fill: currentColor;
   color: inherit;

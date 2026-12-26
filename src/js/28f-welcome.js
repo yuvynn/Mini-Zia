@@ -6,7 +6,7 @@
   const WELCOME_UPDATES_PREF = "zia.welcome.show";
   const WELCOME_AGAIN_PREF = "zia.welcome.again";
   const WHATS_NEW_AGAIN_PREF = "zia.welcome.whats-new-again";
-  const WELCOME_URL = "chrome://sine/content/zia/welcome/index.html";
+  const WELCOME_URL = "chrome://sine/content/mini-zia/welcome/index.html";
 
   function showWelcome(mode) {
     if (document.getElementById("zia-welcome")) {

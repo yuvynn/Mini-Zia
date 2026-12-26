@@ -5,7 +5,7 @@
     let rows = null;
     const loadRows = async () => {
       if (!rows) {
-        const prefs = await (await fetch("chrome://sine/content/zia/preferences.json")).json();
+        const prefs = await (await fetch("chrome://sine/content/mini-zia/preferences.json")).json();
         rows = new Map(prefs.filter((pref) => pref.conditions).map((pref) => [(pref.id ?? pref.property).replaceAll(".", "-"), pref]));
       }
       return rows;

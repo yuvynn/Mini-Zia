@@ -9,7 +9,7 @@
     }
     for (const name of TIDY_DOWNLOADS_SCRIPTS) {
       try {
-        Services.scriptloader.loadSubScript(`chrome://sine/content/zia/tidy-downloads/${name}.js`, window);
+        Services.scriptloader.loadSubScript(`chrome://sine/content/mini-zia/tidy-downloads/${name}.js`, window);
       } catch (err) {
         console.error(`[Zia] Couldn't load Tidy Downloads (${name}):`, err);
         return;

@@ -1,6 +1,6 @@
   // ---------- Picture-in-picture: Dia's look, and tucking into the screen edge
   const PIP_PLAYER_URL = "chrome://global/content/pictureinpicture/player.xhtml";
-  const PIP_SCRIPT_URL = "chrome://sine/content/zia/zia-pip.js";
+  const PIP_SCRIPT_URL = "chrome://sine/content/mini-zia/zia-pip.js";
 
   function decoratePipWindow(win) {
     try {

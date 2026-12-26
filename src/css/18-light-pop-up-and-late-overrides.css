@@ -290,7 +290,7 @@
   padding: 0 !important;
   border: none !important;
   border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/zia/icons/close.svg") center / 10px no-repeat !important;
+  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/mini-zia/icons/close.svg") center / 10px no-repeat !important;
   -moz-context-properties: fill, fill-opacity, stroke;
   fill: currentColor;
   stroke: currentColor;

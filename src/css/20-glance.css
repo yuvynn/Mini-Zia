@@ -53,7 +53,7 @@
   }
 
   & > .zen-glance-sidebar-close {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/x.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg") !important;
     width: fit-content !important;
     min-width: 32px !important;
 
@@ -64,11 +64,11 @@
   }
 
   & > .zen-glance-sidebar-open {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/arrows-diagonal.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/arrows-diagonal.svg") !important;
   }
 
   & > .zen-glance-sidebar-split {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/layout-columns.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/layout-columns.svg") !important;
   }
 }
 

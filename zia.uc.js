@@ -846,8 +846,8 @@
   function registerActor(name, events, label, { version = "", allFrames = false } = {}) {
     try {
       ChromeUtils.registerWindowActor(name, {
-        parent: { esModuleURI: `chrome://sine/content/zia/actors/${name}Parent.sys.mjs${version}` },
-        child: { esModuleURI: `chrome://sine/content/zia/actors/${name}Child.sys.mjs${version}`, events },
+        parent: { esModuleURI: `chrome://sine/content/mini-zia/actors/${name}Parent.sys.mjs${version}` },
+        child: { esModuleURI: `chrome://sine/content/mini-zia/actors/${name}Child.sys.mjs${version}`, events },
         allFrames,
         messageManagerGroups: ["browsers"],
         // Firefox only starts a helper inside a website's process when told it's
@@ -5704,7 +5704,7 @@
     }
   }
 
-  const ICONS = "chrome://sine/content/zia/icons/";
+  const ICONS = "chrome://sine/content/mini-zia/icons/";
   const paneColorTimers = new WeakMap();
 
   function splitContainers() {
@@ -6967,7 +6967,7 @@
   }
   // ---------- Picture-in-picture: Dia's look, and tucking into the screen edge
   const PIP_PLAYER_URL = "chrome://global/content/pictureinpicture/player.xhtml";
-  const PIP_SCRIPT_URL = "chrome://sine/content/zia/zia-pip.js";
+  const PIP_SCRIPT_URL = "chrome://sine/content/mini-zia/zia-pip.js";
 
   function decoratePipWindow(win) {
     try {
@@ -9267,7 +9267,7 @@
   const tabIcon = (tab) => tab?.getAttribute("image") || "";
   const tabUrl = (tab) => tab?.linkedBrowser?.currentURI?.spec || "";
 
-  const DEFAULT_ICON = "chrome://sine/content/zia/icons/tab-default.svg";
+  const DEFAULT_ICON = "chrome://sine/content/mini-zia/icons/tab-default.svg";
   const cssUrl = (url) => `url("${url.replace(/"/g, "%22")}")`;
 
   // The tile: both sites' icons, each in an upright half of its own (the
@@ -9968,7 +9968,7 @@
   // corners on both, 6px brings the card's corner to the tile's)
   const ESSENTIAL_CARD_OVERLAP_X = 6;
   const ESSENTIAL_CARD_OVERLAP_Y = 2;
-  const DEFAULT_TAB_ICON = "chrome://sine/content/zia/icons/tab-default.svg";
+  const DEFAULT_TAB_ICON = "chrome://sine/content/mini-zia/icons/tab-default.svg";
 
   const TAB_CARD_ACTIONS = [
     {
@@ -10038,8 +10038,8 @@
   // and fades, then the tick springs in, running a touch past full size.
   // After a moment the tick pops back into the paperclip the same way.
   const POP_SPRING = "cubic-bezier(0.3, 1.4, 0.5, 1)";
-  const COPIED_ICON = "chrome://sine/content/zia/icons/ui/check.svg";
-  const COPY_ICON = "chrome://sine/content/zia/icons/ui/paperclip.svg";
+  const COPIED_ICON = "chrome://sine/content/mini-zia/icons/ui/check.svg";
+  const COPY_ICON = "chrome://sine/content/mini-zia/icons/ui/paperclip.svg";
 
   function popIcon(icon, toTick, swap) {
     icon?.ziaPop?.cancel();
@@ -10224,7 +10224,7 @@
       button.title = action.label;
 
       const icon = document.createElementNS(XHTML_NS, "img");
-      icon.setAttribute("src", `chrome://sine/content/zia/icons/ui/${action.icon}.svg`);
+      icon.setAttribute("src", `chrome://sine/content/mini-zia/icons/ui/${action.icon}.svg`);
       icon.setAttribute("alt", "");
       button.appendChild(icon);
       button.addEventListener("click", (event) => {
@@ -10590,7 +10590,7 @@
   function tabButtonIcon(tab, selector, fallback) {
     const button = tab.querySelector(selector);
     const url = button ? getComputedStyle(button).listStyleImage?.match(/^url\("?(.*?)"?\)$/)?.[1] : null;
-    return url || `chrome://sine/content/zia/icons/ui/${fallback}.svg`;
+    return url || `chrome://sine/content/mini-zia/icons/ui/${fallback}.svg`;
   }
 
   function fillFolderCard(card, folder) {
@@ -10607,7 +10607,7 @@
       if (tab.hasAttribute("soundplaying") || tab.hasAttribute("muted")) {
         const muted = tab.hasAttribute("muted");
         const speaker = folderCardIcon(
-          `chrome://sine/content/zia/icons/ui/${muted ? "volume-off" : "volume"}.svg`,
+          `chrome://sine/content/mini-zia/icons/ui/${muted ? "volume-off" : "volume"}.svg`,
           "zia-folder-card-sound"
         );
         speaker.classList.add("zia-folder-card-act");
@@ -10685,7 +10685,7 @@
     const shown = button?.querySelector(".toolbarbutton-icon");
     const style = shown ? getComputedStyle(shown) : null;
     const url = style?.listStyleImage?.match(/^url\("?(.*?)"?\)$/)?.[1];
-    const icon = folderCardIcon(url || "chrome://sine/content/zia/icons/ui/plus.svg", "zia-folder-card-icon");
+    const icon = folderCardIcon(url || "chrome://sine/content/mini-zia/icons/ui/plus.svg", "zia-folder-card-icon");
     if (style) {
       const size = (value) => (parseFloat(value) > 0 ? value : "");
       icon.style.width = size(style.width) || "16px";
@@ -15927,7 +15927,7 @@
   const WELCOME_UPDATES_PREF = "zia.welcome.show";
   const WELCOME_AGAIN_PREF = "zia.welcome.again";
   const WHATS_NEW_AGAIN_PREF = "zia.welcome.whats-new-again";
-  const WELCOME_URL = "chrome://sine/content/zia/welcome/index.html";
+  const WELCOME_URL = "chrome://sine/content/mini-zia/welcome/index.html";
 
   function showWelcome(mode) {
     if (document.getElementById("zia-welcome")) {
@@ -16435,7 +16435,7 @@
   // frame is styled in chrome.css. On unless switched off in settings.
   const SIDEBAR_PANELS_PREF = "zia.sidebar-panels.style";
   // fresh each session, so an updated Zia's styles aren't served from cache
-  const SIDEBAR_SHEET = `chrome://sine/content/zia/zia-sidebar.css?${Date.now()}`;
+  const SIDEBAR_SHEET = `chrome://sine/content/mini-zia/zia-sidebar.css?${Date.now()}`;
 
   // The tabs' own measurements, read off a tab in the sidebar, for the
   // panels' rows to match: text size and weight, row height, the gap
@@ -17680,7 +17680,7 @@
     }
     for (const name of TIDY_DOWNLOADS_SCRIPTS) {
       try {
-        Services.scriptloader.loadSubScript(`chrome://sine/content/zia/tidy-downloads/${name}.js`, window);
+        Services.scriptloader.loadSubScript(`chrome://sine/content/mini-zia/tidy-downloads/${name}.js`, window);
       } catch (err) {
         console.error(`[Zia] Couldn't load Tidy Downloads (${name}):`, err);
         return;
@@ -17829,7 +17829,7 @@
     let rows = null;
     const loadRows = async () => {
       if (!rows) {
-        const prefs = await (await fetch("chrome://sine/content/zia/preferences.json")).json();
+        const prefs = await (await fetch("chrome://sine/content/mini-zia/preferences.json")).json();
         rows = new Map(prefs.filter((pref) => pref.conditions).map((pref) => [(pref.id ?? pref.property).replaceAll(".", "-"), pref]));
       }
       return rows;
@@ -18458,7 +18458,7 @@
   // Another mod's provider that never answers leaves the bar with no list
   // (#607): those get a second (ZiaUrlbarGuard.sys.mjs).
   function guardAddressBarProviders() {
-    ChromeUtils.importESModule("chrome://sine/content/zia/actors/ZiaUrlbarGuard.sys.mjs").guardAddressBarProviders();
+    ChromeUtils.importESModule("chrome://sine/content/mini-zia/actors/ZiaUrlbarGuard.sys.mjs").guardAddressBarProviders();
   }
 
   function setupAddressBarCommands() {
@@ -18717,7 +18717,7 @@
         return;
       }
       try {
-        win.windowUtils.loadSheetUsingURIString("chrome://sine/content/zia/zia-screenshots.css", win.windowUtils.AUTHOR_SHEET);
+        win.windowUtils.loadSheetUsingURIString("chrome://sine/content/mini-zia/zia-screenshots.css", win.windowUtils.AUTHOR_SHEET);
       } catch (err) {
         noteError("screenshots: preview", err);
       }
@@ -21438,7 +21438,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
   // value of the kind it takes.
   let settingsList = null;
   const loadSettingsList = async () =>
-    (settingsList ??= await (await fetch("chrome://sine/content/zia/preferences.json")).json());
+    (settingsList ??= await (await fetch("chrome://sine/content/mini-zia/preferences.json")).json());
 
   // every setting the panel shows or decides a row by (its conditions), by name
   function settingValues(list) {

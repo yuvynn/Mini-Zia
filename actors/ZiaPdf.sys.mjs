@@ -12,7 +12,7 @@
 
 // Same session-changing query as this module, so a Zia update is never
 // shown with last session's styles.
-const SHEET_URL = "chrome://sine/content/zia/zia-pdf.css" + new URL(import.meta.url).search;
+const SHEET_URL = "chrome://sine/content/mini-zia/zia-pdf.css" + new URL(import.meta.url).search;
 const UPDATE_MS = 300;
 
 export function diaPdf(win) {

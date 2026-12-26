@@ -132,7 +132,7 @@
                mask: turned to point right, at a scale that makes it a part pixel wide, as on
                Windows at 125%, the square's edge showed as a line over a closed folder's arrow.
                A file, not an inline SVG: Zen 1.24's Firefox left an inline one's stroke blank) */
-            background: url("chrome://sine/content/zia/icons/folder-chevron.svg") center / contain no-repeat;
+            background: url("chrome://sine/content/mini-zia/icons/folder-chevron.svg") center / contain no-repeat;
             -moz-context-properties: stroke;
             stroke: currentColor;
             transform-origin: center;
@@ -522,7 +522,7 @@
 
   :is(zen-folder, tab-group:not([split-view-group])) > .tab-group-label-container .tab-group-folder-icon:not(:has(.icon image:not([href=""]))) {
     background-color: var(--zia-folder-mark-color);
-    mask: url("chrome://sine/content/zia/icons/tab-default.svg") center / 16px no-repeat;
+    mask: url("chrome://sine/content/mini-zia/icons/tab-default.svg") center / 16px no-repeat;
     translate: 0 0;
 
     & svg :is(.back, .front, .dots) {
@@ -728,7 +728,7 @@ zen-folder > .tab-group-label-container > .zia-folder-close:hover {
 /* (Zia's folder look; off: Zen's own, zia.folders.zia-look) */
 @media -moz-pref("zia.folders.zia-look") {
   :root {
-    --zia-slot-dashes-image: url("chrome://sine/content/zia/icons/slot-dashes.svg");
+    --zia-slot-dashes-image: url("chrome://sine/content/mini-zia/icons/slot-dashes.svg");
   }
 
   :root[zen-sidebar-expanded="true"] zen-folder[zia-empty] {

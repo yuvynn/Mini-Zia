@@ -1,6 +1,6 @@
 #downloads-button,
 #downloads-indicator-anchor {
-  list-style-image: url("chrome://sine/content/zia/icons/downloads.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg") !important;
 }
 
 #downloads-button[hidden],
@@ -114,14 +114,14 @@
 }
 
 @keyframes zia-download-finish {
-  0% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
-  14% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
-  15% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
-  30% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
-  70% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
-  84% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
-  85% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
-  100% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
+  0% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
+  14% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
+  15% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
+  30% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
+  70% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
+  84% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
+  85% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
+  100% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -131,11 +131,11 @@
 }
 
 :is(#history-panelmenu, #zen-history-button) {
-  list-style-image: url("chrome://sine/content/zia/icons/history.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/history.svg") !important;
 }
 
 #alltabs-button {
-  list-style-image: url("chrome://sine/content/zia/icons/chevron-down.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/chevron-down.svg") !important;
 }
 
 /* The buttons along the sidebar's foot (the library, the tab list) at
@@ -270,7 +270,7 @@
     padding: 0 !important;
     border-radius: calc(4px * var(--zia-squircle-grow)) !important;
     corner-shape: var(--zia-squircle) !important;
-    background: url("chrome://sine/content/zia/icons/ui/x.svg") center / 10px no-repeat !important;
+    background: url("chrome://sine/content/mini-zia/icons/ui/x.svg") center / 10px no-repeat !important;
     -moz-context-properties: fill, fill-opacity !important;
     fill: currentColor !important;
     fill-opacity: 0.6 !important;

@@ -95,7 +95,7 @@
     border-radius: 10px !important;
     corner-shape: round !important;
     background-color: transparent !important;
-    list-style-image: url("chrome://sine/content/zia/icons/ui/x.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg") !important;
     -moz-context-properties: fill, fill-opacity !important;
     /* the light grey of the toolbar's icons: the downloads button's own
        colour and strength, copied from it by zia.uc.js */

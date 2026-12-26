@@ -753,7 +753,7 @@
 
   zen-library .zia-library-clear,
   zen-library .zia-library-clear:hover {
-    background-image: url("chrome://sine/content/zia/icons/ui/eraser.svg") !important;
+    background-image: url("chrome://sine/content/mini-zia/icons/ui/eraser.svg") !important;
     background-position: center !important;
     background-size: 16px !important;
     background-repeat: no-repeat !important;
@@ -782,19 +782,19 @@
 
   zen-library .zen-library-row-actions img.toolbarbutton-icon {
     &[src$="/trash.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/trash.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/trash.svg");
     }
 
     &[src$="/u-turn-to-left.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/arrow-back-up.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/arrow-back-up.svg");
     }
 
     &[src$="/close.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/x.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/x.svg");
     }
 
     &[src$="/reload.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/refresh.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/refresh.svg");
     }
   }
 

@@ -1,4 +1,4 @@
-  const ICONS = "chrome://sine/content/zia/icons/";
+  const ICONS = "chrome://sine/content/mini-zia/icons/";
   const paneColorTimers = new WeakMap();
 
   function splitContainers() {

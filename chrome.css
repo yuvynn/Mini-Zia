@@ -1064,13 +1064,13 @@
   }
 
   #zia-copy-link-button image {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/paperclip.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/paperclip.svg") !important;
     -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity;
     fill: currentColor;
   }
 
   #zia-copy-link-button[zia-copied] image {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/check.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/check.svg") !important;
   }
 
   /* (Dia's tile, measured: 22 square with a 3.5px corner, 26px from one icon
@@ -1137,7 +1137,7 @@
   }
 
   #zen-site-data-icon-button image {
-    list-style-image: url("chrome://sine/content/zia/icons/site-settings.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/site-settings.svg") !important;
   }
 }
 
@@ -1174,7 +1174,7 @@
 }
 
 #zen-toggle-compact-mode {
-  list-style-image: url("chrome://sine/content/zia/icons/sidebar.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/sidebar.svg") !important;
 }
 
 /* the same shade as back, forward and reload (Zen's toolbar buttons are a
@@ -1184,19 +1184,19 @@
 }
 
 #back-button {
-  list-style-image: url("chrome://sine/content/zia/icons/back.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/back.svg") !important;
 }
 
 #forward-button {
-  list-style-image: url("chrome://sine/content/zia/icons/forward.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/forward.svg") !important;
 }
 
 #reload-button {
-  list-style-image: url("chrome://sine/content/zia/icons/reload-arc.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/reload-arc.svg") !important;
 }
 
 #stop-button {
-  list-style-image: url("chrome://sine/content/zia/icons/stop.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/stop.svg") !important;
 }
 
 /* (the buttons themselves not in the sidebar's address bar, Zen's single toolbar, where
@@ -1758,7 +1758,7 @@
 }
 
 .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
-  list-style-image: var(--zia-sound-wave, url("chrome://sine/content/zia/icons/sound-wave.svg")) !important;
+  list-style-image: var(--zia-sound-wave, url("chrome://sine/content/mini-zia/icons/sound-wave.svg")) !important;
   -moz-context-properties: fill !important;
   fill: rgb(255, 255, 255) !important;
   background-color: rgba(22, 22, 22, 0.86) !important;
@@ -1771,14 +1771,14 @@
   transition: background-color 0.15s ease !important;
 
   &[muted] {
-    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/zia/icons/sound-muted.svg")) !important;
+    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/mini-zia/icons/sound-muted.svg")) !important;
     fill: rgba(255, 255, 255, 0.8) !important;
   }
 
   /* a site waiting to play (autoplay blocked): Zen's music note becomes
      a small play button in the same badge, and a click plays it */
   &[activemedia-blocked]:not([soundplaying], [muted]) {
-    list-style-image: url("chrome://sine/content/zia/icons/media-blocked.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/media-blocked.svg") !important;
 
     &::before,
     &::after {
@@ -1820,7 +1820,7 @@
   height: 18px;
   margin-inline: -3px 5px;
   border-radius: 5px;
-  background: var(--zia-sound-wave, url("chrome://sine/content/zia/icons/sound-wave.svg")) center / 16px no-repeat;
+  background: var(--zia-sound-wave, url("chrome://sine/content/mini-zia/icons/sound-wave.svg")) center / 16px no-repeat;
   cursor: pointer;
   transition: background-color 0.15s ease, scale 0.15s ease;
 
@@ -1834,7 +1834,7 @@
 }
 
 .tabbrowser-tab[muted] > .tab-stack > .tab-content > .zia-tab-sound {
-  background-image: var(--zia-sound-muted, url("chrome://sine/content/zia/icons/sound-muted.svg"));
+  background-image: var(--zia-sound-muted, url("chrome://sine/content/mini-zia/icons/sound-muted.svg"));
 }
 
 :root[zen-sidebar-expanded="true"] .tabbrowser-tab:not([zen-essential]):is([soundplaying], [muted]) {
@@ -1985,7 +1985,7 @@
 
 /* A tab with no icon of its own shows a plain translucent square (no logo) */
 .tabbrowser-tab:not([busy], [crashed]) .tab-icon-image:is(:not([src]), [src=""], :-moz-broken, [src="chrome://branding/content/icon32.png"], [src="chrome://global/skin/icons/defaultFavicon.svg"]) {
-  content: url("chrome://sine/content/zia/icons/tab-blank.svg") !important;
+  content: url("chrome://sine/content/mini-zia/icons/tab-blank.svg") !important;
 }
 
 /* Asleep (unloaded) tabs and essentials fade their icon and title to about
@@ -2824,7 +2824,7 @@ zen-split-fake-tab {
                mask: turned to point right, at a scale that makes it a part pixel wide, as on
                Windows at 125%, the square's edge showed as a line over a closed folder's arrow.
                A file, not an inline SVG: Zen 1.24's Firefox left an inline one's stroke blank) */
-            background: url("chrome://sine/content/zia/icons/folder-chevron.svg") center / contain no-repeat;
+            background: url("chrome://sine/content/mini-zia/icons/folder-chevron.svg") center / contain no-repeat;
             -moz-context-properties: stroke;
             stroke: currentColor;
             transform-origin: center;
@@ -3214,7 +3214,7 @@ zen-split-fake-tab {
 
   :is(zen-folder, tab-group:not([split-view-group])) > .tab-group-label-container .tab-group-folder-icon:not(:has(.icon image:not([href=""]))) {
     background-color: var(--zia-folder-mark-color);
-    mask: url("chrome://sine/content/zia/icons/tab-default.svg") center / 16px no-repeat;
+    mask: url("chrome://sine/content/mini-zia/icons/tab-default.svg") center / 16px no-repeat;
     translate: 0 0;
 
     & svg :is(.back, .front, .dots) {
@@ -3420,7 +3420,7 @@ zen-folder > .tab-group-label-container > .zia-folder-close:hover {
 /* (Zia's folder look; off: Zen's own, zia.folders.zia-look) */
 @media -moz-pref("zia.folders.zia-look") {
   :root {
-    --zia-slot-dashes-image: url("chrome://sine/content/zia/icons/slot-dashes.svg");
+    --zia-slot-dashes-image: url("chrome://sine/content/mini-zia/icons/slot-dashes.svg");
   }
 
   :root[zen-sidebar-expanded="true"] zen-folder[zia-empty] {
@@ -5238,15 +5238,15 @@ zen-workspace arrowscrollbox::part(scrollbox) {
   }
 
   .zen-media-card:not([muted]) .zen-media-mute-button {
-    list-style-image: var(--zia-sound-still, url("chrome://sine/content/zia/icons/sound-still.svg")) !important;
+    list-style-image: var(--zia-sound-still, url("chrome://sine/content/mini-zia/icons/sound-still.svg")) !important;
   }
 
   .zen-media-card.playing:not([muted]) .zen-media-mute-button {
-    list-style-image: var(--zia-sound-wave, url("chrome://sine/content/zia/icons/sound-wave.svg")) !important;
+    list-style-image: var(--zia-sound-wave, url("chrome://sine/content/mini-zia/icons/sound-wave.svg")) !important;
   }
 
   .zen-media-card[muted] .zen-media-mute-button {
-    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/zia/icons/sound-muted.svg")) !important;
+    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/mini-zia/icons/sound-muted.svg")) !important;
   }
 
   .zen-media-mute-button > .toolbarbutton-icon {
@@ -5360,27 +5360,27 @@ zen-workspace arrowscrollbox::part(scrollbox) {
 
   /* the buttons in Zia's icons (Tabler, as the rest of Zia) */
   .zen-media-playpause-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-play.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-play.svg") !important;
   }
 
   .zen-media-card.playing .zen-media-playpause-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-pause.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-pause.svg") !important;
   }
 
   .zen-media-previoustrack-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-prev.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-prev.svg") !important;
   }
 
   .zen-media-nexttrack-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-next.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-next.svg") !important;
   }
 
   .zen-media-pip-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-pip.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-pip.svg") !important;
   }
 
   .zen-media-close-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/x.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg") !important;
   }
 
   :is(.zen-media-playpause-button, .zen-media-previoustrack-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-media-close-button) > .toolbarbutton-icon {
@@ -6345,7 +6345,7 @@ findbar {
 
 #downloads-button,
 #downloads-indicator-anchor {
-  list-style-image: url("chrome://sine/content/zia/icons/downloads.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg") !important;
 }
 
 #downloads-button[hidden],
@@ -6459,14 +6459,14 @@ findbar {
 }
 
 @keyframes zia-download-finish {
-  0% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
-  14% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
-  15% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
-  30% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
-  70% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
-  84% { list-style-image: url("chrome://sine/content/zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
-  85% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
-  100% { list-style-image: url("chrome://sine/content/zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
+  0% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
+  14% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
+  15% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
+  30% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
+  70% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(1); opacity: 1; }
+  84% { list-style-image: url("chrome://sine/content/mini-zia/icons/download-done.svg"); transform: scale(0.55); opacity: 0; }
+  85% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(0.55); opacity: 0; }
+  100% { list-style-image: url("chrome://sine/content/mini-zia/icons/downloads.svg"); transform: scale(1); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6476,11 +6476,11 @@ findbar {
 }
 
 :is(#history-panelmenu, #zen-history-button) {
-  list-style-image: url("chrome://sine/content/zia/icons/history.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/history.svg") !important;
 }
 
 #alltabs-button {
-  list-style-image: url("chrome://sine/content/zia/icons/chevron-down.svg") !important;
+  list-style-image: url("chrome://sine/content/mini-zia/icons/chevron-down.svg") !important;
 }
 
 /* The buttons along the sidebar's foot (the library, the tab list) at
@@ -6615,7 +6615,7 @@ findbar {
     padding: 0 !important;
     border-radius: calc(4px * var(--zia-squircle-grow)) !important;
     corner-shape: var(--zia-squircle) !important;
-    background: url("chrome://sine/content/zia/icons/ui/x.svg") center / 10px no-repeat !important;
+    background: url("chrome://sine/content/mini-zia/icons/ui/x.svg") center / 10px no-repeat !important;
     -moz-context-properties: fill, fill-opacity !important;
     fill: currentColor !important;
     fill-opacity: 0.6 !important;
@@ -7697,7 +7697,7 @@ zen-folder .tab-reset-button {
   padding: 0 !important;
   border: none !important;
   border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/zia/icons/close.svg") center / 10px no-repeat !important;
+  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/mini-zia/icons/close.svg") center / 10px no-repeat !important;
   -moz-context-properties: fill, fill-opacity, stroke;
   fill: currentColor;
   stroke: currentColor;
@@ -7784,15 +7784,15 @@ zen-folder .tab-reset-button {
 }
 
 #back-button::before {
-  background-image: url("chrome://sine/content/zia/icons/back.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/back.svg");
 }
 
 #forward-button::before {
-  background-image: url("chrome://sine/content/zia/icons/forward.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/forward.svg");
 }
 
 #stop-button::before {
-  background-image: url("chrome://sine/content/zia/icons/stop.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/stop.svg");
 }
 
 /* Back and forward */
@@ -7823,13 +7823,13 @@ zen-folder .tab-reset-button {
 
 #back-button[zia-slide]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/back.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/back.svg");
   animation: zia-nav-out-back 150ms ease-in both;
 }
 
 #forward-button[zia-slide]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/forward.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/forward.svg");
   animation: zia-nav-out-forward 150ms ease-in both;
 }
 
@@ -7862,13 +7862,13 @@ zen-folder .tab-reset-button {
 }
 
 #reload-button::before {
-  background-image: url("chrome://sine/content/zia/icons/reload-arc.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/reload-arc.svg");
   transform-origin: 50% calc(50% + 1px);
   mask: conic-gradient(from 90deg at 50% calc(50% + 1px), #000 calc(301.6deg - var(--zia-reload-cut) * 1.35), transparent 0);
 }
 
 #reload-button::after {
-  background-image: url("chrome://sine/content/zia/icons/reload-head.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/reload-head.svg");
   transform-origin: 50% calc(50% + 1px);
   rotate: calc(var(--zia-reload-cut) * -1);
 }
@@ -7880,7 +7880,7 @@ zen-folder .tab-reset-button {
 
 #stop-reload-button[zia-morph="to-stop"]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/reload.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/reload.svg");
   transform-origin: 50% calc(50% + 1px);
   animation: zia-reload-out 120ms ease-in both;
 }
@@ -7893,7 +7893,7 @@ zen-folder .tab-reset-button {
 
 #stop-reload-button[zia-morph="to-reload"]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/stop.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/stop.svg");
   animation: zia-stop-out 110ms ease-in both;
 }
 
@@ -7954,7 +7954,7 @@ zen-folder .tab-reset-button {
   }
 
   & #reload-button {
-    list-style-image: url("chrome://sine/content/zia/icons/reload.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/reload.svg") !important;
   }
 }
 
@@ -8061,7 +8061,7 @@ zen-folder .tab-reset-button {
   }
 
   & > .zen-glance-sidebar-close {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/x.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg") !important;
     width: fit-content !important;
     min-width: 32px !important;
 
@@ -8072,11 +8072,11 @@ zen-folder .tab-reset-button {
   }
 
   & > .zen-glance-sidebar-open {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/arrows-diagonal.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/arrows-diagonal.svg") !important;
   }
 
   & > .zen-glance-sidebar-split {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/layout-columns.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/layout-columns.svg") !important;
   }
 }
 
@@ -8400,7 +8400,7 @@ zen-folder .tab-reset-button {
     border-radius: 10px !important;
     corner-shape: round !important;
     background-color: transparent !important;
-    list-style-image: url("chrome://sine/content/zia/icons/ui/x.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg") !important;
     -moz-context-properties: fill, fill-opacity !important;
     /* the light grey of the toolbar's icons: the downloads button's own
        colour and strength, copied from it by zia.uc.js */
@@ -9838,7 +9838,7 @@ zen-folder .tab-reset-button {
 
   zen-library .zia-library-clear,
   zen-library .zia-library-clear:hover {
-    background-image: url("chrome://sine/content/zia/icons/ui/eraser.svg") !important;
+    background-image: url("chrome://sine/content/mini-zia/icons/ui/eraser.svg") !important;
     background-position: center !important;
     background-size: 16px !important;
     background-repeat: no-repeat !important;
@@ -9867,19 +9867,19 @@ zen-folder .tab-reset-button {
 
   zen-library .zen-library-row-actions img.toolbarbutton-icon {
     &[src$="/trash.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/trash.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/trash.svg");
     }
 
     &[src$="/u-turn-to-left.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/arrow-back-up.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/arrow-back-up.svg");
     }
 
     &[src$="/close.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/x.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/x.svg");
     }
 
     &[src$="/reload.svg"] {
-      --zia-lib-icon: url("chrome://sine/content/zia/icons/ui/refresh.svg");
+      --zia-lib-icon: url("chrome://sine/content/mini-zia/icons/ui/refresh.svg");
     }
   }
 
@@ -10379,7 +10379,7 @@ zen-workspace-creation {
 .zia-rc-mark {
   width: 12px;
   height: 12px;
-  background-image: url("chrome://sine/content/zia/icons/ui/check.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/ui/check.svg");
   background-size: 12px;
 }
 
@@ -10421,11 +10421,11 @@ zen-workspace-creation {
 }
 
 .zia-rc-undo {
-  background-image: url("chrome://sine/content/zia/icons/ui/arrow-back-up.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/ui/arrow-back-up.svg");
 }
 
 .zia-rc-close {
-  background-image: url("chrome://sine/content/zia/icons/ui/x.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg");
 }
 
 /* the file, as one of the pop-up's rows, lit */
@@ -10497,7 +10497,7 @@ zen-workspace-creation {
   border: none;
   border-radius: 999px;
   padding: 3px 10px 3px 24px;
-  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/zia/icons/ui/arrow-back-up.svg") 8px center / 12px no-repeat;
+  background: rgba(255, 255, 255, 0.12) url("chrome://sine/content/mini-zia/icons/ui/arrow-back-up.svg") 8px center / 12px no-repeat;
   -moz-context-properties: fill, fill-opacity;
   fill: currentColor;
   color: inherit;

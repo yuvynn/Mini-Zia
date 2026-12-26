@@ -9,7 +9,7 @@
   window.__ziaPipLoaded = true;
 
   const HTML = "http://www.w3.org/1999/xhtml";
-  const SHEET_URL = "chrome://sine/content/zia/zia-pip.css";
+  const SHEET_URL = "chrome://sine/content/mini-zia/zia-pip.css";
   const root = document.documentElement;
   const controls = document.getElementById("controls");
   if (!controls) {

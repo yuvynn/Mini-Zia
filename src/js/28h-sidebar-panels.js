@@ -4,7 +4,7 @@
   // frame is styled in chrome.css. On unless switched off in settings.
   const SIDEBAR_PANELS_PREF = "zia.sidebar-panels.style";
   // fresh each session, so an updated Zia's styles aren't served from cache
-  const SIDEBAR_SHEET = `chrome://sine/content/zia/zia-sidebar.css?${Date.now()}`;
+  const SIDEBAR_SHEET = `chrome://sine/content/mini-zia/zia-sidebar.css?${Date.now()}`;
 
   // The tabs' own measurements, read off a tab in the sidebar, for the
   // panels' rows to match: text size and weight, row height, the gap

@@ -761,8 +761,8 @@
   function registerActor(name, events, label, { version = "", allFrames = false } = {}) {
     try {
       ChromeUtils.registerWindowActor(name, {
-        parent: { esModuleURI: `chrome://sine/content/zia/actors/${name}Parent.sys.mjs${version}` },
-        child: { esModuleURI: `chrome://sine/content/zia/actors/${name}Child.sys.mjs${version}`, events },
+        parent: { esModuleURI: `chrome://sine/content/mini-zia/actors/${name}Parent.sys.mjs${version}` },
+        child: { esModuleURI: `chrome://sine/content/mini-zia/actors/${name}Child.sys.mjs${version}`, events },
         allFrames,
         messageManagerGroups: ["browsers"],
         // Firefox only starts a helper inside a website's process when told it's

@@ -71,15 +71,15 @@
 }
 
 #back-button::before {
-  background-image: url("chrome://sine/content/zia/icons/back.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/back.svg");
 }
 
 #forward-button::before {
-  background-image: url("chrome://sine/content/zia/icons/forward.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/forward.svg");
 }
 
 #stop-button::before {
-  background-image: url("chrome://sine/content/zia/icons/stop.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/stop.svg");
 }
 
 /* Back and forward */
@@ -110,13 +110,13 @@
 
 #back-button[zia-slide]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/back.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/back.svg");
   animation: zia-nav-out-back 150ms ease-in both;
 }
 
 #forward-button[zia-slide]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/forward.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/forward.svg");
   animation: zia-nav-out-forward 150ms ease-in both;
 }
 
@@ -149,13 +149,13 @@
 }
 
 #reload-button::before {
-  background-image: url("chrome://sine/content/zia/icons/reload-arc.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/reload-arc.svg");
   transform-origin: 50% calc(50% + 1px);
   mask: conic-gradient(from 90deg at 50% calc(50% + 1px), #000 calc(301.6deg - var(--zia-reload-cut) * 1.35), transparent 0);
 }
 
 #reload-button::after {
-  background-image: url("chrome://sine/content/zia/icons/reload-head.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/reload-head.svg");
   transform-origin: 50% calc(50% + 1px);
   rotate: calc(var(--zia-reload-cut) * -1);
 }
@@ -167,7 +167,7 @@
 
 #stop-reload-button[zia-morph="to-stop"]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/reload.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/reload.svg");
   transform-origin: 50% calc(50% + 1px);
   animation: zia-reload-out 120ms ease-in both;
 }
@@ -180,7 +180,7 @@
 
 #stop-reload-button[zia-morph="to-reload"]::after {
   display: block;
-  background-image: url("chrome://sine/content/zia/icons/stop.svg");
+  background-image: url("chrome://sine/content/mini-zia/icons/stop.svg");
   animation: zia-stop-out 110ms ease-in both;
 }
 
@@ -241,7 +241,7 @@
   }
 
   & #reload-button {
-    list-style-image: url("chrome://sine/content/zia/icons/reload.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/reload.svg") !important;
   }
 }
 

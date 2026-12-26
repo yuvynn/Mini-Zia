@@ -357,15 +357,15 @@
   }
 
   .zen-media-card:not([muted]) .zen-media-mute-button {
-    list-style-image: var(--zia-sound-still, url("chrome://sine/content/zia/icons/sound-still.svg")) !important;
+    list-style-image: var(--zia-sound-still, url("chrome://sine/content/mini-zia/icons/sound-still.svg")) !important;
   }
 
   .zen-media-card.playing:not([muted]) .zen-media-mute-button {
-    list-style-image: var(--zia-sound-wave, url("chrome://sine/content/zia/icons/sound-wave.svg")) !important;
+    list-style-image: var(--zia-sound-wave, url("chrome://sine/content/mini-zia/icons/sound-wave.svg")) !important;
   }
 
   .zen-media-card[muted] .zen-media-mute-button {
-    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/zia/icons/sound-muted.svg")) !important;
+    list-style-image: var(--zia-sound-muted, url("chrome://sine/content/mini-zia/icons/sound-muted.svg")) !important;
   }
 
   .zen-media-mute-button > .toolbarbutton-icon {
@@ -479,27 +479,27 @@
 
   /* the buttons in Zia's icons (Tabler, as the rest of Zia) */
   .zen-media-playpause-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-play.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-play.svg") !important;
   }
 
   .zen-media-card.playing .zen-media-playpause-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-pause.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-pause.svg") !important;
   }
 
   .zen-media-previoustrack-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-prev.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-prev.svg") !important;
   }
 
   .zen-media-nexttrack-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-next.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-next.svg") !important;
   }
 
   .zen-media-pip-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/media-pip.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/media-pip.svg") !important;
   }
 
   .zen-media-close-button {
-    list-style-image: url("chrome://sine/content/zia/icons/ui/x.svg") !important;
+    list-style-image: url("chrome://sine/content/mini-zia/icons/ui/x.svg") !important;
   }
 
   :is(.zen-media-playpause-button, .zen-media-previoustrack-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-media-close-button) > .toolbarbutton-icon {

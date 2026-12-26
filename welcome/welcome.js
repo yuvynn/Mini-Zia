@@ -259,7 +259,7 @@
   let mode = hash.startsWith("update") ? "update" : "install";
   // the version the update tour is for, shown as 2.76
   let version = (hash.split("-")[1] || "").split(".").slice(0, 2).join(".") || "";
-  const GITHUB = "https://github.com/z1n-k/zia";
+  const GITHUB = "https://github.com/yuvynn/Mini-Zia";
   // Inside Zia the page tells Zia what to do with an event (Zia's own
   // functions can't be handed to it); on its own it opens the link itself
   const inZia = location.protocol === "chrome:";

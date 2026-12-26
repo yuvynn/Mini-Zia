@@ -8,7 +8,7 @@
 
 <!-- IMAGE logo.svg: the Zia mark, about 96px tall, readable on dark and light -->
 
-# Zia
+# Mini Zia
 
 **Zen, made better.**
 
@@ -27,7 +27,7 @@ A [Sine](https://github.com/CosmoCreeper/Sine) mod that reshapes Zen Browser fro
 
 1. Install [Sine](https://github.com/CosmoCreeper/Sine).
 2. In Zen, open **Settings → Sine Mods**, and in Sine's settings turn on **installing JS from unofficial sources**.
-3. Paste `z1n-k/zia` into the box under the marketplace, then restart Zen.
+3. Paste `yuvynn/Mini-Zia` into the box under the marketplace, then restart Zen.
 
 Zia works with all three of Zen's layouts: **Sidebar and Top Toolbar**, **Only Sidebar** and **Collapsed Sidebar**. If Zia doesn't load, open `about:support` and click **Clear startup cache**.
 

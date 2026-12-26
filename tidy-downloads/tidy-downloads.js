@@ -215,7 +215,7 @@ Instructions:
         headers.Authorization = `Bearer ${ai.key}`;
       }
       if (ai.id === "openrouter") {
-        headers["HTTP-Referer"] = "https://github.com/z1n-k/zia";
+        headers["HTTP-Referer"] = "https://github.com/yuvynn/Mini-Zia";
         headers["X-Title"] = "Zia";
       }
       body = {

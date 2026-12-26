@@ -262,7 +262,7 @@
   // Another mod's provider that never answers leaves the bar with no list
   // (#607): those get a second (ZiaUrlbarGuard.sys.mjs).
   function guardAddressBarProviders() {
-    ChromeUtils.importESModule("chrome://sine/content/zia/actors/ZiaUrlbarGuard.sys.mjs").guardAddressBarProviders();
+    ChromeUtils.importESModule("chrome://sine/content/mini-zia/actors/ZiaUrlbarGuard.sys.mjs").guardAddressBarProviders();
   }
 
   function setupAddressBarCommands() {
