@@ -44,6 +44,8 @@
     set("zia.ultra", true);
     // Squircle corners, on unless switched off (off: regular rounded corners)
     set("zia.squircle", true);
+    // Dia-style new tab page with Google search, on unless switched off
+    set("zia.newtab.dia-style", true);
     // Downloads a model the first time, so it's something to opt into
     set("zia.features.folder-icon-suggest", false);
 

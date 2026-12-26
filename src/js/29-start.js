@@ -331,6 +331,7 @@
     safely("watchUrlbarPosition", watchUrlbarPosition);
     safely("watchPipWindows", watchPipWindows);
     safely("watchNewTabPage", watchNewTabPage);
+    safely("watchDiaNewTab", watchDiaNewTab);
     safely("createWorkspaceSlot", createWorkspaceSlot);
     safely("watchTabAnimations", watchTabAnimations);
     safely("closeSplitTabsInPlace", closeSplitTabsInPlace);

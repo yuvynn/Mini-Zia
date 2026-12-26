@@ -68,6 +68,27 @@
     updateDarkSiteInk(rgb, mid ? INK_MAX : brightness);
   }
 
+  // Dia-style new tab page (28z-dia-newtab.js): the toolbar shares the page's
+  // translucent space tint, so its ink simply follows the space's light/dark.
+  function applyDiaNewTabToolbarInk() {
+    colorRequestId++;
+    const light = root.hasAttribute("zia-light");
+    const key = `dia-newtab:${light ? "light" : "dark"}`;
+    if (key === appliedColorKey) {
+      return;
+    }
+    appliedColorKey = key;
+    root.style.removeProperty("--zia-site-bg");
+    updateInkTint(null);
+    updateLightInk(null);
+    setFlag("zia-site-light", light);
+    setFlag("zia-site-dark", !light);
+    setFlag("zia-site-mid", false);
+    if (!light) {
+      updateDarkSiteInk([20, 20, 22], 20, true);
+    }
+  }
+
   // the toolbar's ink takes the site's hue, as in Dia (a soft brown on cream,
   // measured); grey pages stay neutral
   function updateInkTint(rgb) {
@@ -391,6 +412,10 @@
       showColor(ERROR_PAGE_COLOR);
       return;
     }
+    if (typeof isDiaNewTabBrowser === "function" && isDiaNewTabBrowser(browser)) {
+      applyDiaNewTabToolbarInk();
+      return;
+    }
     // a site with a toolbar colour of its own (01b) keeps it, unread
     const manual = manualSiteColor(browser);
     if (manual) {
@@ -471,6 +496,7 @@
   async function checkColor() {
     const browser = gBrowser.selectedBrowser;
     if (checking || document.hidden || !siteColorOn() || !browser || isErrorPage(browser) || isLoading(browser) ||
+        (typeof isDiaNewTabBrowser === "function" && isDiaNewTabBrowser(browser)) ||
         scrollTimer || scrollSampling || !colorCache.has(browser) || colorPick || manualSiteColor(browser) ||
         (showsThrough(browser) && chromeOverPage())) {
       return;
@@ -624,6 +650,8 @@
     const manual = siteColorOn() && !isErrorPage(browser) ? manualSiteColor(browser) : null;
     if (isErrorPage(browser)) {
       showColor(ERROR_PAGE_COLOR);
+    } else if (typeof isDiaNewTabBrowser === "function" && isDiaNewTabBrowser(browser)) {
+      applyDiaNewTabToolbarInk();
     } else if (manual) {
       showColor(manual);
       colorCache.set(browser, manual);

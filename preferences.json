@@ -631,8 +631,9 @@
   },
   {
     "type": "checkbox",
-    "label": "New tabs open your search engine's page, unless an extension has its own new tab page (off: Zen's new tab page)",
-    "property": "zia.newtab.search-engine",
+    "label": "Dia-style new tab page with Google search (off: search engine's page or Zen's)",
+    "property": "zia.newtab.dia-style",
+    "since": "2.122.28",
     "defaultValue": true,
     "conditions": [
       {
@@ -642,6 +643,27 @@
         }
       }
     ]
+  },
+  {
+    "type": "checkbox",
+    "label": "New tabs open your search engine's page, unless an extension has its own new tab page (off: Zen's new tab page)",
+    "property": "zia.newtab.search-engine",
+    "defaultValue": true,
+    "conditions": [
+      {
+        "if": {
+          "property": "zia.newtab.real-tab",
+          "value": true
+        }
+      },
+      {
+        "if": {
+          "property": "zia.newtab.dia-style",
+          "value": false
+        }
+      }
+    ],
+    "operator": "AND"
   },
   {
     "type": "checkbox",
