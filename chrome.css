@@ -9955,12 +9955,9 @@ zen-library {
    the space and macOS differed.) */
 #zen-unified-site-data-panel {
   --panel-border-color: transparent !important;
-  --zia-site-pad: var(--zia-space-2-5);
   --zia-site-panel-radius: calc(18px * var(--zia-squircle-grow));
-  --panel-padding: var(--zia-site-pad) !important;
   --panel-border-radius: var(--zia-site-panel-radius) !important;
   --arrowpanel-border-color: transparent !important;
-  --arrowpanel-padding: var(--zia-site-pad) !important;
   --arrowpanel-border-radius: var(--zia-site-panel-radius) !important;
   --zia-site-tile: color-mix(in srgb, currentColor 7%, transparent);
   --zia-site-tile-hover: color-mix(in srgb, currentColor 12%, transparent);
@@ -9982,23 +9979,11 @@ zen-library {
 
 /* (Zen gives this panel no padding: its corners are the panel's) */
 #zen-unified-site-data-panel > panelmultiview {
-  padding: var(--zia-site-pad) !important;
   border-radius: var(--panel-border-radius) !important;
   corner-shape: var(--zia-squircle) !important;
 }
 
-#zen-unified-site-data-panel .panel-subview-body {
-  padding: 0 !important;
-  gap: var(--zia-space-3) !important;
-}
-
 /* the four buttons along the top: share, screenshot, boost, bookmark */
-#zen-site-data-header {
-  gap: var(--zia-space-1-5) !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
 #zen-site-data-header toolbarbutton {
   color: color-mix(in srgb, currentColor 85%, transparent) !important;
 
@@ -10031,10 +10016,6 @@ zen-library {
 }
 
 /* the extensions, and the + to add one */
-#zen-site-data-addons :is(#overflowed-extensions-list, #unified-extensions-area, .unified-extensions-list, #zen-site-data-new-addon-button-container) {
-  gap: var(--zia-space-1-5) !important;
-}
-
 #zen-site-data-addons :is(#overflowed-extensions-list, #unified-extensions-area, .unified-extensions-list, #zen-site-data-new-addon-button-container) > * {
   background: var(--zia-site-tile) !important;
   border-radius: var(--zia-site-tile-radius) !important;
@@ -10061,8 +10042,6 @@ zen-library {
 .zen-site-data-section-header {
   font-size: var(--zia-text-xs) !important;
   font-weight: 500 !important;
-  padding-inline: 2px !important;
-  margin-bottom: var(--zia-space-1-5) !important;
 
   & > label:first-child {
     opacity: 0.55;
@@ -10076,7 +10055,7 @@ zen-library {
 /* the settings and boosts: rows that light up as tabs do */
 #zen-site-data-settings-list,
 #zen-site-data-boost-list {
-  gap: var(--zia-space-1) !important;
+  gap: 2px;
 
   & toolbarseparator {
     display: none !important;
@@ -10084,8 +10063,8 @@ zen-library {
 }
 
 :is(.permission-popup-permission-item, .permission-popup-boost-item) {
-  margin-inline: 0 !important;
-  padding: var(--zia-space-1) var(--zia-space-1-5) !important;
+  margin-inline: -5px !important;
+  padding: 4px 5px !important;
   border-radius: var(--zia-site-tile-radius) !important;
   corner-shape: var(--zia-squircle) !important;
   transition: background-color var(--zia-dur-fast) ease;
@@ -10120,9 +10099,7 @@ zen-library {
 /* the foot: how secure the site is, reader view, and more; no line above */
 #zen-site-data-footer {
   border-top: none !important;
-  padding: var(--zia-space-1) 0 0 !important;
-  margin: 0 !important;
-  gap: var(--zia-space-1-5) !important;
+  padding-top: 2px !important;
 
   & .zen-interactive-button {
     background: var(--zia-site-tile) !important;
