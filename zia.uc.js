@@ -18352,7 +18352,7 @@
 
   const ZIA_ACTIONS = [
     // Settings, straight to the page
-    ziaAction("Sia Tweaks", "settings", openSineMods),
+    ziaAction("Zia Tweaks", "settings", openSineMods),
     // (Zen 1.24 moved its shortcuts out of Settings, to Firefox's own page)
     ziaAction("Keyboard Shortcuts", "settings", openPage("about:keyboard")),
     ziaAction("Look and Feel Settings", "palette", openPane("paneZenLooks")),
@@ -21888,12 +21888,12 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     const scrim = make("div", "zia-set-scrim", overlay);
     const card = make("div", "zia-set-card", scrim);
     card.setAttribute("role", "dialog");
-    card.setAttribute("aria-label", "Sia Tweaks");
+    card.setAttribute("aria-label", "Zia Tweaks");
 
     // Left rail: brand mark + category tabs
     const rail = make("div", "zia-set-rail", card);
     const brand = make("div", "zia-set-brand", rail);
-    make("span", "zia-set-brand-name", brand, "Sia Tweaks");
+    make("span", "zia-set-brand-name", brand, "Zia Tweaks");
     make("span", "zia-set-version", brand, "3.0");
     const nav = make("div", "zia-set-nav", rail);
     nav.setAttribute("role", "navigation");
@@ -22403,7 +22403,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     });
   }
 
-  // "Sia Tweaks" in the ⋯ menu, under Firefox's own Settings (the menu is built the
+  // "Zia Tweaks" in the ⋯ menu, under Firefox's own Settings (the menu is built the
   // first time it opens)
   function addSettingsMenuItem() {
     const popup = document.getElementById("appMenu-popup");
@@ -22415,7 +22415,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
       const item = document.createXULElement("toolbarbutton");
       item.id = "zia-settings-menu-button";
       item.className = "subviewbutton";
-      item.setAttribute("label", "Sia Tweaks");
+      item.setAttribute("label", "Zia Tweaks");
       item.addEventListener("command", () => {
         PanelUI.hide();
         showZiaSettings().catch((err) => noteError("settings page: open", err));
