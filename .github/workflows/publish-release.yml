@@ -1,11 +1,12 @@
 name: Publish release
 
-# When a release is merged (theme.json's version has no release yet), it's
-# published straight away: tagged at the merge, with its changelog section as
-# the notes. Merging is the only step; nothing can be published before it.
+# Publishes a release only when triggered manually or when a version tag (v*)
+# is pushed, so pushing commits to main never creates a release automatically.
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    tags:
+      - "v*"
 
 permissions:
   contents: write
@@ -20,6 +21,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(jq -r .version theme.json)
+          if [ "${GITHUB_REF_TYPE:-}" = "tag" ] && [ "${GITHUB_REF_NAME:-}" != "v$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match theme.json version v$version" >&2
+            exit 1
+          fi
           if gh release view "v$version" >/dev/null 2>&1; then
             echo "v$version is already released"
             exit 0

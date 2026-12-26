@@ -196,9 +196,7 @@
     let isHomePage = false;
     try {
       const uri = browser.currentURI;
-      if (!isMultiviewURI(uri)) {
-        host = /^https?$/.test(uri.scheme) ? uri.displayHost.replace(/^www\./, "") : uri.spec !== "about:blank" ? uri.spec : "";
-      }
+      host = /^https?$/.test(uri.scheme) ? uri.displayHost.replace(/^www\./, "") : uri.spec !== "about:blank" ? uri.spec : "";
       isHomePage = (uri.filePath === "/" || uri.filePath === "") && !uri.query && !uri.ref;
     } catch (err) {
       // (no address yet, or one without a host or path)

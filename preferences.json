@@ -62,6 +62,13 @@
   },
   {
     "type": "checkbox",
+    "label": "Squircle corners on essentials, cards, pop-ups and buttons (off: regular rounded corners)",
+    "property": "zia.squircle",
+    "since": "2.122.28",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
     "label": "Page fills its space edge to edge, with no gap or rounded corners",
     "property": "zia.page.edge-to-edge",
     "defaultValue": false
@@ -402,13 +409,7 @@
   },
   {
     "type": "checkbox",
-    "label": "Icon picker for folders and spaces (5,166 icons)",
-    "property": "zia.features.icon-picker",
-    "defaultValue": true
-  },
-  {
-    "type": "checkbox",
-    "label": "Name new folders and pick their icons with a local model (a ~25MB download, once)",
+    "label": "Name new folders with a local model (a ~25MB download, once)",
     "property": "zia.features.folder-icon-suggest",
     "defaultValue": false
   },
@@ -842,36 +843,6 @@
     "label": "A playing video goes picture-in-picture as you leave its tab (Firefox's own)",
     "property": "zia.pip.auto-on-tab-switch",
     "defaultValue": false
-  },
-  {
-    "type": "checkbox",
-    "label": "\"Add to Multiview\" on videos and tabs: a tab that grids up videos and streams",
-    "property": "zia.multiview",
-    "defaultValue": true
-  },
-  {
-    "type": "dropdown",
-    "label": "Multiview tab icon colour",
-    "property": "zia.multiview.icon-color",
-    "defaultValue": "zia",
-    "options": [
-      {
-        "label": "Zia blue",
-        "value": "zia"
-      },
-      {
-        "label": "The space's colour",
-        "value": "space"
-      }
-    ],
-    "conditions": [
-      {
-        "if": {
-          "property": "zia.multiview",
-          "value": true
-        }
-      }
-    ]
   },
   {
     "type": "separator",
@@ -1371,18 +1342,6 @@
         }
       }
     ]
-  },
-  {
-    "type": "separator",
-    "label": "Install count",
-    "id": "zia-section-install-count"
-  },
-  {
-    "type": "checkbox",
-    "label": "Count this install (once a day, with nothing about you or your browsing)",
-    "property": "zia.install-count",
-    "since": "2.113.0",
-    "defaultValue": true
   },
   {
     "type": "separator",

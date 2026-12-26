@@ -1336,13 +1336,6 @@
     const title = (browser?.contentTitle || "").trim();
     const valid = urlbar.getAttribute("pageproxystate") === "valid";
 
-    // Multiview reads as a browser feature ("Multiview · 3"), not a website.
-    if (valid && isMultiviewURI(uri)) {
-      showTitle(titleEl, title || "Multiview", "");
-      showTitle(plainEl, title || "Multiview", "");
-      urlbar.setAttribute("zia-has-title", "true");
-      return;
-    }
     if (!host || !valid || isErrorPage(browser) || Services.prefs.getBoolPref(FULL_URL_PREF, false)) {
       urlbar.removeAttribute("zia-has-title");
       return;
@@ -4488,6 +4481,14 @@
   }
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const RING_PATH_SQUIRCLE =
+    "M23.00 1.00 L30.50 1.00 L35.98 1.09 L38.33 1.38 L40.08 1.85 L41.47 2.53 L42.59 3.41 L43.47 4.53 L44.15 5.92 L44.62 7.67 L44.91 10.02 L45.00 15.50 L45.00 30.50 L44.91 35.98 L44.62 38.33 L44.15 40.08 L43.47 41.47 L42.59 42.59 L41.47 43.47 L40.08 44.15 L38.33 44.62 L35.98 44.91 L30.50 45.00 L15.50 45.00 L10.02 44.91 L7.67 44.62 L5.92 44.15 L4.53 43.47 L3.41 42.59 L2.53 41.47 L1.85 40.08 L1.38 38.33 L1.09 35.98 L1.00 30.50 L1.00 15.50 L1.09 10.02 L1.38 7.67 L1.85 5.92 L2.53 4.53 L3.41 3.41 L4.53 2.53 L5.92 1.85 L7.67 1.38 L10.02 1.09 L15.50 1.00 L23.00 1.00 Z";
+  const RING_PATH_ROUND =
+    "M23 1 L35 1 A10 10 0 0 1 45 11 L45 35 A10 10 0 0 1 35 45 L11 45 A10 10 0 0 1 1 35 L1 11 A10 10 0 0 1 11 1 Z";
+  const ringPath = () =>
+    Services.prefs.getBoolPref("zia.squircle", true) && (typeof CSS === "undefined" || CSS.supports("corner-shape", "round"))
+      ? RING_PATH_SQUIRCLE
+      : RING_PATH_ROUND;
   let ringCount = 0;
 
   function ensureRing(button) {
@@ -4511,10 +4512,9 @@
     const gradient = make("linearGradient", { id, x1: "0", y1: "0", x2: "1", y2: "1" }, make("defs", {}, svg));
     make("stop", { offset: "0", style: "stop-color: var(--zia-media-glow-a)" }, gradient);
     make("stop", { offset: "1", style: "stop-color: var(--zia-media-glow-b)" }, gradient);
-    // starts top middle and runs clockwise, as progress reads; round where this
-    // Firefox can't draw a squircle (as the artwork is then)
-    const squircle = typeof CSS === "undefined" || CSS.supports("corner-shape", "round");
-    const shape = { d: squircle ? "M23.00 1.00 L30.50 1.00 L35.98 1.09 L38.33 1.38 L40.08 1.85 L41.47 2.53 L42.59 3.41 L43.47 4.53 L44.15 5.92 L44.62 7.67 L44.91 10.02 L45.00 15.50 L45.00 30.50 L44.91 35.98 L44.62 38.33 L44.15 40.08 L43.47 41.47 L42.59 42.59 L41.47 43.47 L40.08 44.15 L38.33 44.62 L35.98 44.91 L30.50 45.00 L15.50 45.00 L10.02 44.91 L7.67 44.62 L5.92 44.15 L4.53 43.47 L3.41 42.59 L2.53 41.47 L1.85 40.08 L1.38 38.33 L1.09 35.98 L1.00 30.50 L1.00 15.50 L1.09 10.02 L1.38 7.67 L1.85 5.92 L2.53 4.53 L3.41 3.41 L4.53 2.53 L5.92 1.85 L7.67 1.38 L10.02 1.09 L15.50 1.00 L23.00 1.00 Z" : "M23 1 L35 1 A10 10 0 0 1 45 11 L45 35 A10 10 0 0 1 35 45 L11 45 A10 10 0 0 1 1 35 L1 11 A10 10 0 0 1 11 1 Z", fill: "none", "stroke-width": "2", pathLength: "100" };
+    // starts top middle and runs clockwise, as progress reads; round when
+    // squircles are off or this Firefox can't draw them (as the artwork is then)
+    const shape = { d: ringPath(), fill: "none", "stroke-width": "2", pathLength: "100" };
     make("path", { ...shape, class: "zia-ring-track" }, svg);
     make("path", {
       ...shape,
@@ -5054,6 +5054,12 @@
     });
     refresh();
     watchPrefs(HIDE_EMOJI_PREF, redropCardEmoji);
+    watchPrefs("zia.squircle", () => {
+      const d = ringPath();
+      for (const path of toolbar.querySelectorAll(".zia-ring-track, .zia-ring-fill")) {
+        path.setAttribute("d", d);
+      }
+    });
   }
 
   // Zen drops a card if asking its media's position fails, and Kick's live player
@@ -5896,9 +5902,7 @@
     let isHomePage = false;
     try {
       const uri = browser.currentURI;
-      if (!isMultiviewURI(uri)) {
-        host = /^https?$/.test(uri.scheme) ? uri.displayHost.replace(/^www\./, "") : uri.spec !== "about:blank" ? uri.spec : "";
-      }
+      host = /^https?$/.test(uri.scheme) ? uri.displayHost.replace(/^www\./, "") : uri.spec !== "about:blank" ? uri.spec : "";
       isHomePage = (uri.filePath === "/" || uri.filePath === "") && !uri.query && !uri.ref;
     } catch (err) {
       // (no address yet, or one without a host or path)
@@ -6799,9 +6803,6 @@
         console.error(`[Zia] Could not set default for ${name}:`, err);
       }
     };
-    // The icon names cached for the Phosphor icons (before 2.42.0) aren't
-    // used any more; the Tabler ones have their own file.
-    IOUtils.remove(PathUtils.join(PathUtils.profileDir, "zia-icon-vectors.json"), { ignoreAbsent: true }).catch(() => {});
     set("zen.widget.mac.mono-window-controls", false);
     set("zen.urlbar.replace-newtab", !Services.prefs.getBoolPref("zia.newtab.real-tab", true));
     // (Zia's "Real new tabs" decides, over a value of Zen's own saved for it, #618)
@@ -6832,12 +6833,13 @@
     } catch (err) {
       noteError("zen defaults: set", err);
     }
-    set("zia.install-count", true);
     for (const feature of FEATURES) {
       set(`zia.features.${feature}`, true);
     }
     // Ultra's effects, on unless switched off (the stylesheet reads it too)
     set("zia.ultra", true);
+    // Squircle corners, on unless switched off (off: regular rounded corners)
+    set("zia.squircle", true);
     // Downloads a model the first time, so it's something to opt into
     set("zia.features.folder-icon-suggest", false);
 
@@ -6914,7 +6916,6 @@
     set("zia.essentials.split", true);
     set("zia.pip.dia-style", true);
     set("zia.pip.tuck", true);
-    set("zia.multiview", true);
     // Dia's picture-in-picture has skip buttons and a progress line, which
     // Firefox only shows with its improved controls.
     set("media.videocontrols.picture-in-picture.improved-video-controls.enabled", true);
@@ -7000,348 +7001,6 @@
     }
   }
 
-  // ---------- Multiview: a tab that grids up videos and live streams
-  // "Add to Multiview" (on a video, the page or a tab) turns the site's video
-  // into an embeddable player and adds it to the Multiview tab, a small page
-  // on the repo's GitHub Pages (YouTube and Twitch only play embeds on a real
-  // web address). The videos live in the page's address, so it survives
-  // restarts.
-  const MULTIVIEW_URL = "https://z1n-k.github.io/zia/multiview/";
-  const MULTIVIEW_PREF = "zia.multiview";
-  const MULTIVIEW_COLOR_PREF = "zia.multiview.icon-color";
-  const MULTIVIEW_MAX = 4;
-  const ZIA_BLUE = "5ab9f5";
-  const TWITCH_RESERVED = new Set([
-    "directory", "videos", "settings", "search", "p", "downloads", "jobs", "turbo",
-    "subscriptions", "inventory", "wallet", "drops", "friends", "messages", "login", "signup",
-  ]);
-  const KICK_RESERVED = new Set(["categories", "browse", "following", "search", "dashboard", "settings", "category"]);
-
-  // A video (the page it's on, its own file, where it's up to) as a Multiview
-  // entry: [kind, id, seconds or 0].
-  function multiviewEntry(pageSpec, mediaSpec, seconds) {
-    let url;
-    try {
-      url = new URL(pageSpec);
-    } catch (err) {
-      return null;
-    }
-    const host = url.hostname.replace(/^(www|m|music)\./, "");
-    const parts = url.pathname.split("/").filter(Boolean);
-    const at = Math.max(0, Math.floor(seconds || 0));
-    if (host === "youtube.com" || host === "youtube-nocookie.com") {
-      const id =
-        url.searchParams.get("v") ||
-        (["shorts", "live", "embed"].includes(parts[0]) ? parts[1] : null);
-      return id && /^[\w-]{6,}$/.test(id) ? ["yt", id, at] : null;
-    }
-    if (host === "youtu.be") {
-      return parts[0] ? ["yt", parts[0], at] : null;
-    }
-    if (host === "clips.twitch.tv" && parts[0]) {
-      return ["twc", parts[0] === "embed" ? url.searchParams.get("clip") : parts[0], 0];
-    }
-    if (host === "player.twitch.tv") {
-      const channel = url.searchParams.get("channel");
-      const video = url.searchParams.get("video");
-      return channel ? ["tw", channel, 0] : video ? ["twv", video.replace(/^v/, ""), at] : null;
-    }
-    if (host === "twitch.tv") {
-      if (parts[0] === "videos" && /^\d+$/.test(parts[1] || "")) {
-        return ["twv", parts[1], at];
-      }
-      if (parts[1] === "clip" && parts[2]) {
-        return ["twc", parts[2], 0];
-      }
-      if (parts[0] && !TWITCH_RESERVED.has(parts[0].toLowerCase())) {
-        return ["tw", parts[0].toLowerCase(), 0];
-      }
-      return null;
-    }
-    if (host === "kick.com" || host === "player.kick.com") {
-      return parts[0] && !KICK_RESERVED.has(parts[0].toLowerCase()) ? ["kick", parts[0].toLowerCase(), 0] : null;
-    }
-    if (host === "vimeo.com" || host === "player.vimeo.com") {
-      const id = parts.find((part) => /^\d+$/.test(part));
-      return id ? ["vm", id, at] : null;
-    }
-    if (host === "dailymotion.com" || host === "dai.ly") {
-      const id = host === "dai.ly" ? parts[0] : parts.includes("video") ? parts[parts.indexOf("video") + 1] : null;
-      return id ? ["dm", id.split("_")[0], at] : null;
-    }
-    // Anything else: the video's own file, if it's a whole video file (not
-    // one chunk of a stream, which is all many sites' players load at once).
-    if (/^https?:\/\/[^?#]+\.(mp4|m4v|webm|ogv|ogg|mov)([?#]|$)/i.test(mediaSpec || "")) {
-      return ["file", mediaSpec, at];
-    }
-    return null;
-  }
-
-  // Where the tab's playing video is up to (0 for live streams).
-  function multiviewPosition(browser) {
-    try {
-      const state = browser?.browsingContext?.mediaController?.getPositionState();
-      if (state && Number.isFinite(state.duration) && state.duration > 0 && state.duration < 1e7) {
-        return state.position;
-      }
-    } catch (err) {
-      // (no media playing: Firefox says so by throwing, nothing's wrong)
-      if (err?.result !== Cr.NS_ERROR_NOT_AVAILABLE) {
-        noteError("multiview: multiviewPosition", err);
-      }
-    }
-    return 0;
-  }
-
-  // The Multiview page is Zia's own, so the address bar, split panes and hover
-  // cards show it by name rather than as a github.io address.
-  function isMultiviewURI(uri) {
-    try {
-      return !!uri?.spec?.startsWith(MULTIVIEW_URL);
-    } catch (err) {
-      return false;
-    }
-  }
-
-  const multiviewKey = (entry) => `${entry[0]}:${entry[1]}`;
-
-  // Entries are [kind, id, seconds, title]. In the address:
-  // #~colour,kind:id@seconds;title,...
-  function multiviewEntries(spec) {
-    const hash = (spec.split("#")[1] || "").trim();
-    return hash
-      .split(",")
-      .filter((item) => item && !item.startsWith("~"))
-      .map((item) => {
-        const [body, title] = item.split(";");
-        const [head, at] = body.split("@");
-        const [kind, id] = head.split(":");
-        return kind && id ? [kind, decodeURIComponent(id), Number(at) || 0, title ? decodeURIComponent(title) : ""] : null;
-      })
-      .filter(Boolean);
-  }
-
-  // The colour the Multiview tab fills its grid icon with, one square per
-  // video: Zia's blue, or the space's own colour.
-  function multiviewColor() {
-    let choice = "zia";
-    try {
-      choice = Services.prefs.getStringPref(MULTIVIEW_COLOR_PREF, "zia");
-    } catch (err) {
-      noteError("multiview: multiviewColor", err);
-    }
-    if (choice === "space" && root.getAttribute("zen-default-theme") !== "true") {
-      const m = getComputedStyle(root).getPropertyValue("--zen-primary-color").match(/\d+(\.\d+)?/g);
-      if (m && m.length >= 3) {
-        return m
-          .slice(0, 3)
-          .map((n) => Math.round(Math.min(255, Number(n))).toString(16).padStart(2, "0"))
-          .join("");
-      }
-    }
-    return ZIA_BLUE;
-  }
-
-  function multiviewSpec(entries) {
-    const items = entries.map(
-      ([kind, id, at, title]) =>
-        `${kind}:${encodeURIComponent(id)}${at ? `@${Math.floor(at)}` : ""}${title ? `;${encodeURIComponent(title)}` : ""}`
-    );
-    return `${MULTIVIEW_URL}#${[`~${multiviewColor()}`, ...items].join(",")}`;
-  }
-
-  // Only the address's # part changes, so the page updates without
-  // reloading its players.
-  function setMultiviewSpec(tab, spec) {
-    if (tab.linkedBrowser.currentURI.spec !== spec) {
-      tab.linkedBrowser.fixupAndLoadURIString(spec, {
-        triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
-      });
-    }
-  }
-
-  const findMultiviewTab = () => gBrowser.visibleTabs.find(isMultiviewTab);
-
-  function currentMultiview() {
-    const tab = findMultiviewTab();
-    return tab ? multiviewEntries(tab.linkedBrowser.currentURI.spec) : [];
-  }
-
-  function recolorMultiview(tab) {
-    // Not unloaded tabs: changing their address would load them.
-    if (isMultiviewTab(tab) && !tab.hasAttribute("pending")) {
-      setMultiviewSpec(tab, multiviewSpec(multiviewEntries(tab.linkedBrowser.currentURI.spec)));
-    }
-  }
-
-  function isMultiviewTab(tab) {
-    return tab?.linkedBrowser?.currentURI?.spec?.startsWith(MULTIVIEW_URL);
-  }
-
-  // Adds a video, or with `replace` puts it in that video's place; the other
-  // tiles keep playing.
-  function addToMultiview(entry, replace = -1) {
-    const tab = findMultiviewTab();
-    if (!tab) {
-      gBrowser.selectedTab = gBrowser.addTrustedTab(multiviewSpec([entry]), {
-        triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
-      });
-      return;
-    }
-    const entries = multiviewEntries(tab.linkedBrowser.currentURI.spec);
-    if (!entries.some((item) => multiviewKey(item) === multiviewKey(entry))) {
-      if (replace >= 0 && replace < entries.length) {
-        entries[replace] = entry;
-      } else if (entries.length < MULTIVIEW_MAX) {
-        entries.push(entry);
-      }
-    }
-    setMultiviewSpec(tab, multiviewSpec(entries));
-    gBrowser.selectedTab = tab;
-  }
-
-  // A tab's title without its site's name or unread count, for labels.
-  function multiviewTitle(tab) {
-    return (tab?.label || "")
-      .replace(/^\(\d+\+?\)\s*/, "")
-      .replace(/\s*[-–|•]\s*(YouTube|Twitch|Kick|Vimeo|Dailymotion)\s*$/i, "")
-      .trim()
-      .slice(0, 120);
-  }
-
-  // (a Map: the kind comes from the page's address, and "constructor" isn't a site)
-  const MULTIVIEW_SITES = new Map([["yt", "YouTube"], ["twv", "Twitch video"], ["twc", "Twitch clip"], ["vm", "Vimeo"], ["dm", "Dailymotion"]]);
-
-  function multiviewSite([kind, id]) {
-    if (kind === "tw" || kind === "kick") {
-      return `${kind === "tw" ? "twitch.tv" : "kick.com"}/${id}`;
-    }
-    if (MULTIVIEW_SITES.has(kind)) {
-      return MULTIVIEW_SITES.get(kind);
-    }
-    try {
-      return new URL(id).hostname.replace(/^www\./, "");
-    } catch (err) {
-      return "Video";
-    }
-  }
-
-  function multiviewLabel(entry) {
-    const site = multiviewSite(entry);
-    const title = entry[3];
-    if (!title || title.toLowerCase() === site.toLowerCase()) {
-      return site;
-    }
-    return `${title.length > 60 ? `${title.slice(0, 59)}…` : title} — ${site}`;
-  }
-
-  function tabMultiviewEntry(tab) {
-    const browser = tab?.linkedBrowser;
-    if (!browser || isMultiviewTab(tab)) {
-      return null;
-    }
-    const entry = multiviewEntry(browser.currentURI?.spec, null, multiviewPosition(browser));
-    return entry && [...entry, multiviewTitle(tab)];
-  }
-
-  // "Add to Multiview", or once it holds four, "Replace in Multiview" with
-  // the four videos to choose from.
-  function attachMultiviewMenu(menu, anchor, idPrefix, readEntry) {
-    let pending = null;
-    const item = document.createXULElement("menuitem");
-    item.id = `${idPrefix}-multiview`;
-    item.setAttribute("label", "Add to Multiview");
-    item.setAttribute("accesskey", "M");
-    item.addEventListener("command", () => pending && addToMultiview(pending));
-
-    const replaceMenu = document.createXULElement("menu");
-    replaceMenu.id = `${idPrefix}-multiview-replace`;
-    replaceMenu.setAttribute("label", "Replace in Multiview");
-    replaceMenu.setAttribute("accesskey", "M");
-    const replacePopup = document.createXULElement("menupopup");
-    replaceMenu.appendChild(replacePopup);
-
-    if (anchor) {
-      anchor.after(item, replaceMenu);
-    } else {
-      menu.append(item, replaceMenu);
-    }
-
-    menu.addEventListener("popupshowing", (event) => {
-      if (event.target !== menu) {
-        return;
-      }
-      pending = readEntry();
-      const current = currentMultiview();
-      const already = !!pending && current.some((entry) => multiviewKey(entry) === multiviewKey(pending));
-      const full = !!pending && !already && current.length >= MULTIVIEW_MAX;
-      item.hidden = !pending || full;
-      replaceMenu.hidden = !full;
-      if (!full) {
-        return;
-      }
-      replacePopup.replaceChildren(
-        ...current.map((entry, index) => {
-          const choice = document.createXULElement("menuitem");
-          choice.setAttribute("label", multiviewLabel(entry));
-          choice.addEventListener("command", () => addToMultiview(pending, index));
-          return choice;
-        })
-      );
-    });
-  }
-
-  function watchMultiview() {
-    const enabled = () => Services.prefs.getBoolPref(MULTIVIEW_PREF, true);
-
-    // Right-clicking a video, or the page of a video site. (YouTube shows its
-    // own menu first; right-click again for this one.)
-    const pageMenu = document.getElementById("contentAreaContextMenu");
-    if (pageMenu) {
-      attachMultiviewMenu(pageMenu, document.getElementById("context-video-pictureinpicture"), "zia-context", () => {
-        const context = window.gContextMenu;
-        if (!enabled() || !context || context.isTextSelected || context.onLink || context.onImage) {
-          return null;
-        }
-        const browser = context.browser;
-        const framePage = context.contentData?.docLocation;
-        const topPage = browser?.currentURI?.spec;
-        if (!topPage || topPage.startsWith(MULTIVIEW_URL)) {
-          return null;
-        }
-        const at = multiviewPosition(browser);
-        let entry;
-        if (context.onVideo) {
-          // The site first (the frame the video is in, then the page), and
-          // only then the video's own file.
-          entry =
-            (framePage && multiviewEntry(framePage, null, at)) ||
-            multiviewEntry(topPage, null, at) ||
-            multiviewEntry(topPage, context.mediaURL, at);
-        } else {
-          entry = multiviewEntry(topPage, null, at);
-          entry = entry && entry[0] !== "file" ? entry : null;
-        }
-        return entry && [...entry, multiviewTitle(gBrowser.getTabForBrowser(browser))];
-      });
-    }
-
-    // Right-clicking a tab
-    const tabMenu = document.getElementById("tabContextMenu");
-    if (tabMenu) {
-      const anchor = document.getElementById("context_duplicateTab") || document.getElementById("context_reloadTab");
-      attachMultiviewMenu(tabMenu, anchor, "zia-tab", () => {
-        const entry = enabled() && tabMultiviewEntry(window.TabContextMenu?.contextTab);
-        return entry && entry[0] !== "file" ? entry : null;
-      });
-    }
-
-    // Keep the grid icon's colour current: when the Multiview tab is shown
-    // (the space may have changed colour) and when the setting changes.
-    gBrowser.tabContainer.addEventListener("TabSelect", (event) => recolorMultiview(event.target));
-    watchPrefs(MULTIVIEW_COLOR_PREF, () => gBrowser.tabs.forEach(recolorMultiview));
-  }
-
   const URLBAR_POSITION_PREF = "zia.urlbar.position";
 
   function watchUrlbarPosition() {
@@ -7404,7 +7063,7 @@
     watchPrefs(WATCHED_OPTIONS, onChange);
   }
 
-  const FEATURES = ["media-player", "find-bar", "icon-picker", "undo-close", "folder-icon-suggest", "tab-hover-cards", "tab-numbers"];
+  const FEATURES = ["media-player", "find-bar", "undo-close", "folder-icon-suggest", "tab-hover-cards", "tab-numbers"];
 
   function featureOn(name) {
     try {
@@ -7811,609 +7470,6 @@
       })
       .catch((err) => noteError("downloads: flight list", err));
   }
-  // Zia's icons are Tabler Icons (made by scripts/tabler-icons.py), each in
-  // an outline and, for about a thousand of them, a solid style. The search
-  // index holds every icon's name, tags and category, so "money" finds cash,
-  // coins and wallet.
-  //
-  // They come as one file, icons/tabler-bundle.js: Sine unpacks a mod file
-  // by file, and several thousand icons froze Zen for half a minute on some
-  // computers (and as one file they compress to a fraction of the size).
-  // Zia makes a zip of them in the profile (once per icon pack, so Zia's own
-  // updates don't redo it) and reads icons straight out of it, the way
-  // Firefox reads its own, at resource://zia-tabler/.
-  const ICON_ROOT = "chrome://sine/content/zia/icons";
-  const ICON_HOST = "zia-tabler";
-  const ICON_DIR = `resource://${ICON_HOST}`;
-  const ICON_STYLE_PREF = "zia.icons.style";
-  let iconIndex = null;
-  let iconPackReady = null;
-
-  function iconPackPath() {
-    const holder = {};
-    Services.scriptloader.loadSubScript(`${ICON_ROOT}/tabler-pack.js`, holder);
-    return PathUtils.join(PathUtils.profileDir, "zia-icons", `tabler-${holder.ZiaTablerPack}.zip`);
-  }
-
-  // a resource:// host pointed at a folder or zip, unless it already is
-  function pointResource(host, spec) {
-    const handler = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
-    const uri = Services.io.newURI(spec);
-    if (!handler.hasSubstitution(host) || handler.getSubstitution(host).spec !== uri.spec) {
-      handler.setSubstitution(host, uri);
-    }
-  }
-
-  function pointAtIconPack(pack) {
-    pointResource(ICON_HOST, `jar:${PathUtils.toFileURI(pack)}!/`);
-  }
-
-  // Folder and space icons are drawn as Zen restores them, before the rest
-  // of Zia starts, so once the pack is there it's pointed at the moment this
-  // script loads.
-  try {
-    const pack = iconPackPath();
-    const file = Cc["@mozilla.org/file/local;1"].createInstance(Ci.nsIFile);
-    file.initWithPath(pack);
-    if (file.exists()) {
-      pointAtIconPack(pack);
-    }
-  } catch (err) {
-    noteError("icon pack: early", err);
-  }
-
-  // Anything that still asked for an icon before the pack was ready (the
-  // first start with it) is drawn again.
-  function redrawPackIcons() {
-    const prefixes = [`${ICON_DIR}/`, "resource://zia-own-icons/"];
-    for (const image of document.querySelectorAll("image, img")) {
-      for (const name of ["src", "href"]) {
-        const url = image.getAttribute(name);
-        if (prefixes.some((prefix) => url?.startsWith(prefix))) {
-          image.setAttribute(name, "");
-          image.setAttribute(name, url);
-          if (image.style.opacity === "0") {
-            image.style.opacity = "1";
-          }
-        }
-      }
-    }
-  }
-
-  // The bundle's icons as a zip ({outline,filled}/name.svg and the LICENSE),
-  // stored rather than compressed: it's only ever read from the profile.
-  let crcTable = null;
-  const crc32 = (bytes) => {
-    if (!crcTable) {
-      crcTable = new Uint32Array(256);
-      for (let n = 0; n < 256; n++) {
-        let c = n;
-        for (let k = 0; k < 8; k++) {
-          c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-        }
-        crcTable[n] = c >>> 0;
-      }
-    }
-    let crc = 0xffffffff;
-    for (let i = 0; i < bytes.length; i++) {
-      crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-    }
-    return (crc ^ 0xffffffff) >>> 0;
-  };
-
-  function zipOf(entries) {
-    const encoder = new TextEncoder();
-    const items = entries.map(([name, text]) => {
-      const nameBytes = encoder.encode(name);
-      const data = encoder.encode(text);
-      return { nameBytes, data, crc: crc32(data) };
-    });
-    let size = 22;
-    for (const item of items) {
-      size += 30 + 46 + 2 * item.nameBytes.length + item.data.length;
-    }
-    const out = new Uint8Array(size);
-    const view = new DataView(out.buffer);
-    let at = 0;
-    const u16 = (v) => {
-      view.setUint16(at, v, true);
-      at += 2;
-    };
-    const u32 = (v) => {
-      view.setUint32(at, v, true);
-      at += 4;
-    };
-    const DATE = 0x21; // 1 January 1980
-    for (const item of items) {
-      item.offset = at;
-      u32(0x04034b50);
-      u16(10);
-      u16(0);
-      u16(0);
-      u16(0);
-      u16(DATE);
-      u32(item.crc);
-      u32(item.data.length);
-      u32(item.data.length);
-      u16(item.nameBytes.length);
-      u16(0);
-      out.set(item.nameBytes, at);
-      at += item.nameBytes.length;
-      out.set(item.data, at);
-      at += item.data.length;
-    }
-    const directory = at;
-    for (const item of items) {
-      u32(0x02014b50);
-      u16(20);
-      u16(10);
-      u16(0);
-      u16(0);
-      u16(0);
-      u16(DATE);
-      u32(item.crc);
-      u32(item.data.length);
-      u32(item.data.length);
-      u16(item.nameBytes.length);
-      u16(0);
-      u16(0);
-      u16(0);
-      u16(0);
-      u32(0o644 << 16);
-      u32(item.offset);
-      out.set(item.nameBytes, at);
-      at += item.nameBytes.length;
-    }
-    const directorySize = at - directory;
-    u32(0x06054b50);
-    u16(0);
-    u16(0);
-    u16(items.length);
-    u16(items.length);
-    u32(directorySize);
-    u32(directory);
-    u16(0);
-    return out;
-  }
-
-  async function packFromBundle() {
-    const holder = {};
-    Services.scriptloader.loadSubScript(`${ICON_ROOT}/tabler-bundle.js`, holder);
-    const { head, icons } = holder.ZiaTablerBundle;
-    const entries = [];
-    for (const style of Object.keys(icons).sort()) {
-      for (const name of Object.keys(icons[style]).sort()) {
-        entries.push([`${style}/${name}.svg`, `${head[style]}${icons[style][name]}</svg>`]);
-      }
-    }
-    try {
-      entries.push(["LICENSE", await (await fetch(`${ICON_ROOT}/tabler-LICENSE`)).text()]);
-    } catch (err) {
-      noteError("icon pack: licence", err);
-    }
-    return zipOf(entries);
-  }
-
-  function setupIconPack() {
-    iconPackReady ??= (async () => {
-      const pack = iconPackPath();
-      const dir = PathUtils.parent(pack);
-      if (!(await IOUtils.exists(pack))) {
-        const bytes = await packFromBundle();
-        await IOUtils.makeDirectory(dir, { ignoreExisting: true });
-        // written aside first, so another window never reads half a zip
-        const part = `${pack}.${Math.random().toString(36).slice(2)}.part`;
-        await IOUtils.write(part, bytes);
-        await IOUtils.move(part, pack);
-      }
-      pointAtIconPack(pack);
-      // Older packs go (one still open can't be removed on Windows until
-      // Zen restarts; it goes next time).
-      for (const child of await IOUtils.getChildren(dir)) {
-        if (child !== pack && /tabler-[^/\\]*\.zip(\.[a-z0-9]+\.part)?$/.test(child)) {
-          IOUtils.remove(child).catch(() => {});
-        }
-      }
-    })();
-    iconPackReady.catch((err) => noteError("icon pack", err));
-    return iconPackReady;
-  }
-
-  function tablerIcons() {
-    if (iconIndex) {
-      return iconIndex;
-    }
-    const holder = {};
-    try {
-      Services.scriptloader.loadSubScript(`${ICON_ROOT}/tabler-names.js`, holder);
-    } catch (err) {
-      noteError("icon picker: load names", err);
-    }
-    iconIndex = (holder.ZiaTablerIcons || []).map((row) => {
-      const [name, styles, words] = row.split("|");
-      return { name, outline: styles.includes("o"), filled: styles.includes("f"), words: words || "" };
-    });
-    return iconIndex;
-  }
-
-  function iconStyle() {
-    try {
-      return Services.prefs.getStringPref(ICON_STYLE_PREF, "outline") === "filled" ? "filled" : "outline";
-    } catch (err) {
-      return "outline";
-    }
-  }
-
-  // Best matches first: the name itself, then words in the name, then tags.
-  function searchIcons(icons, text) {
-    const terms = text.toLowerCase().split(/[\s,]+/).filter(Boolean);
-    if (!terms.length) {
-      return icons;
-    }
-    const scored = [];
-    for (const icon of icons) {
-      const parts = icon.name.split("-");
-      let score = 0;
-      for (const term of terms) {
-        if (parts.includes(term)) {
-          score += 3;
-        } else if (parts.some((part) => part.startsWith(term))) {
-          score += 2;
-        } else if (icon.name.includes(term) || icon.words.includes(term)) {
-          score += 1;
-        } else {
-          score = 0;
-          break;
-        }
-      }
-      if (score) {
-        if (icon.name === terms.join("-")) {
-          score += 10;
-        } else if (parts[0] === terms[0]) {
-          score += 1;
-        }
-        scored.push({ icon, score });
-      }
-    }
-    return scored.sort((a, b) => b.score - a.score || a.icon.name.length - b.icon.name.length).map((entry) => entry.icon);
-  }
-
-  // Folders and spaces that still point at a Phosphor icon (Zia's icons
-  // before 2.42.0) switch to the closest Tabler one, and ones pointing at a
-  // loose Tabler file (before 2.58.0) to the same icon in the pack.
-  const OLD_ICON_DIR = `${ICON_ROOT}/phosphor/`;
-  const LOOSE_ICON_DIR = `${ICON_ROOT}/tabler/`;
-  let oldIconMap = null;
-
-  function tablerFor(url) {
-    if (typeof url === "string" && url.startsWith(LOOSE_ICON_DIR)) {
-      return `${ICON_DIR}/${url.slice(LOOSE_ICON_DIR.length)}`;
-    }
-    if (typeof url !== "string" || !url.startsWith(OLD_ICON_DIR)) {
-      return null;
-    }
-    if (!oldIconMap) {
-      const holder = {};
-      try {
-        Services.scriptloader.loadSubScript(`${ICON_ROOT}/phosphor-to-tabler.js`, holder);
-      } catch (err) {
-        noteError("icon picker: load old icon map", err);
-      }
-      oldIconMap = holder.ZiaPhosphorToTabler || {};
-    }
-    const name = url.slice(OLD_ICON_DIR.length).replace(/\.svg$/, "");
-    return `${ICON_DIR}/outline/${oldIconMap[name] || name}.svg`;
-  }
-
-  function moveOffOldIcons() {
-    for (const folder of document.querySelectorAll("zen-folder")) {
-      const icon = tablerFor(folder.iconURL);
-      if (icon) {
-        try {
-          window.gZenFolders?.setFolderUserIcon(folder, icon);
-          folder.dispatchEvent(new CustomEvent("TabGroupUpdate", { bubbles: true }));
-        } catch (err) {
-          noteError("icon picker: move folder icon", err);
-        }
-      }
-    }
-    try {
-      for (const space of window.gZenWorkspaces?.getWorkspaces?.() || []) {
-        const icon = tablerFor(space.icon);
-        if (icon) {
-          space.icon = icon;
-          window.gZenWorkspaces.saveWorkspace(space);
-        }
-      }
-    } catch (err) {
-      noteError("icon picker: move space icons", err);
-    }
-  }
-
-  function watchOldIcons() {
-    let queued = false;
-    const queue = () => {
-      if (!queued) {
-        queued = true;
-        setTimeout(() => {
-          queued = false;
-          setupIconPack().finally(moveOffOldIcons);
-        }, 500);
-      }
-    };
-    gBrowser.tabContainer.addEventListener("TabGroupCreate", queue);
-    window.addEventListener("ZenWorkspacesUIUpdate", queue);
-    window.SessionStore?.promiseAllWindowsRestored?.then(queue, queue);
-    queue();
-    // Icons asked for before the pack was ready are drawn again once it is,
-    // including after the session's folders and spaces have come back.
-    const redraw = () => {
-      redrawPackIcons();
-      placeWorkspaceIndicator();
-    };
-    setupIconPack().then(() => {
-      redraw();
-      window.SessionStore?.promiseAllWindowsRestored?.then(() => setTimeout(redraw, 300), () => {});
-    }, () => {});
-  }
-
-  function addIconPicker() {
-    const picker = window.gZenEmojiPicker;
-    const panel = document.getElementById("PanelUI-zen-emojis-picker");
-    const pages = document.getElementById("PanelUI-zen-emojis-picker-pages");
-    const tabs = document.getElementById("PanelUI-zen-emojis-buttons-wrapper");
-    const search = document.getElementById("PanelUI-zen-emojis-picker-search");
-    if (!picker || !panel || !pages || !tabs) {
-      return;
-    }
-
-    const tab = document.createXULElement("toolbarbutton");
-    tab.id = "zia-icons-tab";
-    tab.setAttribute("label", "Zia");
-    tabs.appendChild(tab);
-
-    function nameZenTab() {
-      const zenTab = document.getElementById("PanelUI-zen-emojis-picker-change-svg");
-      if (zenTab && zenTab.getAttribute("label") !== "Zen") {
-        zenTab.removeAttribute("data-l10n-id");
-        zenTab.removeAttribute("data-l10n-args");
-        zenTab.setAttribute("label", "Zen");
-      }
-    }
-
-    const page = document.createXULElement("vbox");
-    page.id = "zia-icons-page";
-    const bar = document.createElementNS(XHTML_NS, "div");
-    bar.id = "zia-icons-searchbar";
-    const box = document.createElementNS(XHTML_NS, "input");
-    box.id = "zia-icons-search";
-    box.setAttribute("type", "text");
-    box.setAttribute("placeholder", "Search icons");
-    // Outline or solid, remembered
-    const styles = document.createElementNS(XHTML_NS, "div");
-    styles.id = "zia-icons-style";
-    const styleButtons = {};
-    for (const [value, label] of [["outline", "Outline"], ["filled", "Solid"]]) {
-      const button = document.createElementNS(XHTML_NS, "button");
-      button.className = "zia-icons-style-option";
-      button.textContent = label;
-      button.addEventListener("click", (event) => {
-        event.stopPropagation();
-        try {
-          Services.prefs.setStringPref(ICON_STYLE_PREF, value);
-        } catch (err) {
-          noteError("icon picker: save style", err);
-        }
-        showStyle();
-        render();
-      });
-      styleButtons[value] = button;
-      styles.appendChild(button);
-    }
-    bar.append(box, styles);
-    const grid = document.createElementNS(XHTML_NS, "div");
-    grid.id = "zia-icons-grid";
-    const empty = document.createElementNS(XHTML_NS, "div");
-    empty.id = "zia-icons-empty";
-    empty.textContent = "No icons found";
-    empty.hidden = true;
-    page.append(bar, grid, empty);
-    pages.appendChild(page);
-
-    function showStyle() {
-      const current = iconStyle();
-      for (const [value, button] of Object.entries(styleButtons)) {
-        button.toggleAttribute("selected", value === current);
-      }
-    }
-
-    let showing = false;
-    let picked = false;
-    let resolvePick = null;
-    let options = null;
-
-    function choose(url) {
-      picked = true;
-      // as Zen does after its own picks: with an icon chosen, the "none"
-      // (bin) button can take it off again
-      panel.removeAttribute("hide-none-option");
-      options?.onSelect?.(url);
-      resolvePick?.(url);
-      if (options?.closeOnSelect !== false) {
-        panel.hidePopup();
-      }
-    }
-
-    // Results are added a screenful at a time as the grid scrolls, so the
-    // thousands of icons never load at once.
-    const BATCH = 180;
-    let results = [];
-    let shown = 0;
-    let lastQuery = null;
-    const more = document.createElementNS(XHTML_NS, "div");
-    more.id = "zia-icons-more";
-    const moreWatcher = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          addMore();
-        }
-      },
-      { root: grid, rootMargin: "200px" }
-    );
-    moreWatcher.observe(more);
-
-    function addMore() {
-      if (shown >= results.length) {
-        return;
-      }
-      const style = iconStyle();
-      const fragment = document.createDocumentFragment();
-      for (const icon of results.slice(shown, shown + BATCH)) {
-        const url = `${ICON_DIR}/${style}/${icon.name}.svg`;
-        const item = document.createXULElement("toolbarbutton");
-        item.className = "toolbarbutton-1 zen-emojis-picker-svg zia-icon-item";
-        item.setAttribute("tooltiptext", icon.name.replace(/-/g, " "));
-        item.style.listStyleImage = `url(${url})`;
-        // Zen's picker takes every click on an icon with its class as one
-        // of its own, and would pass on a broken address (it reads an
-        // "icon" attribute these don't have) after Zia's
-        item.addEventListener("command", (event) => {
-          event.stopPropagation();
-          choose(url);
-        });
-        fragment.appendChild(item);
-      }
-      shown = Math.min(results.length, shown + BATCH);
-      grid.insertBefore(fragment, more);
-    }
-
-    function render() {
-      const style = iconStyle();
-      const query = `${style}:${(box.value || "").trim()}`;
-      if (query === lastQuery) {
-        return;
-      }
-      lastQuery = query;
-      results = searchIcons(tablerIcons().filter((icon) => icon[style]), box.value || "");
-      shown = 0;
-      grid.replaceChildren(more);
-      grid.scrollTop = 0;
-      empty.hidden = results.length > 0;
-      addMore();
-    }
-
-    function show() {
-      showing = true;
-      showStyle();
-      render();
-      box.focus({ preventScroll: true });
-      page.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-      for (const other of tabs.children) {
-        other.classList.toggle("selected", other === tab);
-      }
-    }
-
-    tab.addEventListener("command", show);
-
-    panel.addEventListener("command", (event) => {
-      if (event.target === tab) {
-        return;
-      }
-      if (event.target.id?.startsWith("PanelUI-zen-emojis-picker-change")) {
-        showing = false;
-        tab.classList.remove("selected");
-      }
-    });
-
-    function matchZenSearch() {
-      const zenBox = document.getElementById("PanelUI-zen-emojis-picker-search");
-      if (!zenBox) {
-        return;
-      }
-      const from = getComputedStyle(zenBox);
-      for (const prop of [
-        "appearance", "padding", "border", "borderRadius", "backgroundColor",
-        "backgroundImage", "color", "font", "fontSize", "fontFamily",
-        "boxShadow", "outline", "minHeight", "height", "lineHeight",
-      ]) {
-        const value = from[prop];
-        if (value && value !== "auto") {
-          box.style[prop] = value;
-        }
-      }
-      const rect = zenBox.getBoundingClientRect();
-      if (rect.height > 0) {
-        box.style.boxSizing = "border-box";
-        box.style.height = `${rect.height}px`;
-        box.style.minHeight = `${rect.height}px`;
-      }
-      const header = document.getElementById("PanelUI-zen-emojis-picker-header");
-      if (header) {
-        const row = getComputedStyle(header);
-        for (const prop of ["padding", "gap", "alignItems"]) {
-          if (row[prop]) {
-            bar.style[prop] = row[prop];
-          }
-        }
-      }
-      const zenList = document.getElementById("PanelUI-zen-emojis-picker-svgs");
-      if (zenList) {
-        const list = getComputedStyle(zenList);
-        for (const prop of ["padding", "gap", "gridTemplateColumns"]) {
-          if (list[prop]) {
-            grid.style[prop] = list[prop];
-          }
-        }
-      }
-    }
-
-    box.addEventListener("input", render);
-
-    search?.addEventListener("input", () => {
-      if (showing) {
-        box.value = search.value;
-        render();
-      }
-    });
-
-    panel.addEventListener("popupshowing", () => {
-      nameZenTab();
-      matchZenSearch();
-    });
-
-    panel.addEventListener("popupshown", () => {
-      nameZenTab();
-      matchZenSearch();
-      showing = false;
-      tab.classList.remove("selected");
-      if (search && lastQuery !== null) {
-        render();
-      }
-    });
-
-    const openPicker = picker.open.bind(picker);
-    picker.open = function (anchor, settings = {}) {
-      const zenPick = openPicker(anchor, settings);
-      if (!zenPick) {
-        return zenPick;
-      }
-      options = settings;
-      picked = false;
-      const ziaPick = new Promise((resolve) => {
-        resolvePick = resolve;
-      });
-      return Promise.race([
-        zenPick.catch((err) => {
-          if (picked) {
-            return ziaPick;
-          }
-          throw err;
-        }),
-        ziaPick,
-      ]);
-    };
-  }
-
   function watchCompactTopRow() {
     const navBar = document.getElementById("nav-bar");
     if (!navBar) {
@@ -8541,44 +7597,6 @@
     syncPanelOpen();
   }
 
-  const ICON_SYNONYMS = {
-    flight: "plane", flights: "plane", fly: "plane", airline: "plane",
-    travel: "plane", trip: "luggage", holiday: "luggage", vacation: "luggage",
-    hike: "mountain", hikes: "mountain", hiking: "mountain", trail: "mountain",
-    walk: "mountain", climb: "mountain", outdoors: "tree", camping: "tent",
-    shop: "shopping-cart", shopping: "shopping-cart", buy: "shopping-cart",
-    order: "package", orders: "package", delivery: "truck",
-    money: "wallet", bank: "building-bank", budget: "wallet", invoice: "file-invoice",
-    pay: "credit-card", payment: "credit-card", finance: "chart-line",
-    code: "code", coding: "code", github: "brand-github", git: "git-branch",
-    dev: "terminal", api: "braces", server: "server",
-    docs: "file-text", doc: "file-text", notes: "note", note: "note",
-    read: "book", reading: "book", book: "book", books: "books",
-    music: "music", song: "music", playlist: "playlist",
-    video: "video", videos: "video", film: "movie", movie: "movie",
-    movies: "movie", watch: "device-tv", stream: "broadcast",
-    game: "device-gamepad-2", games: "device-gamepad-2", gaming: "device-gamepad-2",
-    health: "heartbeat", medical: "first-aid-kit", doctor: "stethoscope",
-    fitness: "barbell", gym: "barbell", run: "run",
-    food: "tools-kitchen-2", recipe: "chef-hat", recipes: "chef-hat",
-    cook: "chef-hat", coffee: "coffee", drink: "beer",
-    work: "briefcase", job: "briefcase", jobs: "briefcase", career: "briefcase",
-    meeting: "users-group", team: "users-group", email: "mail",
-    mail: "mail", inbox: "inbox", calendar: "calendar", schedule: "calendar",
-    home: "home", house: "home", rent: "home", property: "building",
-    car: "car", cars: "car", drive: "car", train: "train", transport: "bus",
-    photo: "photo", photos: "brand-cohost", picture: "photo", design: "palette",
-    art: "palette", draw: "pencil", ai: "sparkles", chat: "message-circle",
-    news: "news", weather: "cloud", forecast: "cloud",
-    learn: "school", course: "school", study: "school",
-    school: "school", plan: "list-check", todo: "list-check",
-    tasks: "list-check", project: "layout-kanban", idea: "bulb",
-    settings: "settings", tools: "tool", security: "shield-check",
-    password: "key", login: "login", account: "user-circle",
-    pet: "paw", dog: "dog", cat: "cat", garden: "plant",
-    gift: "gift", wedding: "heart", baby: "baby-bottle", kids: "baby-bottle",
-  };
-
   const ICON_STOPWORDS = new Set([
     "the", "and", "for", "with", "from", "your", "you", "that", "this", "new",
     "how", "what", "when", "why", "are", "was", "will", "can", "all", "our",
@@ -8592,65 +7610,6 @@
       .toLowerCase()
       .split(/[^a-z]+/)
       .filter((word) => word.length > 2 && !ICON_STOPWORDS.has(word));
-  }
-
-  function folderWordWeights(folder) {
-    const weights = new Map();
-    const add = (text, weight) => {
-      for (const word of iconWords(text)) {
-        weights.set(word, (weights.get(word) || 0) + weight);
-      }
-    };
-    add(folder.label || folder.getAttribute("label"), 3);
-    for (const tab of folder.tabs || []) {
-      add(tab.label, 1);
-      try {
-        add(tab.linkedBrowser?.currentURI?.host?.replace(/^www\./, ""), 0.5);
-      } catch (err) {
-        noteError("folder names local model: add", err);
-      }
-    }
-    return weights;
-  }
-
-  // The icon names the suggestions choose from: Tabler's outline icons
-  // (icon picker)
-  const suggestableIcons = () => tablerIcons().filter((icon) => icon.outline);
-  const iconURL = (name) => `${ICON_DIR}/outline/${name}.svg`;
-
-  function suggestFolderIcon(folder) {
-    const weights = folderWordWeights(folder);
-    if (!weights.size) {
-      return null;
-    }
-    const names = suggestableIcons().map((icon) => icon.name);
-    if (!names.length) {
-      return null;
-    }
-    let best = null;
-    let bestScore = 0;
-    for (const name of names) {
-      const parts = name.split("-");
-      let score = 0;
-      for (const [word, weight] of weights) {
-        if (name === word) {
-          score += weight * 4;
-        } else if (parts.includes(word)) {
-          score += weight * 2;
-        } else if (ICON_SYNONYMS[word] === name) {
-          score += weight * 3;
-        }
-      }
-      if (!score) {
-        continue;
-      }
-      score -= (parts.length - 1) * 0.1;
-      if (score > bestScore) {
-        bestScore = score;
-        best = name;
-      }
-    }
-    return bestScore >= 2 ? iconURL(best) : null;
   }
 
   const DEFAULT_FOLDER_NAMES = /^(new folder|folder|untitled|new group)$/i;
@@ -8731,191 +7690,6 @@
       .slice(0, 2)
       .map(([word]) => word);
     return top.length ? titleCase(top.join(" ")) : null;
-  }
-
-  const EMBED_CACHE = "zia-icon-vectors-tabler.json";
-  const EMBED_MODEL = "Xenova/all-MiniLM-L6-v2";
-  let embedEngine = null;
-  let iconVectors = null;
-
-  async function textEmbedder() {
-    if (embedEngine) {
-      return embedEngine;
-    }
-    const { createEngine } = ChromeUtils.importESModule(
-      "chrome://global/content/ml/EngineProcess.sys.mjs"
-    );
-    embedEngine = await createEngine({
-      taskName: "feature-extraction",
-      featureId: "simple-text-embedder",
-      modelId: EMBED_MODEL,
-      dtype: "q8",
-    });
-    return embedEngine;
-  }
-
-  function readVectors(result, count) {
-    if (!result) {
-      return null;
-    }
-    if (Array.isArray(result) && Array.isArray(result[0])) {
-      return result;
-    }
-    const flat = result.data || result.output || result;
-    if (!flat || typeof flat.length !== "number") {
-      return null;
-    }
-    const dims = Math.floor(flat.length / count);
-    const out = [];
-    for (let i = 0; i < count; i++) {
-      out.push(Array.from(flat.slice(i * dims, (i + 1) * dims)));
-    }
-    return out;
-  }
-
-  function normalise(vector) {
-    let sum = 0;
-    for (const value of vector) {
-      sum += value * value;
-    }
-    const length = Math.sqrt(sum) || 1;
-    return vector.map((value) => value / length);
-  }
-
-  async function embedTexts(texts) {
-    const engine = await textEmbedder();
-    const result = await engine.run({
-      args: [texts],
-      options: { pooling: "mean", normalize: true },
-    });
-    const vectors = readVectors(result, texts.length);
-    return vectors ? vectors.map(normalise) : null;
-  }
-
-  function cachePath() {
-    return PathUtils.join(PathUtils.profileDir, EMBED_CACHE);
-  }
-
-  async function loadIconVectors() {
-    if (iconVectors) {
-      return iconVectors;
-    }
-    try {
-      const raw = JSON.parse(await IOUtils.readUTF8(cachePath()));
-      if (raw.model === EMBED_MODEL && raw.names?.length === suggestableIcons().length && raw.data) {
-        const bytes = Uint8Array.from(atob(raw.data), (c) => c.charCodeAt(0));
-        iconVectors = { names: raw.names, dims: raw.dims, data: new Int8Array(bytes.buffer) };
-        return iconVectors;
-      }
-    } catch (err) {
-      noteError("folder names local model: loadIconVectors", err);
-    }
-    return null;
-  }
-
-  // An icon's name and its first few search tags, which say more about what
-  // it means than the name alone
-  function iconPhrase(icon) {
-    const tags = icon.words.split(" ").filter(Boolean).slice(0, 4);
-    return `${icon.name.split("-").join(" ")} icon${tags.length ? `: ${tags.join(", ")}` : ""}`;
-  }
-
-  async function buildIconVectors() {
-    const icons = suggestableIcons();
-    const names = icons.map((icon) => icon.name);
-    if (!names.length) {
-      return null;
-    }
-    const all = [];
-    let dims = 0;
-    for (let i = 0; i < icons.length; i += 64) {
-      const batch = icons.slice(i, i + 64);
-      const vectors = await embedTexts(batch.map(iconPhrase));
-      if (!vectors) {
-        return null;
-      }
-      dims = vectors[0].length;
-      all.push(...vectors);
-    }
-    const data = new Int8Array(all.length * dims);
-    all.forEach((vector, row) => {
-      vector.forEach((value, col) => {
-        data[row * dims + col] = Math.max(-127, Math.min(127, Math.round(value * 127)));
-      });
-    });
-    iconVectors = { names, dims, data };
-    try {
-      await IOUtils.writeUTF8(
-        cachePath(),
-        JSON.stringify({
-          model: EMBED_MODEL,
-          dims,
-          names,
-          data: base64(new Uint8Array(data.buffer)),
-        })
-      );
-    } catch (err) {
-      console.warn("[Zia] Couldn't save the icon vectors; they'll be built again next time.", err);
-    }
-    return iconVectors;
-  }
-
-  // In chunks: all the bytes at once are too many arguments for one call
-  function base64(bytes) {
-    let text = "";
-    for (let i = 0; i < bytes.length; i += 0x8000) {
-      text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    }
-    return btoa(text);
-  }
-
-  function nearestIcon(vector, vectors) {
-    const { names, dims, data } = vectors;
-    let best = null;
-    let bestScore = -1;
-    for (let row = 0; row < names.length; row++) {
-      let score = 0;
-      for (let col = 0; col < dims; col++) {
-        score += vector[col] * (data[row * dims + col] / 127);
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        best = names[row];
-      }
-    }
-    return { name: best, score: bestScore };
-  }
-
-  function folderText(folder) {
-    const parts = [];
-    const label = (folder.name || folder.label || "").trim();
-    if (label && !DEFAULT_FOLDER_NAMES.test(label)) {
-      parts.push(label);
-    }
-    for (const tab of (folder.tabs || []).slice(0, 8)) {
-      const title = String(tab.label || "").trim();
-      if (title) {
-        parts.push(title);
-      }
-    }
-    return parts.join(". ");
-  }
-
-  async function suggestIconByMeaning(folder) {
-    const text = folderText(folder);
-    if (!text) {
-      return null;
-    }
-    const vectors = (await loadIconVectors()) || (await buildIconVectors());
-    if (!vectors) {
-      return null;
-    }
-    const embedded = await embedTexts([text]);
-    if (!embedded) {
-      return null;
-    }
-    const { name, score } = nearestIcon(embedded[0], vectors);
-    return score >= 0.28 ? iconURL(name) : null;
   }
 
   let nameEngine = null;
@@ -9096,74 +7870,11 @@
     return (name || "").trim();
   }
 
-  function folderIconURL(folder) {
-    if (folder.localName === "zen-folder") {
-      return folder.iconURL;
-    }
-    const icon = folder.querySelector(":scope > .tab-group-label-container .tab-group-icon > :is(.group-icon, label)");
-    if (icon) {
-      return icon.localName === "label" ? icon.textContent : icon.getAttribute("src");
-    }
-    return window.advancedTabGroups?.savedIcons?.[folder.id] || "";
-  }
-
-  function setFolderIcon(folder, icon) {
-    if (folder.localName === "zen-folder") {
-      window.gZenFolders?.setFolderUserIcon(folder, icon);
-    } else {
-      window.advancedTabGroups?.applyGroupIcon(folder, icon);
-    }
-  }
-
-  // A folder mostly of one site gets that site's own icon when Tabler has
-  // it (a folder of YouTube videos gets YouTube's, not one guessed from the
-  // videos' titles). The site is its name without subdomains or the ending
-  // (music.youtube.com and youtu.be are both YouTube).
-  const BRAND_ALIASES = { youtu: "youtube", twitter: "x", fb: "facebook", ycombinator: "ycombinator", googleusercontent: "google" };
-  const BRAND_MAJORITY = 0.5;
-
-  function siteBrand(host) {
-    const parts = String(host || "").toLowerCase().replace(/^www\./, "").split(".").filter(Boolean);
-    if (parts.length < 2) {
-      return null;
-    }
-    // co.uk, com.au and the like: the name is one further in
-    const secondLevel = parts.length > 2 && parts[parts.length - 2].length <= 3 && parts[parts.length - 1].length === 2;
-    const name = parts[parts.length - (secondLevel ? 3 : 2)];
-    return BRAND_ALIASES[name] || name;
-  }
-
-  function brandIconForFolder(folder) {
-    const tabs = folder.tabs || [];
-    if (!tabs.length) {
-      return null;
-    }
-    const counts = new Map();
-    for (const tab of tabs) {
-      let brand = null;
-      try {
-        brand = siteBrand(tab.linkedBrowser?.currentURI?.host);
-      } catch (err) {
-        brand = null;
-      }
-      if (brand) {
-        counts.set(brand, (counts.get(brand) || 0) + 1);
-      }
-    }
-    const [brand, count] = [...counts].sort((a, b) => b[1] - a[1])[0] || [];
-    if (!brand || count / tabs.length < BRAND_MAJORITY) {
-      return null;
-    }
-    const name = `brand-${brand}`;
-    return suggestableIcons().some((icon) => icon.name === name) ? iconURL(name) : null;
-  }
-
-  function applySuggestedFolderIcon(folder) {
-    if (!featureOn("folder-icon-suggest") || !isFolder(folder) || folderIconURL(folder)) {
+  function applySuggestedFolderName(folder) {
+    if (!featureOn("folder-icon-suggest") || !isFolder(folder) || !isDefaultName(currentFolderName(folder))) {
       return;
     }
-    // A folder made empty (New Folder) has nothing to go by but its own
-    // default name, which only ever suggested a plain folder icon
+    // A folder made empty (New Folder) has nothing to go by
     // (Zen keeps a hidden placeholder tab in an empty folder: not a tab)
     if (!(folder.tabs || []).some((tab) => !tab.hasAttribute("zen-empty-tab"))) {
       return;
@@ -9174,21 +7885,6 @@
       try {
         if (!folder.isConnected) {
           return;
-        }
-        if (!folderIconURL(folder)) {
-          let icon = brandIconForFolder(folder);
-          if (!icon) {
-            try {
-              icon = await suggestIconByMeaning(folder);
-            } catch (err) {
-              console.warn("[Zia] The embedding model wasn't available:", err);
-            }
-          }
-          icon = icon || suggestFolderIcon(folder);
-          if (icon && !folderIconURL(folder)) {
-            setFolderIcon(folder, icon);
-            folder.dispatchEvent(new CustomEvent("TabGroupUpdate", { bubbles: true }));
-          }
         }
         if (isDefaultName(currentFolderName(folder))) {
           let name = null;
@@ -9203,7 +7899,7 @@
           }
         }
       } catch (err) {
-        console.error("[Zia] Could not suggest a folder icon or name:", err);
+        console.error("[Zia] Could not suggest a folder name:", err);
       } finally {
         folder.removeAttribute("zia-suggesting");
         hideFolderSkeleton(folder);
@@ -9230,7 +7926,7 @@
       if (!ready || Date.now() < (window.ziaReopeningUntil || 0) || wasDeletedFolder(event.target)) {
         return;
       }
-      requestAnimationFrame(() => requestAnimationFrame(() => applySuggestedFolderIcon(event.target)));
+      requestAnimationFrame(() => requestAnimationFrame(() => applySuggestedFolderName(event.target)));
     });
   }
 
@@ -11495,7 +10191,7 @@
   function tabCardDomain(tab) {
     try {
       const uri = tab.linkedBrowser?.currentURI;
-      if (!uri || isMultiviewURI(uri)) {
+      if (!uri) {
         return "";
       }
       if (/^https?$/.test(uri.scheme)) {
@@ -16424,6 +15120,15 @@
     return PathUtils.join(PathUtils.profileDir, "zia-icons", "extensions");
   }
 
+  // a resource:// host pointed at a folder, unless it already is
+  function pointResource(host, spec) {
+    const handler = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
+    const uri = Services.io.newURI(spec);
+    if (!handler.hasSubstitution(host) || handler.getSubstitution(host).spec !== uri.spec) {
+      handler.setSubstitution(host, uri);
+    }
+  }
+
   // Uploaded icons are read through resource://, like Zia's own: Firefox
   // only lets an SVG take the toolbar's colour from there, not from a file
   const EXT_ICON_HOST = "zia-extension-icons";
@@ -16800,7 +15505,7 @@
       note.className = "zia-ext-icon-note";
       const noteSeparator = document.createXULElement("menuseparator");
       const upload = menuItem("Choose an SVG…");
-      const choose = menuItem("Pick from Zia's icons…");
+      const choose = menuItem("Pick from Zen's icons…");
       const keepSeparator = document.createXULElement("menuseparator");
       const keep = menuItem("Keep the SVG's own colours");
       keep.setAttribute("type", "checkbox");
@@ -16928,7 +15633,7 @@
       item.setAttribute("label", "Change icon");
       const popup = document.createXULElement("menupopup");
       const upload = menuItem("Choose an SVG…");
-      const choose = menuItem("Pick from Zia's icons…");
+      const choose = menuItem("Pick from Zen's icons…");
       const keepSeparator = document.createXULElement("menuseparator");
       const keep = menuItem("Keep the SVG's own colours");
       keep.setAttribute("type", "checkbox");
@@ -17880,6 +16585,8 @@
       const corner = pill.getPropertyValue("corner-top-left-shape");
       if (corner) {
         doc.documentElement.style.setProperty("--zia-pill-corner", corner);
+      } else {
+        doc.documentElement.style.removeProperty("--zia-pill-corner");
       }
     }
     roundTreeRows(doc);
@@ -18099,6 +16806,7 @@
     };
     markPlain();
     watchPrefs(SIDEBAR_PANELS_PREF, markPlain);
+    watchPrefs("zia.squircle", () => requestAnimationFrame(style));
     // each panel's page loads into the same #sidebar browser
     document.getElementById("sidebar")?.addEventListener("load", style, true);
     // (and again as a space turns light or dark)
@@ -19615,7 +18323,6 @@
         }
       }
     }, (win) => win.gBrowser.visibleTabs.some((tab) => !tab.selected && tab.linkedPanel)),
-    ziaAction("Add to Multiview", "split", (win) => win.ZiaCommands?.addToMultiview(), (win) => !!win.ZiaCommands?.canAddToMultiview()),
     // History and Zia
     ziaAction("Downloads", "downloads", "Tools:Downloads"),
     ziaAction("Clear Recent History", "history", "Tools:Sanitize"),
@@ -19761,13 +18468,6 @@
     }
     // what only this window can do, for commands picked in it
     window.ZiaCommands = {
-      canAddToMultiview: () => Services.prefs.getBoolPref("zia.multiview", true) && !!tabMultiviewEntry(gBrowser.selectedTab),
-      addToMultiview: () => {
-        const entry = tabMultiviewEntry(gBrowser.selectedTab);
-        if (entry) {
-          addToMultiview(entry);
-        }
-      },
       takeOver: () => {
         installAddressBarCommands(actions);
         refreshSpaceActions(actions, window);
@@ -21465,6 +20165,13 @@
       }
     }).observe(root, { attributes: true, attributeFilter: ["zia-light"] });
     watchPrefs(ULTRA_PREF, sync);
+    watchPrefs("zia.squircle", () => {
+      requestAnimationFrame(() => {
+        for (const [card, glow] of glows) {
+          glow.setCornerShape(getComputedStyle(card).getPropertyValue("--zia-squircle").trim());
+        }
+      });
+    });
     sync();
   }
 
@@ -22672,6 +21379,18 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
         ziaGlowWake(g);
       }
     },
+    setCornerShape(shape) {
+      shape = shape || "";
+      if (g.destroyed || shape === g.cornerShape) {
+        return;
+      }
+      g.cornerShape = shape;
+      g.dirty = true;
+      g.outlineKey = "";
+      if (g.playing) {
+        ziaGlowWake(g);
+      }
+    },
     // The lobes' colours, "rgb(r, g, b)" strings repeated round the seven, with the
     // band's fringes from the first three; null for the theme's own.
     setColors(list) {
@@ -22789,6 +21508,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "zia.glass": ["Glass edges", "Essentials, cards and Library buttons edged like macOS Tahoe's glass, lighting up where pressed. Off: Zia's fine shine."],
     "zia.glass.blur-over-video": ["Blur over video", "See-through surfaces keep blurring a video behind them. The video comes out duller, and HDR video loses its HDR."],
     "zia.page.rounding": ["Zia page corners", "Off: Zen's."],
+    "zia.squircle": ["Squircle corners", "On essentials, cards, pop-ups and buttons. Off: regular rounded corners."],
     "zia.page.edge-to-edge": ["Edge-to-edge page", "No gap or rounded corners around the page."],
     "zia.ultra": ["Ultra effects", "A loading orb, the open essential's colour drifting, the music player glowing in its artwork's colours, a springy Library and a metal welcome logo."],
     "zia.features.tab-hover-cards": ["Hover cards", "For tabs and folders."],
@@ -22816,8 +21536,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "zia.folders.zia-look": ["Zia folders", "Off: Zen's own."],
     "zia.folders.bounce": ["Springy folders", "Folders open and close with a spring."],
     "zia.folders.tint-when-open": ["Folder colour on hover only", "Coloured folders show their colour when hovered or open."],
-    "zia.features.icon-picker": ["Icon picker", "For folders and spaces, with 5,166 icons."],
-    "zia.features.folder-icon-suggest": ["Smart folder names", "Names new folders and picks their icons with a local model. A one-time ~25 MB download."],
+    "zia.features.folder-icon-suggest": ["Smart folder names", "Names new folders with a local model. A one-time ~25 MB download."],
     "zia.sidebar-panels.style": ["Zia-style panels", "Bookmarks, History and Synced Tabs."],
     "zia.sidebar-panels.beside": ["Panels beside the page", "Full height, as a second sidebar."],
     "zia.library.zen-look": ["Zen's Library look", "Off: Zia's."],
@@ -22855,8 +21574,6 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "zia.pip.tuck-spot": ["Tuck into", ""],
     "zia.pip.tuck-peek": ["Full peek", "Pointing at tucked picture-in-picture shows all of it until the pointer leaves. Off: it nudges out."],
     "zia.pip.auto-on-tab-switch": ["Auto picture-in-picture", "A playing video pops out as you leave its tab. Firefox's own."],
-    "zia.multiview": ["Multiview", "\"Add to Multiview\" on videos and tabs: one tab that grids up videos and streams."],
-    "zia.multiview.icon-color": ["Multiview icon colour", ""],
     "zia.features.tidy-downloads": ["Rename downloads with AI", "Finished downloads get clear names, with an undo. Restart after turning on."],
     "extensions.downloads.ai_provider": ["AI service", ""],
     "extensions.downloads.mistral_api_key": ["Mistral API key", ""],
@@ -22875,7 +21592,6 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "extensions.downloads.openai_compat_base_url": ["Endpoint address", ""],
     "extensions.downloads.openai_compat_model": ["Endpoint model", ""],
     "extensions.downloads.enable_debug": ["Renaming log", ""],
-    "zia.install-count": ["Count this install", "Once a day, with nothing about you or your browsing. Helps show how many use Zia."],
     "zia.welcome.show": ["Tour after updates", "Shows the welcome tour when an update brings something new."],
     "zia.welcome.again": ["Show the welcome tour", "Turns itself back off."],
     "zia.welcome.whats-new-again": ["Show what's new", "For this version. Turns itself back off."],
@@ -23264,40 +21980,6 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     });
   }
 
-  // How many use Zia (on unless switched off, zia.install-count): once a day a tiny file is
-  // downloaded from the repository's "install-count" release, and GitHub counts its downloads.
-  // Nothing is sent, no ID and no settings; all that's kept is the day it last counted, here.
-  // A daily Action (install-count.yml) writes the total down, so a day's rise is about how many
-  // installs were in use that day.
-  const INSTALL_COUNT_URL = "https://github.com/z1n-k/zia/releases/download/install-count/ping.txt";
-  const INSTALL_COUNT_DAY = "zia.install-count.day";
-
-  function countInstallToday() {
-    if (!Services.prefs.getBoolPref("zia.install-count", true) || window.PrivateBrowsingUtils?.isWindowPrivate(window)) {
-      return;
-    }
-    const today = new Date().toISOString().slice(0, 10);
-    const last = Services.prefs.getStringPref(INSTALL_COUNT_DAY, "");
-    if (last === today) {
-      return;
-    }
-    // (marked before it's sent: every window checks, and only the first may count; put back
-    // if it didn't get through, so a later check tries again)
-    Services.prefs.setStringPref(INSTALL_COUNT_DAY, today);
-    fetch(INSTALL_COUNT_URL, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-      })
-      .catch(() => Services.prefs.setStringPref(INSTALL_COUNT_DAY, last));
-  }
-
-  // a minute after the window opens, and every few hours for a window left open for days
-  function watchInstallCount() {
-    setTimeout(countInstallToday, 60 * 1000);
-    setInterval(countInstallToday, 4 * 60 * 60 * 1000);
-  }
   // ---------- Links in Glance (zia.glance.links, #592): with it on, a plain click on a link
   // opens it in Glance, every link or only those to another site, and Shift+click opens it in
   // a new tab. ZiaChild takes the click in the page; here it's checked again (the setting, a web
@@ -23876,11 +22558,9 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     safely("applyZenDefaults", applyZenDefaults);
     safely("followZenGap", followZenGap);
     safely("tidyMenuSeparators", tidyMenuSeparators);
-    safely("setupIconPack", setupIconPack);
     safely("watchOptions", watchOptions);
     safely("watchUrlbarPosition", watchUrlbarPosition);
     safely("watchPipWindows", watchPipWindows);
-    safely("watchMultiview", watchMultiview);
     safely("watchNewTabPage", watchNewTabPage);
     safely("createWorkspaceSlot", createWorkspaceSlot);
     safely("watchTabAnimations", watchTabAnimations);
@@ -23941,9 +22621,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     safely("flyFirstDownloadToButton", flyFirstDownloadToButton);
     safely("flyDownloadRows", flyDownloadRows);
     safely("watchDownloadDialog", watchDownloadDialog);
-    ifOn("icon-picker", "addIconPicker", addIconPicker);
     safely("watchCompactTopRow", watchCompactTopRow);
-    safely("watchOldIcons", watchOldIcons);
     safely("watchNewFolders", watchNewFolders);
     safely("watchReopenedFolders", watchReopenedFolders);
     safely("keepRoomForEssentials", keepRoomForEssentials);
@@ -24096,7 +22774,6 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     safely("loadTidyDownloads", loadTidyDownloads);
     safely("watchLiquidGlass", watchLiquidGlass);
     safely("fixSettingsConditions", fixSettingsConditions);
-    safely("watchInstallCount", watchInstallCount);
 
     updateColor();
     updateTitle();

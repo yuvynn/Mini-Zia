@@ -327,11 +327,9 @@
     safely("applyZenDefaults", applyZenDefaults);
     safely("followZenGap", followZenGap);
     safely("tidyMenuSeparators", tidyMenuSeparators);
-    safely("setupIconPack", setupIconPack);
     safely("watchOptions", watchOptions);
     safely("watchUrlbarPosition", watchUrlbarPosition);
     safely("watchPipWindows", watchPipWindows);
-    safely("watchMultiview", watchMultiview);
     safely("watchNewTabPage", watchNewTabPage);
     safely("createWorkspaceSlot", createWorkspaceSlot);
     safely("watchTabAnimations", watchTabAnimations);
@@ -392,9 +390,7 @@
     safely("flyFirstDownloadToButton", flyFirstDownloadToButton);
     safely("flyDownloadRows", flyDownloadRows);
     safely("watchDownloadDialog", watchDownloadDialog);
-    ifOn("icon-picker", "addIconPicker", addIconPicker);
     safely("watchCompactTopRow", watchCompactTopRow);
-    safely("watchOldIcons", watchOldIcons);
     safely("watchNewFolders", watchNewFolders);
     safely("watchReopenedFolders", watchReopenedFolders);
     safely("keepRoomForEssentials", keepRoomForEssentials);
@@ -547,7 +543,6 @@
     safely("loadTidyDownloads", loadTidyDownloads);
     safely("watchLiquidGlass", watchLiquidGlass);
     safely("fixSettingsConditions", fixSettingsConditions);
-    safely("watchInstallCount", watchInstallCount);
 
     updateColor();
     updateTitle();

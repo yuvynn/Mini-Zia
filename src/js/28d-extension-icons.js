@@ -45,6 +45,15 @@
     return PathUtils.join(PathUtils.profileDir, "zia-icons", "extensions");
   }
 
+  // a resource:// host pointed at a folder, unless it already is
+  function pointResource(host, spec) {
+    const handler = Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler);
+    const uri = Services.io.newURI(spec);
+    if (!handler.hasSubstitution(host) || handler.getSubstitution(host).spec !== uri.spec) {
+      handler.setSubstitution(host, uri);
+    }
+  }
+
   // Uploaded icons are read through resource://, like Zia's own: Firefox
   // only lets an SVG take the toolbar's colour from there, not from a file
   const EXT_ICON_HOST = "zia-extension-icons";
@@ -421,7 +430,7 @@
       note.className = "zia-ext-icon-note";
       const noteSeparator = document.createXULElement("menuseparator");
       const upload = menuItem("Choose an SVG…");
-      const choose = menuItem("Pick from Zia's icons…");
+      const choose = menuItem("Pick from Zen's icons…");
       const keepSeparator = document.createXULElement("menuseparator");
       const keep = menuItem("Keep the SVG's own colours");
       keep.setAttribute("type", "checkbox");
@@ -549,7 +558,7 @@
       item.setAttribute("label", "Change icon");
       const popup = document.createXULElement("menupopup");
       const upload = menuItem("Choose an SVG…");
-      const choose = menuItem("Pick from Zia's icons…");
+      const choose = menuItem("Pick from Zen's icons…");
       const keepSeparator = document.createXULElement("menuseparator");
       const keep = menuItem("Keep the SVG's own colours");
       keep.setAttribute("type", "checkbox");

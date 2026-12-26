@@ -209,17 +209,6 @@ kbd + kbd { margin-left: .22em; }
 @keyframes pop { 0%, 15% { opacity: 0; transform: scaleY(.6); } 24%, 80% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: scaleY(.9); } }
 @keyframes caret { 50% { opacity: 0; } }
 
-/* multiview */
-.multiview .w-page { display: grid; gap: 1cqw; padding: 1cqw; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
-.multiview .v { position: relative; border-radius: 1.4cqw; background: var(--c); animation: v 6s var(--ease) infinite; }
-.multiview .v::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -35% -50%; border: 1.6cqw solid transparent; border-left: 2.6cqw solid rgba(255,255,255,.85); border-right: 0; }
-.multiview .v:nth-child(1) { grid-area: 1 / 1 / 3 / 3; animation-name: v1; }
-.multiview .v:nth-child(2) { animation-name: v2; } .multiview .v:nth-child(3) { animation-name: v3; } .multiview .v:nth-child(4) { animation-name: v4; }
-@keyframes v1 { 0%, 18% { grid-area: 1 / 1 / 3 / 3; } 22%, 45% { grid-area: 1 / 1 / 3 / 2; } 50%, 90% { grid-area: 1 / 1 / 2 / 2; } 100% { grid-area: 1 / 1 / 3 / 3; } }
-@keyframes v2 { 0%, 18% { opacity: 0; grid-area: 1 / 2 / 3 / 3; } 22%, 45% { opacity: 1; grid-area: 1 / 2 / 3 / 3; } 50%, 90% { opacity: 1; grid-area: 1 / 2 / 2 / 3; } 100% { opacity: 0; } }
-@keyframes v3 { 0%, 45% { opacity: 0; transform: scale(.9); } 52%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes v4 { 0%, 50% { opacity: 0; transform: scale(.9); } 57%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-
 /* the PDF viewer */
 .pdf .pv { left: 44cqw; top: 8cqw; right: 6cqw; bottom: 8cqw; border-radius: 2cqw; background: rgba(255,255,255,.05); overflow: hidden; display: flex; flex-direction: column; }
 .pdf .pv * { position: relative; }
@@ -235,26 +224,6 @@ kbd + kbd { margin-left: .22em; }
 .pdf .pv .lines b { display: block; height: 2cqw; width: 55%; margin-bottom: 2cqw; border-radius: .5cqw; background: rgba(0,0,0,.6); }
 .pdf .pv .lines i { display: block; height: .9cqw; margin-bottom: 1.7cqw; border-radius: .4cqw; background: rgba(0,0,0,.24); }
 .pdf .pv .lines i:nth-of-type(5n) { width: 70%; }
-
-/* icons: real ones from Zia's pack */
-.icons .ti { position: relative; display: block; width: 100%; height: 100%; }
-.icons .ti svg { position: static; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; display: block; }
-.icons .folders { left: 6cqw; top: 8cqw; width: 34cqw; }
-.icons .fr { position: relative; height: 6.6cqw; margin-bottom: 1.2cqw; border-radius: 1.8cqw; display: flex; align-items: center; gap: 2cqw; padding: 0 2cqw; color: rgba(255,255,255,.75); transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
-.icons .fr > * { position: relative; }
-.icons .fr.on { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 .25cqw rgba(255,255,255,.14); color: #fff; }
-.icons .fr .fi { width: 3cqw; height: 3cqw; flex: none; }
-.icons .fr .fi .ti { position: absolute; inset: 0; transition: opacity .3s var(--ease), transform .4s var(--spring); }
-.icons .fr .fi .ti.new { opacity: 0; transform: scale(.4); }
-.icons .fr.set .fi .ti.old { opacity: 0; transform: scale(.4); }
-.icons .fr.set .fi .ti.new { opacity: 1; transform: none; }
-.icons .fr .nm { font: 600 2.7cqw/1 -apple-system, system-ui, sans-serif; }
-.icons .search { left: 44cqw; right: 6cqw; top: 8cqw; height: 5.4cqw; border-radius: 1.6cqw; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 .25cqw rgba(255,255,255,.1); display: flex; align-items: center; padding: 0 2cqw; font: 500 2.4cqw/1 -apple-system, system-ui, sans-serif; color: rgba(255,255,255,.75); }
-.icons .search > * { position: static; }
-.icons .search .caret { width: .3cqw; height: 2.6cqw; margin-left: .3cqw; background: var(--blue); animation: caret 1s steps(1) infinite; }
-.icons .ig { left: 44cqw; right: 6cqw; top: 16cqw; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4cqw; }
-.icons .ig i { position: relative; aspect-ratio: 1; border-radius: 1.4cqw; background: rgba(255,255,255,.05); color: rgba(255,255,255,.75); padding: 22%; transition: background-color .25s, color .25s; }
-.icons .ig i.hit { background: rgba(90,185,245,.3); color: #fff; }
 
 /* the opening card: what Zia is */
 .intro { display: grid; place-items: center; background: #0f0f10; }

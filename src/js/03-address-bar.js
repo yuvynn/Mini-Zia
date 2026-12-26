@@ -72,13 +72,6 @@
     const title = (browser?.contentTitle || "").trim();
     const valid = urlbar.getAttribute("pageproxystate") === "valid";
 
-    // Multiview reads as a browser feature ("Multiview · 3"), not a website.
-    if (valid && isMultiviewURI(uri)) {
-      showTitle(titleEl, title || "Multiview", "");
-      showTitle(plainEl, title || "Multiview", "");
-      urlbar.setAttribute("zia-has-title", "true");
-      return;
-    }
     if (!host || !valid || isErrorPage(browser) || Services.prefs.getBoolPref(FULL_URL_PREF, false)) {
       urlbar.removeAttribute("zia-has-title");
       return;

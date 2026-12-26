@@ -30,7 +30,7 @@
   function tabCardDomain(tab) {
     try {
       const uri = tab.linkedBrowser?.currentURI;
-      if (!uri || isMultiviewURI(uri)) {
+      if (!uri) {
         return "";
       }
       if (/^https?$/.test(uri.scheme)) {

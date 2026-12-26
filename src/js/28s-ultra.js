@@ -239,6 +239,13 @@
       }
     }).observe(root, { attributes: true, attributeFilter: ["zia-light"] });
     watchPrefs(ULTRA_PREF, sync);
+    watchPrefs("zia.squircle", () => {
+      requestAnimationFrame(() => {
+        for (const [card, glow] of glows) {
+          glow.setCornerShape(getComputedStyle(card).getPropertyValue("--zia-squircle").trim());
+        }
+      });
+    });
     sync();
   }
 

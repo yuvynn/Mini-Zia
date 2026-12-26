@@ -53,7 +53,7 @@ The page and its toolbar are one rounded card. The toolbar takes the colour of t
 - The colour follows the page as you scroll, and each site's is remembered.
 - Prefer another colour for a site? Right-click the toolbar, choose **Toolbar Color for This Site…** and click any part of the page.
 - Back, forward and reload are animated.
-- Right-click an extension's button to give it one of Zia's icons or your own SVG.
+- Right-click an extension's button to give it your own SVG or pick an icon.
 
 </details>
 
@@ -114,9 +114,7 @@ Essentials become tiles, a space's colour carries through, and folders get colou
 <details>
 <summary>Icons</summary>
 
-5,166 [Tabler](https://tabler.io/icons) icons for folders and spaces, with a search that knows their tags, or an SVG of your own.
-
-<img src="https://raw.githubusercontent.com/z1n-k/zia/readme-images/icon-picker.png" alt="The icon picker" width="360">
+Give folders and spaces an SVG of your own, or pick from Zen's icons.
 
 </details>
 
@@ -160,18 +158,12 @@ Just the video until you hover. Throw it at a screen edge, or right-click it, to
 
 <!-- IMAGE pip-tuck.gif (1200×700, ~5s): the window thrown at the edge, tucking, then pulled back out -->
 
-### Four videos, one tab
-
-Right-click a video and choose **Add to Multiview**. Up to four videos or live streams share one tab.
-
-![Multiview with four videos](https://raw.githubusercontent.com/z1n-k/zia/readme-images/multiview-wall.webp)
-
 ### And more
 
 - **Bookmarks and History** as a second sidebar beside the page.
 - **The Library** drawn the way Zia draws the sidebar.
 - **PDFs** in a cleaner viewer.
-- **Smart folders:** a model on your machine names new folders and picks their icons.
+- **Smart folders:** a model on your machine names new folders.
 - **Download names:** finished downloads renamed by AI, with an undo.
 
 ## Settings
@@ -218,7 +210,6 @@ Open **Zia Settings** from the **⋯** menu, or find them under Zia in Sine. Alm
 | Space switcher as dots | Off |
 | Springy folders | On |
 | Folder colour on hover only | Off |
-| Icon picker | On |
 | Smart folder names | Off |
 | Zia-style panels | On |
 | Panels beside the page | On |
@@ -259,15 +250,11 @@ Open **Zia Settings** from the **⋯** menu, or find them under Zia in Sine. Alm
 | Tuck into | The nearest side |
 | Full peek | Off |
 | Auto picture-in-picture | Off |
-| Multiview | On |
-| Multiview icon colour | Zia blue |
 | **Download names** | — |
 | Rename downloads with AI | Off |
 | AI service | Mistral AI |
 | The service's key, model and address | Per service |
 | Renaming log | Off |
-| **Install count** | — |
-| Count this install | On |
 | **Welcome tour** | — |
 | Tour after updates | On |
 | Show the welcome tour | Off |
@@ -304,7 +291,6 @@ Mostly as defaults, so a value you set yourself in `about:config` is kept. The e
 ## Good to know
 
 - Zia is tested on macOS, Windows and Linux, and looks its best in dark mode.
-- **Install count:** once a day, Zia downloads a tiny file from this repository so GitHub can count how many use it. Nothing about you or your browsing is sent, and there's no ID. Turn it off with **Count this install** in Zia Settings.
 - Other mods may conflict. If something looks off, turn them off and add them back one at a time.
 
 <details>

@@ -617,8 +617,8 @@
   height: var(--zia-space-pill-height);
   /* Dia's space name, fitted off its pill edge by edge: a squircle,
      superellipse(1.5), over a 14px corner (Zia's was a round 10px) */
-  border-radius: 14px;
-  corner-shape: superellipse(1.5) !important;
+  border-radius: var(--zia-space-pill-radius);
+  corner-shape: var(--zia-space-pill-shape) !important;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;

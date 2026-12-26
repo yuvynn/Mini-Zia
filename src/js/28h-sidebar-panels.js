@@ -154,6 +154,8 @@
       const corner = pill.getPropertyValue("corner-top-left-shape");
       if (corner) {
         doc.documentElement.style.setProperty("--zia-pill-corner", corner);
+      } else {
+        doc.documentElement.style.removeProperty("--zia-pill-corner");
       }
     }
     roundTreeRows(doc);
@@ -373,6 +375,7 @@
     };
     markPlain();
     watchPrefs(SIDEBAR_PANELS_PREF, markPlain);
+    watchPrefs("zia.squircle", () => requestAnimationFrame(style));
     // each panel's page loads into the same #sidebar browser
     document.getElementById("sidebar")?.addEventListener("load", style, true);
     // (and again as a space turns light or dark)

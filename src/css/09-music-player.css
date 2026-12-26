@@ -164,7 +164,7 @@
   /* on Windows the picture came through square: clipped, as near the squircle as a clip goes */
   @media (-moz-platform: windows) {
     .zen-media-focus-button :is(.toolbarbutton-icon, image) {
-      clip-path: inset(0 round calc(7px * var(--zia-squircle-grow) * 0.8));
+      clip-path: inset(0 round calc(7px * var(--zia-squircle-grow) * var(--zia-squircle-clip, 0.8)));
     }
   }
 

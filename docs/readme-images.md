@@ -39,7 +39,6 @@ README picks them up from there.
 | `toolbar-light.webp` | 1600×400 | The toolbar coloured by a light site |
 | `toolbar-dark.webp` | 1600×400 | The toolbar coloured by a dark site |
 | `folder-empty.png` | 720×300 | A tinted empty folder with its *Drag tabs here* slot |
-| `icon-picker.png` | 948×800 | The icon picker, solid icons |
 | `glance-essential.png` | 720×400 | A glance card springing from an essential |
 | `glance-tab.png` | 720×400 | A glance tile at the end of a tab |
 | `glass-compact-sidebar.webp` | 1600×1000 | The compact sidebar frosted over a photo |
@@ -47,9 +46,6 @@ README picks them up from there.
 | `glass-address-pop-up.webp` | 1600×900 | The address pop-up frosted over a photo |
 | `pip-controls.webp` | 1200×700 | Picture-in-picture with its controls showing |
 | `pip-tucked.png` | 360×700 | Picture-in-picture tucked into the side of the screen |
-| `multiview-menu.webp` | 720×500 | **Add to Multiview** in a video's right-click menu |
-| `multiview-wall.webp` | 1600×1000 | Multiview with four videos |
-| `multiview-tile.webp` | 720×500 | A Multiview tile's hover buttons |
 | `pdf-view.webp` | 1600×1000 | A PDF in Zia's viewer |
 
 These are still GitHub uploads, and would move to the branch as files if

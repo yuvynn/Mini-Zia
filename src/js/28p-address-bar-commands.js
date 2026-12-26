@@ -127,7 +127,6 @@
         }
       }
     }, (win) => win.gBrowser.visibleTabs.some((tab) => !tab.selected && tab.linkedPanel)),
-    ziaAction("Add to Multiview", "split", (win) => win.ZiaCommands?.addToMultiview(), (win) => !!win.ZiaCommands?.canAddToMultiview()),
     // History and Zia
     ziaAction("Downloads", "downloads", "Tools:Downloads"),
     ziaAction("Clear Recent History", "history", "Tools:Sanitize"),
@@ -273,13 +272,6 @@
     }
     // what only this window can do, for commands picked in it
     window.ZiaCommands = {
-      canAddToMultiview: () => Services.prefs.getBoolPref("zia.multiview", true) && !!tabMultiviewEntry(gBrowser.selectedTab),
-      addToMultiview: () => {
-        const entry = tabMultiviewEntry(gBrowser.selectedTab);
-        if (entry) {
-          addToMultiview(entry);
-        }
-      },
       takeOver: () => {
         installAddressBarCommands(actions);
         refreshSpaceActions(actions, window);

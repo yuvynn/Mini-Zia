@@ -525,6 +525,14 @@
   }
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const RING_PATH_SQUIRCLE =
+    "M23.00 1.00 L30.50 1.00 L35.98 1.09 L38.33 1.38 L40.08 1.85 L41.47 2.53 L42.59 3.41 L43.47 4.53 L44.15 5.92 L44.62 7.67 L44.91 10.02 L45.00 15.50 L45.00 30.50 L44.91 35.98 L44.62 38.33 L44.15 40.08 L43.47 41.47 L42.59 42.59 L41.47 43.47 L40.08 44.15 L38.33 44.62 L35.98 44.91 L30.50 45.00 L15.50 45.00 L10.02 44.91 L7.67 44.62 L5.92 44.15 L4.53 43.47 L3.41 42.59 L2.53 41.47 L1.85 40.08 L1.38 38.33 L1.09 35.98 L1.00 30.50 L1.00 15.50 L1.09 10.02 L1.38 7.67 L1.85 5.92 L2.53 4.53 L3.41 3.41 L4.53 2.53 L5.92 1.85 L7.67 1.38 L10.02 1.09 L15.50 1.00 L23.00 1.00 Z";
+  const RING_PATH_ROUND =
+    "M23 1 L35 1 A10 10 0 0 1 45 11 L45 35 A10 10 0 0 1 35 45 L11 45 A10 10 0 0 1 1 35 L1 11 A10 10 0 0 1 11 1 Z";
+  const ringPath = () =>
+    Services.prefs.getBoolPref("zia.squircle", true) && (typeof CSS === "undefined" || CSS.supports("corner-shape", "round"))
+      ? RING_PATH_SQUIRCLE
+      : RING_PATH_ROUND;
   let ringCount = 0;
 
   function ensureRing(button) {
@@ -548,10 +556,9 @@
     const gradient = make("linearGradient", { id, x1: "0", y1: "0", x2: "1", y2: "1" }, make("defs", {}, svg));
     make("stop", { offset: "0", style: "stop-color: var(--zia-media-glow-a)" }, gradient);
     make("stop", { offset: "1", style: "stop-color: var(--zia-media-glow-b)" }, gradient);
-    // starts top middle and runs clockwise, as progress reads; round where this
-    // Firefox can't draw a squircle (as the artwork is then)
-    const squircle = typeof CSS === "undefined" || CSS.supports("corner-shape", "round");
-    const shape = { d: squircle ? "M23.00 1.00 L30.50 1.00 L35.98 1.09 L38.33 1.38 L40.08 1.85 L41.47 2.53 L42.59 3.41 L43.47 4.53 L44.15 5.92 L44.62 7.67 L44.91 10.02 L45.00 15.50 L45.00 30.50 L44.91 35.98 L44.62 38.33 L44.15 40.08 L43.47 41.47 L42.59 42.59 L41.47 43.47 L40.08 44.15 L38.33 44.62 L35.98 44.91 L30.50 45.00 L15.50 45.00 L10.02 44.91 L7.67 44.62 L5.92 44.15 L4.53 43.47 L3.41 42.59 L2.53 41.47 L1.85 40.08 L1.38 38.33 L1.09 35.98 L1.00 30.50 L1.00 15.50 L1.09 10.02 L1.38 7.67 L1.85 5.92 L2.53 4.53 L3.41 3.41 L4.53 2.53 L5.92 1.85 L7.67 1.38 L10.02 1.09 L15.50 1.00 L23.00 1.00 Z" : "M23 1 L35 1 A10 10 0 0 1 45 11 L45 35 A10 10 0 0 1 35 45 L11 45 A10 10 0 0 1 1 35 L1 11 A10 10 0 0 1 11 1 Z", fill: "none", "stroke-width": "2", pathLength: "100" };
+    // starts top middle and runs clockwise, as progress reads; round when
+    // squircles are off or this Firefox can't draw them (as the artwork is then)
+    const shape = { d: ringPath(), fill: "none", "stroke-width": "2", pathLength: "100" };
     make("path", { ...shape, class: "zia-ring-track" }, svg);
     make("path", {
       ...shape,
@@ -1091,6 +1098,12 @@
     });
     refresh();
     watchPrefs(HIDE_EMOJI_PREF, redropCardEmoji);
+    watchPrefs("zia.squircle", () => {
+      const d = ringPath();
+      for (const path of toolbar.querySelectorAll(".zia-ring-track, .zia-ring-fill")) {
+        path.setAttribute("d", d);
+      }
+    });
   }
 
   // Zen drops a card if asking its media's position fails, and Kick's live player

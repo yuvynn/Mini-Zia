@@ -7,9 +7,6 @@
         console.error(`[Zia] Could not set default for ${name}:`, err);
       }
     };
-    // The icon names cached for the Phosphor icons (before 2.42.0) aren't
-    // used any more; the Tabler ones have their own file.
-    IOUtils.remove(PathUtils.join(PathUtils.profileDir, "zia-icon-vectors.json"), { ignoreAbsent: true }).catch(() => {});
     set("zen.widget.mac.mono-window-controls", false);
     set("zen.urlbar.replace-newtab", !Services.prefs.getBoolPref("zia.newtab.real-tab", true));
     // (Zia's "Real new tabs" decides, over a value of Zen's own saved for it, #618)
@@ -40,12 +37,13 @@
     } catch (err) {
       noteError("zen defaults: set", err);
     }
-    set("zia.install-count", true);
     for (const feature of FEATURES) {
       set(`zia.features.${feature}`, true);
     }
     // Ultra's effects, on unless switched off (the stylesheet reads it too)
     set("zia.ultra", true);
+    // Squircle corners, on unless switched off (off: regular rounded corners)
+    set("zia.squircle", true);
     // Downloads a model the first time, so it's something to opt into
     set("zia.features.folder-icon-suggest", false);
 
@@ -122,7 +120,6 @@
     set("zia.essentials.split", true);
     set("zia.pip.dia-style", true);
     set("zia.pip.tuck", true);
-    set("zia.multiview", true);
     // Dia's picture-in-picture has skip buttons and a progress line, which
     // Firefox only shows with its improved controls.
     set("media.videocontrols.picture-in-picture.improved-video-controls.enabled", true);

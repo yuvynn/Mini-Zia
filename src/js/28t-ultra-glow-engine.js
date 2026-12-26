@@ -1055,6 +1055,18 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
         ziaGlowWake(g);
       }
     },
+    setCornerShape(shape) {
+      shape = shape || "";
+      if (g.destroyed || shape === g.cornerShape) {
+        return;
+      }
+      g.cornerShape = shape;
+      g.dirty = true;
+      g.outlineKey = "";
+      if (g.playing) {
+        ziaGlowWake(g);
+      }
+    },
     // The lobes' colours, "rgb(r, g, b)" strings repeated round the seven, with the
     // band's fringes from the first three; null for the theme's own.
     setColors(list) {
