@@ -10979,7 +10979,8 @@
         return;
       }
       clearTimeout(showTimer);
-      if (current) {
+      // Show collapsed folder previews immediately (no hover delay)
+      if (current || !tab.classList.contains("tabbrowser-tab")) {
         show(tab);
         return;
       }
