@@ -7711,6 +7711,170 @@ zen-folder .tab-reset-button {
   background-color: rgba(255, 255, 255, 0.2) !important;
   opacity: 1;
 }
+/* The fullscreen and pointerlock warning pill (#fullscreen-warning and
+   #pointerlock-warning), drawn as a compact floating Dia pill rather than
+   Firefox's tall slate box: frosted glass (solid over a video so HDR
+   doesn't wash out), Dia's squircle, a subtle lock icon, crisp domain
+   hierarchy, and a quiet pill button to exit. */
+:root:not(#zia-none) .pointerlockfswarning {
+  box-sizing: border-box !important;
+  width: max-content !important;
+  max-width: calc(100vw - 24px) !important;
+  min-height: 32px !important;
+  padding: 4px 12px !important;
+  gap: 7px !important;
+  border: none !important;
+  border-radius: calc(12px * var(--zia-squircle-grow)) !important;
+  corner-shape: var(--zia-squircle) !important;
+  background: rgba(34, 34, 36, 0.8) !important;
+  backdrop-filter: blur(20px) saturate(1.5) !important;
+  box-shadow: var(--zia-glass-edge-lit-dark), 0 10px 28px rgba(0, 0, 0, 0.38) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif !important;
+  font-size: var(--zia-text-sm, 12px) !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.005em;
+  translate: 0 -56px !important;
+  opacity: 0 !important;
+  transition: translate 240ms var(--zia-ease-out), opacity 180ms ease !important;
+
+  @starting-style {
+    translate: 0 -56px !important;
+    opacity: 0 !important;
+  }
+
+  &[onscreen] {
+    translate: 0 16px !important;
+    opacity: 1 !important;
+  }
+
+  &[ontop] {
+    translate: 0 12px !important;
+    opacity: 1 !important;
+  }
+
+  :root[macOSNativeFullscreen] &[ontop] {
+    translate: 0 76px !important;
+  }
+
+  &:has(#fullscreen-exit-button) {
+    padding: 4px 4px 4px 11px !important;
+  }
+
+  &:is([data-identity="verifiedDomain"], [data-identity="unknownIdentity"])::before {
+    flex: none !important;
+    width: 13px !important;
+    height: 13px !important;
+    margin: 0 !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  &[data-identity="verifiedDomain"]::before {
+    opacity: 0.7 !important;
+  }
+
+  &[data-identity="unknownIdentity"]::before {
+    opacity: 1 !important;
+  }
+
+  & :is(.pointerlockfswarning-domain-text, .pointerlockfswarning-generic-text) {
+    margin: 0 !important;
+    color: color-mix(in srgb, currentColor 74%, transparent) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  & .pointerlockfswarning-domain {
+    font-weight: 600 !important;
+    color: rgb(255, 255, 255) !important;
+  }
+}
+
+:root:not(#zia-none) #fullscreen-exit-button {
+  appearance: none !important;
+  flex: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 24px !important;
+  min-height: 0 !important;
+  margin: 0 0 0 2px !important;
+  padding: 0 9px !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: var(--zia-sq-sm) !important;
+  corner-shape: var(--zia-squircle) !important;
+  background: rgba(255, 255, 255, 0.13) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-family: inherit !important;
+  font-size: var(--zia-text-xs, 11.5px) !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color var(--zia-dur-fast) ease, transform var(--zia-dur-fast) ease !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.22) !important;
+  }
+
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.22) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+/* Solid while the page shows a video (as findbar & screenshots-buttons), so
+   video and HDR colours stay unwashed */
+:root[zia-video]:not(#zia-none) .pointerlockfswarning {
+  background: rgb(34, 34, 36) !important;
+  backdrop-filter: none !important;
+}
+
+/* Light spaces over non-video pages: light frosted glass with dark ink */
+:root[zia-light]:not([zia-video], #zia-none) .pointerlockfswarning {
+  background: rgba(248, 248, 250, 0.84) !important;
+  box-shadow: var(--zia-glass-edge-soft-light), 0 10px 28px rgba(0, 0, 0, 0.16) !important;
+  color: rgba(28, 28, 32, 0.92) !important;
+  color-scheme: light;
+
+  & .pointerlockfswarning-domain {
+    color: rgb(28, 28, 32) !important;
+  }
+}
+
+:root[zia-light]:not([zia-video], #zia-none) #fullscreen-exit-button {
+  background: rgba(0, 0, 0, 0.07) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06) !important;
+  color: rgba(28, 28, 32, 0.92) !important;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.12) !important;
+  }
+
+  &:focus-visible {
+    background: rgba(0, 0, 0, 0.12) !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.24) !important;
+  }
+}
+
+/* Keep a minimal 1ms transition under reduced-motion so Firefox's
+   transitionend listener still fires to dismiss the popover. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not(#zia-none) .pointerlockfswarning {
+    transition: translate 1ms linear, opacity 1ms linear !important;
+  }
+}
 /* Back, forward and reload move like Dia's.
    Zen draws a toolbar button's hover square on the same element as its
    icon, so the icons here are left in place but see-through (keeping the
@@ -10759,6 +10923,15 @@ zen-workspace-creation {
 
   :root[zia-light] findbar {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16), inset 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* the fullscreen and pointerlock warning pill */
+  :root:not(#zia-none) .pointerlockfswarning {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14) !important;
+  }
+
+  :root[zia-light]:not([zia-video], #zia-none) .pointerlockfswarning {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), inset 0 0 0 0.5px rgba(0, 0, 0, 0.1) !important;
   }
 }
 /* Ultra (zia.ultra, on by default): effects ported from Libraries.dev
