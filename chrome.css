@@ -7712,19 +7712,20 @@ zen-folder .tab-reset-button {
   opacity: 1;
 }
 /* The fullscreen and pointerlock warning pill (#fullscreen-warning and
-   #pointerlock-warning), drawn as a compact floating Dia pill rather than
+   #pointerlock-warning), drawn as a clean floating Dia pill rather than
    Firefox's tall slate box: frosted glass (solid over a video so HDR
-   doesn't wash out), Dia's squircle, a subtle lock icon, crisp domain
-   hierarchy, and a quiet pill button to exit. */
+   doesn't wash out), Dia's squircle (or regular rounded corners when
+   zia.squircle is off), a subtle lock icon, crisp domain hierarchy, and a
+   quiet button to exit. */
 :root:not(#zia-none) .pointerlockfswarning {
   box-sizing: border-box !important;
   width: max-content !important;
   max-width: calc(100vw - 24px) !important;
-  min-height: 32px !important;
-  padding: 4px 12px !important;
-  gap: 7px !important;
+  min-height: 42px !important;
+  padding: 6px 15px !important;
+  gap: 9px !important;
   border: none !important;
-  border-radius: calc(12px * var(--zia-squircle-grow)) !important;
+  border-radius: calc(11px * var(--zia-squircle-grow)) !important;
   corner-shape: var(--zia-squircle) !important;
   background: rgba(34, 34, 36, 0.8) !important;
   backdrop-filter: blur(20px) saturate(1.5) !important;
@@ -7732,26 +7733,26 @@ zen-folder .tab-reset-button {
   color: rgba(255, 255, 255, 0.92) !important;
   color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif !important;
-  font-size: var(--zia-text-sm, 12px) !important;
+  font-size: 13.5px !important;
   font-weight: 400 !important;
   line-height: 1.3 !important;
   letter-spacing: -0.005em;
-  translate: 0 -56px !important;
+  translate: 0 -64px !important;
   opacity: 0 !important;
   transition: translate 240ms var(--zia-ease-out), opacity 180ms ease !important;
 
   @starting-style {
-    translate: 0 -56px !important;
+    translate: 0 -64px !important;
     opacity: 0 !important;
   }
 
   &[onscreen] {
-    translate: 0 16px !important;
+    translate: 0 22px !important;
     opacity: 1 !important;
   }
 
   &[ontop] {
-    translate: 0 12px !important;
+    translate: 0 14px !important;
     opacity: 1 !important;
   }
 
@@ -7760,13 +7761,13 @@ zen-folder .tab-reset-button {
   }
 
   &:has(#fullscreen-exit-button) {
-    padding: 4px 4px 4px 11px !important;
+    padding: 6px 6px 6px 14px !important;
   }
 
   &:is([data-identity="verifiedDomain"], [data-identity="unknownIdentity"])::before {
     flex: none !important;
-    width: 13px !important;
-    height: 13px !important;
+    width: 16px !important;
+    height: 16px !important;
     margin: 0 !important;
     background-size: contain !important;
     background-position: center !important;
@@ -7774,7 +7775,7 @@ zen-folder .tab-reset-button {
   }
 
   &[data-identity="verifiedDomain"]::before {
-    opacity: 0.7 !important;
+    opacity: 0.72 !important;
   }
 
   &[data-identity="unknownIdentity"]::before {
@@ -7801,19 +7802,19 @@ zen-folder .tab-reset-button {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  height: 24px !important;
+  height: 30px !important;
   min-height: 0 !important;
-  margin: 0 0 0 2px !important;
-  padding: 0 9px !important;
+  margin: 0 0 0 4px !important;
+  padding: 0 12px !important;
   border: none !important;
   outline: none !important;
-  border-radius: var(--zia-sq-sm) !important;
+  border-radius: calc(5.5px * var(--zia-squircle-grow)) !important;
   corner-shape: var(--zia-squircle) !important;
   background: rgba(255, 255, 255, 0.13) !important;
   box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
   color: rgba(255, 255, 255, 0.94) !important;
   font-family: inherit !important;
-  font-size: var(--zia-text-xs, 11.5px) !important;
+  font-size: 12.5px !important;
   font-weight: 500 !important;
   line-height: 1 !important;
   white-space: nowrap !important;
@@ -7831,6 +7832,18 @@ zen-folder .tab-reset-button {
 
   &:active {
     transform: scale(0.96);
+  }
+}
+
+@media not -moz-pref("zia.squircle") {
+  :root:not(#zia-none) .pointerlockfswarning {
+    border-radius: 11px !important;
+    corner-shape: round !important;
+  }
+
+  :root:not(#zia-none) #fullscreen-exit-button {
+    border-radius: 5.5px !important;
+    corner-shape: round !important;
   }
 }
 
